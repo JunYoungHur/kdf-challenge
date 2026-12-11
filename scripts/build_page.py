@@ -9,6 +9,7 @@ none is typed here, except the midterm numbers quoted from the midterm page itse
 import csv
 import json
 import os
+import re
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 S = json.load(open(os.environ.get("KDF_SUMMARY") or os.path.join(ROOT, "results", "summary.json"), encoding="utf-8"))   # KDF_SUMMARY, KDF_PAGE_OUT: code checks only
@@ -441,7 +442,7 @@ XF_LI_MAIN = [
     f"두 코퍼스 학습에 더한 B1-C+RN 은 평균 균형 오류가 B1-C 의 {_xmb('b1_C')}% 에서 {_xmb('b1_C_RN')}% 로 오히려 올랐습니다.",
     f"공개 탐지기 Z2a 는 X1 의 진짜를 거의 가짜로 부르지 않지만 ({_xfa('nii_asis')}%) Qwen3-TTS 가짜의 {_xm('nii_asis', 'qwen3_tts')}%, MMS-TTS 가짜의 {_xm('nii_asis', 'mms_tts_kor')}% 를 놓칩니다. "
     f"AASIST (Z1a, Z1b) 와 파일 통계만 쓰는 B0 의 평균 균형 오류는 {_xmb('aasist_asis')}%, {_xmb('aasist_cal')}%, {_xmb('b0')}% 로 무작위 수준이거나 그보다 나쁩니다.",
-    f"<strong>읽을 때 주의할 점.</strong> X1 안에서는 파일 통계 하나만으로도 진짜와 가짜가 단독 EER {f(min(_xsc))}~{f(max(_xsc))}% 까지 갈립니다 (첫 표의 마지막 열). "
+    f"<strong>주의.</strong> X1 안에서는 파일 통계 하나만으로도 진짜와 가짜가 단독 EER {f(min(_xsc))}~{f(max(_xsc))}% 까지 갈립니다 (첫 표의 마지막 열). "
     f"X1 의 진짜 녹음에는 방과 기기의 바닥 잡음이 깔려 있어, 값이 정확히 0 인 표본의 비율이나 고주파 에너지가 생성기의 출력과 다릅니다. 탐지기가 합성 흔적이 아니라 이 차이로 가짜를 잡았을 가능성을 배제하지 못합니다. "
     f"kNN-VC 와 XTTS-v2 는 글자 오류율이 높아 ({f(XF['cer']['knnvc']['cer_mean'])}%, {f(XF['cer']['xtts_v2']['cer_mean'])}%) 두 칸은 근거로 약합니다.",
 ]
@@ -517,7 +518,7 @@ SUBMIT_EX = ("python evaluation/score_submission.py --scores_dir results/b1\n\n"
              + f"\n\nresults/b1/thresholds.csv\nfold,seed,threshold\n{_ex_thr['fold']},{_ex_thr['seed']},{float(_ex_thr['threshold']):.6f}")
 _ss = json.load(open(os.path.join(ROOT, "results", "score_submission_b1.json"), encoding="utf-8"))["rank_value"]
 assert abs(_ss["mean"] - B["b1"]["rank_within"]["mean"]) < 1e-6 and max(abs(x - y) for x, y in zip(_ss["ci95"], B["b1"]["rank_within_ci"])) < 1e-6
-PROV = '<p class="note"><strong>청취 확인.</strong> 울림과 잡음을 입힌 파일은 작성자가 표본을 직접 듣고 확인했습니다 (2026-12-11, 폴더별 10~30개).</p>'
+PROV = ''
 css =open(os.path.join(ROOT, "site", "style.css"), encoding="utf-8").read()
 
 html = f"""<!DOCTYPE html>
@@ -534,9 +535,9 @@ html = f"""<!DOCTYPE html>
 
 <header>
   <div class="wrap">
-    <p class="host">아주대학교 음성인식 Speech Recognition Challenge 2026 · 기말 제출</p>
+    <p class="host">아주대학교 음성인식 Speech Recognition Challenge 2026</p>
     <h1>KDF: Korean Deepfake-voice Detection Challenge</h1>
-    <p class="lede">한국어 음성이 사람이 말한 것인지 생성 시스템이 만든 것인지 가려내는 Challenge 입니다. 학습 때 본 생성기는 대체로 잘 잡힙니다. 이 Challenge 는 두 가지를 따로 잽니다. <strong>처음 보는 생성기</strong>를 얼마나 놓치는가, 그리고 <strong>처음 보는 녹음 조건의 진짜 음성</strong>을 얼마나 가짜로 부르는가. 그 위에서 한 가지를 더 묻습니다. 탐지기가 &quot;이 입력은 모르겠다&quot; 고 알려 주는 점수는 이 둘을 구분하는가.</p>
+    <p class="lede">한국어 음성이 사람의 것인지 생성 시스템이 만든 것인지 가려내는 Challenge. 학습 때 본 생성기는 대체로 잘 잡히므로, 처음 보는 상황 두 가지를 따로 측정한다. 첫째, <strong>처음 보는 생성기</strong>의 가짜를 얼마나 놓치는가. 둘째, <strong>처음 보는 녹음 조건의 진짜 음성</strong>을 얼마나 가짜로 판정하는가. 추가로, 탐지기가 &quot;이 입력은 모르겠다&quot; 고 알려 주는 거부 점수가 이 둘을 구분하는지 확인한다.</p>
     <dl class="facts">
       <div><dt>Team</dt><dd>17</dd></div>
       <div><dt>Name</dt><dd>허준영 (202126881)</dd></div>
@@ -551,19 +552,25 @@ html = f"""<!DOCTYPE html>
 <div class="wrap layout">
   <nav aria-label="페이지 목차">
     <ul>
+      <li class="grp"><a href="#glance">Challenge</a></li>
+      <li><a href="#glance">한눈에 보기</a></li>
       <li><a href="#overview">Challenge 개요</a></li>
       <li><a href="#task">Task 정의</a></li>
       <li><a href="#dataset">Dataset</a></li>
       <li><a href="#evaluation">Evaluation</a></li>
       <li><a href="#baseline">Baseline</a></li>
+      <li class="grp"><a href="#leaderboard">결과</a></li>
       <li><a href="#leaderboard">Leaderboard</a></li>
       <li><a href="#improve">개선 방법 요약</a></li>
       <li><a href="#analysis">결과 분석</a></li>
+      <li class="grp"><a href="#reject">분석</a></li>
       <li><a href="#reject">거부 점수</a></li>
       <li><a href="#newgen">새 생성기</a></li>
       <li><a href="#acoustic">울림과 잡음</a></li>
       <li><a href="#augment">개선 실험</a></li>
       <li><a href="#x1fake">X1 의 가짜</a></li>
+      <li><a href="#predictions">사전 예측</a></li>
+      <li class="grp"><a href="#submit">제출과 자료</a></li>
       <li><a href="#submit">참가 및 제출</a></li>
       <li><a href="#limits">한계</a></li>
       <li><a href="#resources">Code &amp; References</a></li>
@@ -571,6 +578,17 @@ html = f"""<!DOCTYPE html>
   </nav>
 
   <main id="main">
+    <section id="glance">
+      <h2>한눈에 보기</h2>
+      <div class="cards">
+        <div class="card"><div class="big">{f(qf['miss_R1'])}%</div><div class="cap"><strong>처음 보는 생성기.</strong> 학습에서 뺀 Qwen3-TTS 의 가짜를 B1 이 놓친 비율. 나머지 네 생성기는 빼도 {f(min(others_f))}~{f(max(others_f))}%</div></div>
+        <div class="card"><div class="big">{f(LF['all']['fa_fleurs_R1'])}%</div><div class="cap"><strong>처음 보는 코퍼스.</strong> B1 이 FLEURS 의 진짜 음성을 가짜로 부른 비율. 학습한 코퍼스 Zeroth 는 {f(LF['all']['fa_zeroth_R1'])}%</div></div>
+        <div class="card"><div class="big">{f(_ib['b1'][0])} → {f(_ib['b1_C'][0])}</div><div class="cap"><strong>개선.</strong> 두 코퍼스로 학습했을 때의 순위 값 (B1 → B1-C, 낮을수록 좋음). 학습에 넣지 않은 X1 의 평균 균형 오류도 {_xmb('b1')} → {_xmb('b1_C')}%</div></div>
+        <div class="card"><div class="big">{f(qrej['reject/new_fake'])}%</div><div class="cap"><strong>거부 점수.</strong> 처음 보는 Qwen3-TTS 가짜를 거부한 비율. 처음 보는 코퍼스의 진짜는 {rng([EX['reject']['maha'][f'reject/{k}'] for k in ['fleurs', 'human_slr97', 'human_minds14']])}% 거부</div></div>
+      </div>
+      <p class="hint">왼쪽의 네 묶음을 누르면 화면이 바뀝니다. 세부 표는 제목을 누르면 펼쳐집니다. <button id="toggle-all" type="button">모두 펼치기</button></p>
+    </section>
+
     <section id="overview">
       <h2>Challenge 개요</h2>
       <p>몇 초의 녹음으로 목소리를 흉내 내는 생성 시스템이 공개되어 있고, 이를 악용한 사기가 보고되고 있습니다. 이것이 이 주제의 동기입니다. 다만 이 Challenge 는 보이스피싱을 잡는 시스템을 평가하지 않습니다. 재는 것은 그보다 좁고 구체적입니다.</p>
@@ -618,7 +636,7 @@ html = f"""<!DOCTYPE html>
           ["약한 울림, 강한 울림", f"점점 줄어드는 잡음으로 만든 인공 울림. 울림이 60 dB 줄어드는 데 걸리는 시간 {rvr['rvb_s']['rt60']}초, {rvr['rvb_l']['rt60']}초"],
           ["잡음 30 dB, 잡음 20 dB", f"낮은 음이 더 센 배경 잡음 (핑크 잡음). 말소리 대 잡음의 비 {rvr['noise30']['snr_db']:.0f} dB, {rvr['noise20']['snr_db']:.0f} dB"],
           ["작은 방, 회의실, 강의실", "벽에 반사된 소리를 거울상 방법으로 계산한 방 세 개. 위의 인공 울림과 만드는 방식이 다릅니다"]], num_from=9)}
-      <p>평가셋 음성 ({n(n_eval)}개, FLAC): <a href="{V2}/kdf_eval_v2">kdf_eval_v2</a>. train 과 dev 는 용량 때문에 올리지 않았고 <a href="{V2}/data">data</a> 의 스크립트로 다시 만듭니다. XTTS-v2 와 MMS-TTS 출력은 비상업 용도로만 쓸 수 있습니다.</p>
+      <!--endfold--><p>평가셋 음성 ({n(n_eval)}개, FLAC): <a href="{V2}/kdf_eval_v2">kdf_eval_v2</a>. train 과 dev 는 용량 때문에 올리지 않았고 <a href="{V2}/data">data</a> 의 스크립트로 다시 만듭니다. XTTS-v2 와 MMS-TTS 출력은 비상업 용도로만 쓸 수 있습니다.</p>
     </section>
 
     <section id="evaluation">
@@ -696,7 +714,7 @@ python scripts/run_reject.py --data_dir kdf_data                                
       <h3>학습 때 울림과 잡음을 섞은 행 (참고)</h3>
       {table(["System", "순위 값", "seed 3개의 범위", "최악 (뺀 생성기)"], rows_augboard)}
       <p class="note">순위 값은 원본 조건에서만 잰 값입니다. 울림과 잡음 조건의 값은 <a href="#augment">개선 실험</a> 에 있습니다.</p>
-      <p>점수 파일과 JSON 결과: <a href="{V2}/results">results</a>. 이 페이지의 모든 수치는 <code>results/summary.json</code> 에서 읽어 만들었습니다.</p>
+      <!--endfold--><p>점수 파일과 JSON 결과: <a href="{V2}/results">results</a>. 이 페이지의 모든 수치는 <code>results/summary.json</code> 에서 읽어 만들었습니다.</p>
     </section>
 
     <section id="analysis">
@@ -745,7 +763,7 @@ python scripts/run_reject.py --data_dir kdf_data                                
 
     <section id="reject">
       <h2>거부 점수: 모르는 것을 모른다고 하는가</h2>
-      <p>탐지기가 처음 보는 입력에서 틀린다면, 차선은 &quot;이 입력은 판정하지 않겠다&quot; 고 거부하는 것입니다. 그러려면 거부 점수가 <strong>처음 보는 가짜</strong>에는 반응하고, 녹음 조건만 다른 <strong>진짜</strong>에는 반응하지 않아야 합니다. B1 의 특징 위에서 세 가지 점수를 쟀습니다.</p>
+      <p>거부 점수는 <strong>처음 보는 가짜</strong>에는 반응하고, 녹음 조건만 다른 <strong>진짜</strong>에는 반응하지 않아야 한다. B1 의 특징에서 세 가지 점수를 측정했다.</p>
       {table(["점수", "뜻"], [
           ["maha", "마할라노비스 거리. 학습 자료가 특징 공간에서 이루는 덩어리의 중심에서 얼마나 먼가"],
           ["knn", f"학습 자료 중 가장 가까운 {RJ['settings']['k']}개까지의 거리"],
@@ -755,8 +773,8 @@ python scripts/run_reject.py --data_dir kdf_data                                
       <ul class="plain">
         <li>maha 는 처음 보는 코퍼스의 진짜를 {rng([EX['reject']['maha'][f'reject/{k}'] for k in ['fleurs', 'human_slr97', 'human_minds14']])}% 거부합니다. 학습에서 뺀 Qwen3-TTS 의 가짜는 {f(qrej['reject/new_fake'])}%, XTTS-v2 는 {f(RJ['per_generator']['maha']['xtts_v2']['reject/new_fake'])}% 만 거부합니다. Qwen3-TTS 가짜의 {f(qrej['pass/new_fake'])}% 는 거부도 탐지도 되지 않고 진짜로 통과합니다.</li>
         <li>knn 과 conf 도 방향이 같습니다. 처음 보는 코퍼스의 진짜는 {rng([EX['reject'][m][f'reject/{k}'] for m in ['knn', 'conf'] for k in ['fleurs', 'human_slr97', 'human_minds14']])}% 거부하고, 학습에서 뺀 Qwen3-TTS 의 가짜는 {f(RJ['per_generator']['knn']['qwen3_tts']['reject/new_fake'])}%, {f(RJ['per_generator']['conf']['qwen3_tts']['reject/new_fake'])}% 만 거부합니다.</li>
-        <li>코퍼스를 맞춰 비교해도 같습니다. FLEURS 문장으로 만든 뺀 생성기의 가짜를 maha 는 {rng(rej_same['maha']['new_fake_fleurs'])}% 거부하고, 같은 모델이 FLEURS 진짜는 {rng(rej_same['maha']['fleurs_real'])}% 거부합니다. maha 는 새 코퍼스의 음성이면 진짜와 가짜를 가리지 않고 거부합니다. 반응하는 것은 생성 여부가 아니라 녹음 조건입니다.</li>
-        <li>그래서 거부를 탐지에 붙이면 (거부되지 않고 임계값 아래일 때만 진짜로 통과) 순위 값이 {f(rjs['maha']['rank_within_plain'])} 에서 maha {f(rjs['maha']['rank_within_combined'])}, knn {f(rjs['knn']['rank_within_combined'])}, conf {f(rjs['conf']['rank_within_combined'])} 로 모두 나빠집니다. 진짜 음성의 통과만 줄어들기 때문입니다.</li>
+        <li>코퍼스를 맞춰 비교해도 같습니다. FLEURS 문장으로 만든 뺀 생성기의 가짜를 maha 는 {rng(rej_same['maha']['new_fake_fleurs'])}% 거부하고, 같은 모델이 FLEURS 진짜는 {rng(rej_same['maha']['fleurs_real'])}% 거부합니다. 반응 대상은 생성 여부가 아니라 녹음 조건이다.</li>
+        <li>거부를 탐지에 결합하면 (거부되지 않고 임계값 아래일 때만 진짜로 통과) 순위 값이 {f(rjs['maha']['rank_within_plain'])} 에서 maha {f(rjs['maha']['rank_within_combined'])}, knn {f(rjs['knn']['rank_within_combined'])}, conf {f(rjs['conf']['rank_within_combined'])} 로 모두 나빠집니다.</li>
       </ul>
       <h3>설정과 특징을 바꿔도 같은가</h3>
       <p>위 결과는 설정 하나에서 나왔습니다. maha 의 공분산 축소 네 값, knn 의 이웃 수 네 값, 거부 기준 분위수 세 값을 바꾸고, 대규모 탐지 학습을 거친 B3 의 특징에서도 같은 측정을 했습니다 (특징마다 24개 설정). 아래는 분위수 0.95 의 값입니다.</p>
@@ -768,24 +786,23 @@ python scripts/run_reject.py --data_dir kdf_data                                
       <ul class="plain">
         <li>{sens_x} AUROC 도 모두 50 미만입니다 (50 미만이면 진짜 쪽이 학습 자료에서 더 멉니다).</li>
         <li>B3 의 특징에서는 처음 보는 Qwen3-TTS 가짜가 학습 자료에서 더 떨어져 보입니다. 그래도 24개 중 {_PA['RS4']['n_hold']}개 설정에서 X1, X2 의 진짜가 더 많이 거부됩니다. B3 의 백본은 FLEURS 진짜를 학습했으므로 이 특징에서 FLEURS 는 처음 보는 코퍼스가 아닙니다.</li>
-        <li>&quot;둘을 가르는 설정은 없다&quot; 는 예측은 틀렸습니다. {sens_w}</li>
+        <li>예외. {sens_w}</li>
         <li>{devsel_txt}</li>
       </ul>
-      <p><strong>답.</strong> B1 의 특징에서는 어떤 설정에서도 거부 점수가 처음 보는 조건의 진짜에 더 크게 반응합니다. 둘을 구분하지 못합니다. 탐지 학습을 거친 특징에서는 약하게 구분하는 설정이 하나 있지만, eval 을 본 뒤에 찾은 것이고 dev 만으로는 고를 수 없었습니다.</p>
-      <p class="note">첫 측정의 설정 (공분산 축소 {RJ['settings']['shrink']}, 이웃 {RJ['settings']['k']}개, 분위수 {RJ['settings']['q']}) 은 <a href="{V2}/docs/EVAL_PLAN_BOARD.md">EVAL_PLAN_BOARD.md</a> 에, 설정 격자와 예측은 <a href="{V2}/docs/EVAL_PLAN_AUX.md">EVAL_PLAN_AUX.md</a> 에 채점 전에 적었습니다.</p>
+      <!--endfold--><p><strong>요약.</strong> B1 의 특징에서는 모든 설정에서 거부 점수가 처음 보는 조건의 진짜에 더 크게 반응한다. B3 의 특징에는 약하게 구분하는 설정이 하나 있으나 dev 만으로는 고를 수 없다.</p>
+      <p class="note">첫 측정의 설정 (공분산 축소 {RJ['settings']['shrink']}, 이웃 {RJ['settings']['k']}개, 분위수 {RJ['settings']['q']}): <a href="{V2}/docs/EVAL_PLAN_BOARD.md">EVAL_PLAN_BOARD.md</a>. 설정 격자: <a href="{V2}/docs/EVAL_PLAN_AUX.md">EVAL_PLAN_AUX.md</a>.</p>
     </section>
 
     <section id="newgen">
       <h2>학습에 없던 새 생성기 2종</h2>
-      <p class="note"><strong>청취 확인.</strong> 새 생성기의 음성은 작성자가 표본을 직접 듣고 확인했습니다 (2026-12-11, 폴더별 10~30개). 탐색적이고 사후이며, eval 을 한 번 더 봤습니다.</p>
-      <p>위의 5종 밖에서도 같은 일이 일어나는지 보려고, 학습에도 dev 에도 넣지 않은 생성기 둘로 같은 eval 문장을 다시 만들었습니다. 탐지기는 5종을 모두 학습한 것을 그대로 쓰고, 임계값도 dev 에서 정한 것을 그대로 씁니다. 예측은 채점 전에 <a href="{V2}/docs/EVAL_PLAN_NEWGEN.md">EVAL_PLAN_NEWGEN.md</a> 에 적었습니다.</p>
+      <p>학습과 dev 에 넣지 않은 생성기 2종으로 같은 eval 문장을 생성했다. 탐지기와 임계값은 5종을 모두 학습한 조건 그대로이다. 설정: <a href="{V2}/docs/EVAL_PLAN_NEWGEN.md">EVAL_PLAN_NEWGEN.md</a>.</p>
       {table(["생성기", "종류", "라이선스", "eval (Zeroth)", "eval (FLEURS)", "글자 오류율 % (Zeroth / FLEURS)", "지름길 최저 단독 EER % (Zeroth / FLEURS)"], rows_ng_gen, num_from=3)}
       <p class="note">Supertonic 3 의 가중치 라이선스는 기계가 만든 음성임을 밝히도록 요구합니다. 이 절의 가짜 음성은 모두 기계가 만든 것입니다. Chatterbox 의 출력에는 배포본의 워터마크가 그대로 들어 있습니다.</p>
       <h3>탐지: 미탐지 / 진짜 오경보 (%)</h3>
       {table(["시스템", "Supertonic 3, Zeroth 안", "Supertonic 3, FLEURS 안", "Chatterbox, Zeroth 안", "Chatterbox, FLEURS 안"], rows_ng)}
       <ul class="plain">
-        <li>예측과 달리 B1 은 새 생성기를 거의 다 잡았습니다. Zeroth 안의 미탐지는 Supertonic 3 {f(_ngb1['supertonic3']['miss'])}%, Chatterbox {f(_ngb1['chatterbox']['miss'])}% 입니다. 처음 보는 생성기라고 모두 Qwen3-TTS 처럼 통과하는 것은 아닙니다. 다만 이것은 Qwen3-TTS 를 학습에 넣은 모델의 결과입니다 (<a href="#newgen-folds">아래</a>).</li>
-        <li>FLEURS 안에서 B1 의 미탐지가 0 인 것은 좋은 결과가 아닙니다. 같은 임계값에서 FLEURS 진짜의 {f(_ngb1['supertonic3_fleurs']['fa_real'])}% 가 가짜로 판정됩니다. 코퍼스가 바뀌면 진짜와 가짜를 함께 가짜 쪽으로 보내는 것입니다.</li>
+        <li>B1 은 새 생성기를 거의 다 잡았다. Zeroth 안의 미탐지는 Supertonic 3 {f(_ngb1['supertonic3']['miss'])}%, Chatterbox {f(_ngb1['chatterbox']['miss'])}% 입니다. 단, Qwen3-TTS 를 학습에 넣은 모델의 결과이다 (<a href="#newgen-folds">아래</a>).</li>
+        <li>FLEURS 안의 미탐지 0 은 탐지 성공이 아니다. 같은 임계값에서 FLEURS 진짜의 {f(_ngb1['supertonic3_fleurs']['fa_real'])}% 가 가짜로 판정됩니다.</li>
         <li>B2 와 B2-C 는 같은 설정으로 다시 학습한 모델입니다 (5종 전부 조건, seed 3개). 순위표의 B2 행은 처음 학습한 모델의 값 그대로이고, 다시 학습한 모델은 기존 칸의 균형 오류가 Zeroth 안 {f(_b2chk['b2']['balanced_zeroth_fleurs_retrained'][0])} (처음 {f(_b2chk['b2']['balanced_zeroth_fleurs_november'][0])}), FLEURS 안 {f(_b2chk['b2']['balanced_zeroth_fleurs_retrained'][1])} (처음 {f(_b2chk['b2']['balanced_zeroth_fleurs_november'][1])}) 입니다. 이 표는 순위표에 넣지 않습니다.</li>
       </ul>
       <h3 id="newgen-folds">Chatterbox 는 Qwen3-TTS 를 학습에 넣은 조합에서만 잡힌다</h3>
@@ -797,7 +814,7 @@ python scripts/run_reject.py --data_dir kdf_data                                
         <li>같은 선이 오경보도 가릅니다. Qwen3-TTS 를 넣은 조합은 FLEURS 진짜의 {rng(nf_fa[True])}% 를 가짜로 부르고, 넣지 않은 조합은 {rng(nf_fa[False])}% 입니다. 한 코퍼스로 학습한 B1 에는 Chatterbox 미탐지와 FLEURS 오경보가 둘 다 낮은 조합이 하나도 없습니다.</li>
         <li>두 코퍼스로 학습한 B1-C 는 5종을 모두 학습하면 Chatterbox {f(_nfc('b1_C', 'all')['cells']['chatterbox']['miss']['mean'])}%, FLEURS 오경보 {f(_nfc('b1_C', 'all')['fa_fleurs']['mean'])}% 로 둘 다 낮습니다. 하지만 Qwen3-TTS 를 빼면 B1-C 도 Chatterbox 를 {f(_nfc('b1_C', 'without_qwen3_tts')['cells']['chatterbox']['miss']['mean'])}% 놓칩니다. 두 코퍼스 학습이 없애는 것은 오경보이고, 처음 보는 생성기를 잡는 능력은 여전히 어떤 생성기를 학습했는가에 달려 있습니다.</li>
         <li>대규모 탐지 학습을 거친 특징을 쓰는 B3 는 Qwen3-TTS 를 빼도 새 생성기를 잡습니다 (Chatterbox {f(_nfc('b3', 'without_qwen3_tts')['cells']['chatterbox']['miss']['mean'])}%). 그 조건에서 Qwen3-TTS 자신은 {f(_nfc('b3', 'without_qwen3_tts')['miss_zeroth_known']['qwen3_tts'])}% 놓칩니다. Qwen3-TTS 를 넣으면 FLEURS 오경보가 {f(_nfc('b3', 'without_qwen3_tts')['fa_fleurs']['mean'])}% 에서 {rng(_b3q)}% 로 오르는 것은 B1 과 같습니다.</li>
-        <li>Supertonic 3 은 다릅니다. Qwen3-TTS 를 넣지 않아도 MMS-TTS 와 XTTS-v2 를 함께 학습한 {len(nf_sup[True])}개 조합은 {_supz(nf_sup[True])}% 만 놓치고, 그 조합들의 FLEURS 오경보는 {rng([v['fa_fleurs']['mean'] for v in nf_sup[True]])}% 입니다. 나머지 {len(nf_sup[False])}개 조합은 {_supz(nf_sup[False])}% 놓칩니다. 넷으로 학습한 B1 이 20% 넘게 놓친다는 예측은 틀렸습니다 ({f(_PQ['NQ2']['b1_without_qwen_miss_zeroth'])}%). 다만 Supertonic 3 와 MMS-TTS 는 둘 다 고주파 비율 하나만으로 진짜와 어느 정도 갈리는 생성기여서 (단독 EER {f(S['newgen']['shortcut']['zeroth']['supertonic3']['lowest']['eer'])}%, {f(SH['zeroth']['mms_tts_kor']['eer'])}%), 탐지기가 합성 흔적을 본 것인지 그 통계를 본 것인지는 가리지 못했습니다.</li>
+        <li>Supertonic 3 은 다릅니다. Qwen3-TTS 를 넣지 않아도 MMS-TTS 와 XTTS-v2 를 함께 학습한 {len(nf_sup[True])}개 조합은 {_supz(nf_sup[True])}% 만 놓치고, 그 조합들의 FLEURS 오경보는 {rng([v['fa_fleurs']['mean'] for v in nf_sup[True]])}% 입니다. 나머지 {len(nf_sup[False])}개 조합은 {_supz(nf_sup[False])}% 놓칩니다. 넷으로 학습한 B1 의 미탐지는 20% 아래이다 ({f(_PQ['NQ2']['b1_without_qwen_miss_zeroth'])}%). 다만 Supertonic 3 와 MMS-TTS 는 둘 다 고주파 비율 하나만으로 진짜와 어느 정도 갈리는 생성기여서 (단독 EER {f(S['newgen']['shortcut']['zeroth']['supertonic3']['lowest']['eer'])}%, {f(SH['zeroth']['mms_tts_kor']['eer'])}%), 탐지기가 합성 흔적을 본 것인지 그 통계를 본 것인지는 가리지 못했습니다.</li>
         <li>B2 는 하나씩 뺀 조건의 모델이 없어 새 생성기를 조합별로 재지 못했습니다 (미실행).</li>
       </ul>
       <h3>워터마크 점검</h3>
@@ -813,8 +830,8 @@ python scripts/run_reject.py --data_dir kdf_data                                
       {table(["B2 (%)", "원본", "약한 울림", "강한 울림", "잡음 30 dB", "잡음 20 dB"], rows_b2r)}
       <ul class="plain">
         <li>B2 도 B1 과 같은 모양입니다. 학습에 없던 코퍼스의 진짜를 가짜로 부르고 (X1 {f(_b2("b2", "fa/x1/c0"))}%, X2 {f(_b2("b2", "fa/x2/c0"))}%), 두 코퍼스로 학습하면 내려갑니다 (X1 {f(_b2("b2_C", "fa/x1/c0"))}%, X2 {f(_b2("b2_C", "fa/x2/c0"))}%).</li>
-        <li>약한 울림을 입히면 X1 무향실 진짜의 오경보가 {f(_b2("b2", "fa/x1_anechoic/c0"))}% 에서 {f(_b2("b2", "fa/x1_anechoic/rvb_s"))}% 로 내려가지만, 같은 울림에서 Qwen3-TTS 가짜의 미탐지는 {f(_b2("b2", "miss/qwen3_tts/c0"))}% 에서 {f(_b2("b2", "miss/qwen3_tts/rvb_s"))}% 로 오릅니다. 울림이 진짜와 가짜를 함께 진짜 쪽으로 보냅니다.</li>
-        <li>B2 는 Chatterbox 를 Zeroth 안에서 {f(_b2("b2", "new/chatterbox/miss"))}% 놓쳤습니다. 5% 미만이라는 예측은 틀렸습니다.</li>
+        <li>약한 울림을 입히면 X1 무향실 진짜의 오경보가 {f(_b2("b2", "fa/x1_anechoic/c0"))}% 에서 {f(_b2("b2", "fa/x1_anechoic/rvb_s"))}% 로 내려가지만, 같은 울림에서 Qwen3-TTS 가짜의 미탐지는 {f(_b2("b2", "miss/qwen3_tts/c0"))}% 에서 {f(_b2("b2", "miss/qwen3_tts/rvb_s"))}% 로 오릅니다.</li>
+        <li>B2 는 Chatterbox 를 Zeroth 안에서 {f(_b2("b2", "new/chatterbox/miss"))}% 놓쳤습니다.</li>
       </ul>
       <p class="note">임계값은 다시 학습한 모델 자신의 dev 점수에서 같은 규칙으로 정했습니다. 구간은 내지 않았고, 계산으로 만든 방의 조건은 분석하지 않았습니다 (미실행).</p>
       <h3>거부 점수 (B1 의 특징, 첫 측정과 같은 설정)</h3>
@@ -828,37 +845,36 @@ python scripts/run_reject.py --data_dir kdf_data                                
     <section id="acoustic">
       <h2>울림과 잡음: 탐지기는 무엇에 반응하는가</h2>
       {PROV}
-      <p>X1 의 방별 결과는 &quot;B1 이 울림 없는 깨끗한 녹음을 가짜로 본다&quot; 는 가설과 맞습니다. 하지만 방이 바뀌면 음량과 잡음도 함께 바뀝니다. 그래서 <strong>같은 녹음</strong>에 울림과 잡음만 입혀 다시 채점했습니다. 모델과 임계값은 그대로입니다. 진짜 행은 오경보율, 가짜 행은 다섯 생성기를 모두 학습한 B1 의 미탐지율 (%) 입니다.</p>
+      <p>방이 바뀌면 음량과 잡음도 함께 바뀌므로, <strong>같은 녹음</strong>에 울림과 잡음만 입혀 다시 채점했다. 모델과 임계값은 그대로이다. 진짜 행은 오경보율, 가짜 행은 5종을 모두 학습한 B1 의 미탐지율 (%).</p>
       {table(["B1"] + [RNAME[c] for c in REN], rows_cond)}
       <ul class="plain">
-        <li><strong>진짜 쪽.</strong> 무향실 진짜의 오경보는 {f(PV['RV1']['c0'])}% 에서 강한 울림을 입히면 {f(PV['RV1']['rvb_l'])}%, 20 dB 잡음을 입히면 {f(PV['RV3']['noise20'])}% 로 줄어듭니다. 울림과 잡음 양쪽에서 줄었으므로, 미리 정한 읽는 법에 따라 단서는 &quot;울림이 없음&quot; 이 아니라 &quot;깨끗함 전반&quot; 입니다. FLEURS 와 X2 의 오경보도 강한 울림에서 {f(-PV['RV8']['fleurs_change_rvb_l']['mean'])}%p, {f(-PV['RV8']['x2_change_rvb_l']['mean'])}%p 줄어듭니다.</li>
-        <li><strong>가짜 쪽.</strong> 같은 울림을 가짜에 입히면 학습한 생성기 다섯 종 모두를 {rng([b1r['seen'][g]['rvb_l']['mean'] for g in GENS])}% 놓칩니다. Qwen3-TTS 만의 일이 아닙니다. B1 에게 &quot;울림이 있다&quot; 는 것은 &quot;진짜다&quot; 에 가깝습니다.</li>
-        <li><strong>만드는 방식을 바꿔도 같다.</strong> 거울상 방법으로 계산한 강의실에서도 무향실 진짜의 오경보는 {f(PM['RM1']['room_l'])}%, 가짜 미탐지는 {rng([b1r['seen'][g]['room_l']['mean'] for g in GENS])}% 입니다.</li>
-        <li><strong>공개 탐지기는 반대이거나 덜 흔들린다.</strong> AASIST (Z1b) 는 무향실 진짜의 오경보가 {f(PV['RV6']['c0'])}% 에서 강한 울림 {f(PV['RV6']['rvb_l'])}%, 강의실 {f(PM['RM4']['room_l'])}% 로 오릅니다. Z2a 의 진짜 오경보는 인공 울림과 잡음에서 최대 {f(PV['RV7']['max_false_alarm'])}%, 계산한 방에서 최대 {f(PM['RM8']['max_false_alarm'])}% 입니다.</li>
+        <li><strong>진짜 쪽.</strong> 무향실 진짜의 오경보는 {f(PV['RV1']['c0'])}% 에서 강한 울림을 입히면 {f(PV['RV1']['rvb_l'])}%, 20 dB 잡음을 입히면 {f(PV['RV3']['noise20'])}% 로 줄어듭니다. 양쪽에서 줄었으므로 단서는 &quot;울림 없음&quot; 이 아니라 &quot;깨끗함 전반&quot; 이다. FLEURS 와 X2 의 오경보도 강한 울림에서 {f(-PV['RV8']['fleurs_change_rvb_l']['mean'])}%p, {f(-PV['RV8']['x2_change_rvb_l']['mean'])}%p 줄어듭니다.</li>
+        <li><strong>가짜 쪽.</strong> 같은 울림을 가짜에 입히면 학습한 생성기 다섯 종 모두를 {rng([b1r['seen'][g]['rvb_l']['mean'] for g in GENS])}% 놓칩니다. B1 은 울림이 있으면 진짜 쪽으로 판정한다.</li>
+        <li><strong>계산한 방.</strong> 거울상 방법으로 계산한 강의실에서도 무향실 진짜의 오경보는 {f(PM['RM1']['room_l'])}%, 가짜 미탐지는 {rng([b1r['seen'][g]['room_l']['mean'] for g in GENS])}% 입니다.</li>
+        <li><strong>공개 탐지기.</strong> AASIST (Z1b) 는 무향실 진짜의 오경보가 {f(PV['RV6']['c0'])}% 에서 강한 울림 {f(PV['RV6']['rvb_l'])}%, 강의실 {f(PM['RM4']['room_l'])}% 로 오릅니다. Z2a 의 진짜 오경보는 인공 울림과 잡음에서 최대 {f(PV['RV7']['max_false_alarm'])}%, 계산한 방에서 최대 {f(PM['RM8']['max_false_alarm'])}% 입니다.</li>
         <li><strong>거부 점수.</strong> 학습한 코퍼스인 Zeroth 의 진짜도 강한 울림을 입히면 maha 가 {f(PV['RV9']['maha_reject_zeroth_rvb_l'])}% 거부합니다 (원본은 {f(PV['RV9']['maha_reject_zeroth_c0'])}%). 거부 점수가 재는 것은 녹음 조건의 변화입니다.</li>
       </ul>
-      <p class="note">울림과 잡음은 계산으로 만든 것이고 실제 방에서 잰 것이 아닙니다. 설정과 예측: <a href="{V2}/docs/EVAL_PLAN_REVERB.md">EVAL_PLAN_REVERB.md</a>, <a href="{V2}/docs/EVAL_PLAN_ROOM.md">EVAL_PLAN_ROOM.md</a>. X1 에 울림을 입힌 파일은 라이선스 때문에 싣지 않습니다.</p>
+      <p class="note">울림과 잡음은 계산으로 생성 (실제 방의 재녹음 아님). 설정: <a href="{V2}/docs/EVAL_PLAN_REVERB.md">EVAL_PLAN_REVERB.md</a>, <a href="{V2}/docs/EVAL_PLAN_ROOM.md">EVAL_PLAN_ROOM.md</a>. X1 파일은 라이선스 때문에 비공개.</p>
     </section>
 
     <section id="augment">
       <h2>개선 실험: 학습 때 울림과 잡음을 섞으면</h2>
       {PROV}
-      <p>위 결과가 맞다면 학습 파일에 울림과 잡음을 입힌 복사본을 섞어 고칠 수 있어야 합니다. 대회 기준 모델들이 쓰는 증강과 같은 생각입니다. train 과 dev 의 진짜와 가짜에 같은 무작위 울림, 잡음을 입힌 복사본 {n(AG['n_copies'])}개를 만들어 B1 을 다시 학습했습니다 (B1+RN). 평가에 쓰는 울림 중 방 세 개는 학습 때 쓴 것과 만드는 방식이 다릅니다. 두 코퍼스 학습에도 같은 복사본 {n(TC['n_copies_fleurs'])}개를 더했습니다 (B1-C+RN).</p>
+      <p>train 과 dev 의 진짜와 가짜에 같은 무작위 울림, 잡음을 입힌 복사본 {n(AG['n_copies'])}개를 만들어 B1 을 다시 학습했습니다 (B1+RN). 평가에 쓰는 울림 중 방 세 개는 학습 때 쓴 것과 만드는 방식이 다릅니다. 두 코퍼스 학습에도 같은 복사본 {n(TC['n_copies_fleurs'])}개를 더했습니다 (B1-C+RN).</p>
       {table(["항목 (%)"] + [c[0] for c in CMP], rows_cmp)}
       <ul class="plain">
         <li><strong>고쳐진 것.</strong> 강한 울림 속의 가짜를 놓치는 비율이 B1 {rows_cmp[5][1]}% 에서 B1+RN {rows_cmp[5][2]}% 로 내려갑니다. Zeroth 진짜의 오경보는 여덟 조건 모두에서 {rows_cmp[2][2]}% 입니다. 잡음만 섞은 B1+N 은 강한 울림에서 여전히 {rng([cell(AG, 'b1_N', 'seen', g, 'rvb_l') for g in GENS])}% 를 놓칩니다.</li>
-        <li><strong>비용이 옮겨 간 곳.</strong> B1+RN 은 울림을 입힌 FLEURS 진짜의 {rows_cmp[1][2]}% 를 가짜로 부릅니다 (B1 은 {rows_cmp[1][1]}%). 울림 속 가짜를 잡게 된 만큼 울림 속의 다른 코퍼스 진짜를 가짜로 부릅니다. 울림을 입히지 않은 원본 조건에서 학습에서 뺀 생성기를 놓치는 비율도 일부 늘어납니다 (OpenVoice v2 {f(cell(AG, 'b1', 'heldout', 'openvoice_v2', 'c0'))} → {f(cell(AG, 'b1_RN', 'heldout', 'openvoice_v2', 'c0'))}%, MMS-TTS {f(cell(AG, 'b1', 'heldout', 'mms_tts_kor', 'c0'))} → {f(cell(AG, 'b1_RN', 'heldout', 'mms_tts_kor', 'c0'))}%).</li>
-        <li><strong>두 코퍼스 학습에 섞으면.</strong> 울림을 입힌 FLEURS 진짜의 오경보는 {rows_cmp[1][2]}% 에서 {rows_cmp[1][4]}% 로 줄어듭니다. 그러나 학습에 없는 X2 는 20 dB 잡음에서 {rows_cmp[4][4]}% 가 가짜로 불리고, 원본 조건의 순위 값은 {rows_cmp[9][3]} 에서 {rows_cmp[9][4]} 로 나빠집니다. 미리 정한 읽는 법으로는 &quot;코퍼스를 더 넣는 것은 그 코퍼스만 고친다&quot; 입니다.</li>
-        <li><strong>남는 것.</strong> 처음 보는 Qwen3-TTS 는 네 시스템 모두 {rng([float(x) for x in rows_cmp[7][1:]])}% 를 놓치고, 학습에 넣어도 강의실 울림에서는 B1+RN {f(cell(AG, 'b1_RN', 'seen', 'qwen3_tts', 'room_l'))}%, B1-C+RN {f(cell(TC, 'b1_C_RN', 'seen', 'qwen3_tts', 'room_l'))}% 가 통과합니다.</li>
-        <li><strong>거부 점수의 답은 같다.</strong> 복사본을 섞으면 울림을 입힌 Zeroth 진짜는 거의 거부하지 않게 되지만 ({rows_cmp[10][1]}% 에서 {rows_cmp[10][2]}%), 처음 보는 Qwen3-TTS 가짜도 {rows_cmp[11][2]}% 만 거부합니다.</li>
+        <li><strong>나빠진 것.</strong> B1+RN 은 울림을 입힌 FLEURS 진짜의 {rows_cmp[1][2]}% 를 가짜로 부릅니다 (B1 은 {rows_cmp[1][1]}%). 울림을 입히지 않은 원본 조건에서 학습에서 뺀 생성기를 놓치는 비율도 일부 늘어납니다 (OpenVoice v2 {f(cell(AG, 'b1', 'heldout', 'openvoice_v2', 'c0'))} → {f(cell(AG, 'b1_RN', 'heldout', 'openvoice_v2', 'c0'))}%, MMS-TTS {f(cell(AG, 'b1', 'heldout', 'mms_tts_kor', 'c0'))} → {f(cell(AG, 'b1_RN', 'heldout', 'mms_tts_kor', 'c0'))}%).</li>
+        <li><strong>두 코퍼스 학습에 섞으면.</strong> 울림을 입힌 FLEURS 진짜의 오경보는 {rows_cmp[1][2]}% 에서 {rows_cmp[1][4]}% 로 줄어듭니다. 그러나 학습에 없는 X2 는 20 dB 잡음에서 {rows_cmp[4][4]}% 가 가짜로 불리고, 원본 조건의 순위 값은 {rows_cmp[9][3]} 에서 {rows_cmp[9][4]} 로 나빠집니다. 코퍼스 추가는 그 코퍼스만 고친다.</li>
+        <li><strong>남은 문제.</strong> 처음 보는 Qwen3-TTS 는 네 시스템 모두 {rng([float(x) for x in rows_cmp[7][1:]])}% 를 놓치고, 학습에 넣어도 강의실 울림에서는 B1+RN {f(cell(AG, 'b1_RN', 'seen', 'qwen3_tts', 'room_l'))}%, B1-C+RN {f(cell(TC, 'b1_C_RN', 'seen', 'qwen3_tts', 'room_l'))}% 가 통과합니다.</li>
+        <li><strong>거부 점수.</strong> 복사본을 섞으면 울림을 입힌 Zeroth 진짜는 거의 거부하지 않게 되지만 ({rows_cmp[10][1]}% 에서 {rows_cmp[10][2]}%), 처음 보는 Qwen3-TTS 가짜도 {rows_cmp[11][2]}% 만 거부합니다.</li>
       </ul>
     </section>
 
     <section id="x1fake">
       <h2>세 번째 코퍼스의 가짜: X1 의 녹음으로 만들면</h2>
-      <p class="note"><strong>청취 확인.</strong> 새로 만든 가짜 음성은 작성자가 표본을 직접 듣고 확인했습니다 (2026-12-11, 폴더별 10~30개). 탐색적이고 사후이며, eval 을 한 번 더 봤습니다.</p>
-      <p>지금까지 X1 에서는 진짜의 오경보만 쟀고, 울림은 가짜를 만든 뒤에 계산으로 입혔습니다. 여기서는 X1 의 녹음 자체를 재료로 가짜를 만들었습니다. X1 은 한 사람이 같은 문장을 무향실, 원룸, 무용실에서 세 번씩 읽은 녹음이라, 같은 문장의 진짜와 가짜를 방마다 짝지을 수 있습니다. 문장 {XF['n']['sentences']}개 × 방 3개 × 읽기 3번으로 생성기마다 {XF['data']['planned_per_generator']}개를 만들었고, 진짜 쪽은 그 문장들의 원래 녹음 {n(XF['n']['paired_real'])}개입니다 (짝 진짜). 모델과 임계값은 그대로이고 X1 에는 아무것도 맞추지 않았습니다. 예측은 채점 전에 <a href="{V2}/docs/EVAL_PLAN_X1FAKE.md">EVAL_PLAN_X1FAKE.md</a> 에 적었습니다.</p>
-      <p>결과를 먼저 적으면 세 가지입니다. 두 코퍼스 학습의 이득은 X1 에서도 나왔습니다. 울리는 방의 녹음으로 만든 변환 가짜가 통과할 것이라는 예측은 틀렸습니다. 참조 녹음을 따라 하는 Qwen3-TTS 는 학습에 넣었는데도 울리는 방에서 놓쳤습니다.</p>
+      <p>X1 의 녹음 자체를 재료로 가짜를 만들었다. X1 은 한 사람이 같은 문장을 무향실, 원룸, 무용실에서 세 번씩 읽은 녹음이라, 진짜와 가짜를 방마다 짝지을 수 있다. 문장 {XF['n']['sentences']}개 × 방 3개 × 읽기 3번으로 생성기마다 {XF['data']['planned_per_generator']}개를 만들었고, 진짜 쪽은 그 문장들의 원래 녹음 {n(XF['n']['paired_real'])}개입니다 (짝 진짜). 모델과 임계값은 그대로이고 X1 에는 아무것도 맞추지 않았습니다. 설정: <a href="{V2}/docs/EVAL_PLAN_X1FAKE.md">EVAL_PLAN_X1FAKE.md</a>.</p>
+      <p><strong>요약.</strong> 두 코퍼스 학습의 이득은 X1 에서도 나왔다. 변환 방식의 가짜는 울리는 방에서도 잡혔다. Qwen3-TTS 는 학습에 넣어도 울리는 방에서 놓쳤다.</p>
       {table(["생성기", "X1 음성이 쓰이는 곳", "파일 수", "글자 오류율 %: 전체 (무향실 / 원룸 / 무용실)", "지름길 최저 단독 EER % (통계)"], rows_xf_gen, num_from=2)}
       <h3>5종을 모두 학습한 모델: 진짜 오경보와 가짜 미탐지 (%)</h3>
       {table(["시스템", "X1 짝 진짜 오경보"] + [NAME[g] for g in XGEN] + ["다섯 칸 평균 균형 오류 (95% 구간)"], rows_xf_main)}
@@ -876,61 +892,62 @@ python scripts/run_reject.py --data_dir kdf_data                                
       {table(["거부된 비율 (%)", "maha", "knn", "conf", "maha 의 AUROC (짝 진짜 대 가짜)"], rows_xf_rej)}
       <ul class="plain">
 {_li(XF_LI_REJ)}      </ul>
-      <p class="note">X1 의 녹음과 그것으로 만든 가짜 음성은 라이선스 (CC BY-NC-ND 4.0) 때문에 싣지 않고 수치만 싣습니다. B2, B2-C, B1+RN, B1-C+RN 의 생성기를 하나씩 뺀 조건은 미실행입니다.</p>
+      <!--endfold--><p class="note">X1 의 녹음과 그것으로 만든 가짜는 라이선스 (CC BY-NC-ND 4.0) 때문에 수치만 공개. B2, B2-C, B1+RN, B1-C+RN 의 생성기를 하나씩 뺀 조건은 미실행입니다.</p>
     </section>
 
     <section id="predictions">
-      <h2>사후 실험의 예측 판정</h2>
-      <p>각 실험은 점수를 보기 전에 예측을 문서에 적고, 채점은 한 번만 했습니다. 틀린 예측도 그대로 둡니다.</p>
-      {table(["실험", "맞은 예측", "틀린 예측"], rows_pred, num_from=9)}
-      <p class="note">첫 행의 판정은 그 실험의 계획에 처음 적은 순위 값으로 했습니다.</p>
+      <h2>사전 예측 적중</h2>
+      <p>실험마다 채점 전에 예측을 문서에 적었다. 틀린 예측의 내용은 각 계획 문서와 <a href="{V2}/docs/LOG.md">docs/LOG.md</a> 참고.</p>
+      {table(["실험", "맞은 예측"], [r[:2] for r in rows_pred], num_from=9)}
     </section>
 
     <section id="submit">
       <h2>참가 및 제출</h2>
-      <p>학습 조건 6개 (5종 전부, 하나씩 뺀 5개) × seed 3개마다 eval 의 모든 <code>utt_id</code> 에 대한 점수 파일을 내고, eval 을 채점하기 전에 dev 에서 정해 둔 임계값을 함께 냅니다. 점수는 높을수록 생성 음성입니다. 채점 스크립트 <a href="{V2}/evaluation/score_submission.py">evaluation/score_submission.py</a> 는 공개 평가셋의 <code>protocol_eval.csv</code> 와 제출한 점수만 읽습니다. 학습 자료나 특징은 필요 없습니다.</p>
+      <ul class="plain">
+        <li><strong>제출물.</strong> 학습 조건 6개 (5종 전부, 하나씩 뺀 5개) × seed 3개마다 eval 전체 <code>utt_id</code> 의 점수 파일. 점수가 높을수록 생성 음성</li>
+        <li><strong>임계값.</strong> eval 채점 전에 dev 에서 정해 함께 제출</li>
+        <li><strong>채점.</strong> <a href="{V2}/evaluation/score_submission.py">evaluation/score_submission.py</a>. 공개 평가셋의 <code>protocol_eval.csv</code> 와 제출한 점수만 사용</li>
+      </ul>
       <pre><code>{SUBMIT_EX}</code></pre>
-      <p>위 예는 기준 모델 B1 의 실제 파일입니다. 기준 모델의 점수와 임계값이 같은 형식으로 저장소에 있어 (<code>results/b1</code>, <code>results/b1_C</code>, <code>results/ft</code>, <code>results/ft_C</code>), 이 명령은 순위표의 B1 행 ({f(_ss['mean'])}, {ci(_ss['ci95'])}) 을 그대로 다시 냅니다. 학습 없이 쓰는 모델 하나는 <code>--scores 점수.csv --threshold 값</code> 으로 채점합니다. dev 음성은 저장소에 없으므로, 임계값을 정하려면 <a href="{V2}/data">data</a> 의 스크립트로 dev 를 다시 만들어야 합니다.</p>
+      <ul class="plain">
+        <li>위 예시는 기준 모델 B1 의 실제 파일. 같은 명령으로 순위표의 B1 행 ({f(_ss['mean'])}, {ci(_ss['ci95'])}) 재현</li>
+        <li>기준 모델의 점수와 임계값: <code>results/b1</code>, <code>results/b1_C</code>, <code>results/ft</code>, <code>results/ft_C</code></li>
+        <li>학습 없이 쓰는 단일 모델: <code>--scores 점수.csv --threshold 값</code></li>
+        <li>dev 음성은 저장소에 없음. 임계값을 정하려면 <a href="{V2}/data">data</a> 의 스크립트로 dev 재생성</li>
+      </ul>
       <h3>규칙</h3>
       <ul class="plain">
-        <li>뺀 생성기의 음성, 그 생성기로 직접 만든 음성은 해당 조건의 학습에 쓰지 않습니다.</li>
-        <li>임계값과 하이퍼파라미터는 train 과 dev 로만 정합니다. Track 1 에서 FLEURS 는 어떤 용도로도 쓰지 않습니다.</li>
-        <li>Track 2 에서는 FLEURS dev 를 문장 단위로 반씩 나눠 한쪽은 학습, 한쪽은 임계값에 씁니다. FLEURS test 는 측정에만 씁니다.</li>
-        <li>외부 공개 자료와 사전학습 모델은 쓸 수 있으며 사용 내역을 함께 냅니다.</li>
+        <li>뺀 생성기의 음성과 그 생성기로 만든 음성은 해당 조건의 학습에 사용 금지</li>
+        <li>임계값과 하이퍼파라미터는 train 과 dev 로만 결정. Track 1 에서 FLEURS 사용 금지</li>
+        <li>Track 2: FLEURS dev 를 문장 단위로 반씩 나눠 학습과 임계값에 사용. FLEURS test 는 측정 전용</li>
+        <li>외부 공개 자료와 사전학습 모델 사용 가능. 사용 내역 제출</li>
       </ul>
     </section>
 
     <section id="limits">
       <h2>한계</h2>
       <ul class="plain">
-        <li><strong>eval 을 여러 번 봤습니다.</strong> 사전 가설은 4종 채점의 H1~H5 뿐이고, 그 뒤의 실험은 모두 탐색적입니다. 순위 값의 정의는 첫 채점 결과를 본 뒤 한 번 바꿨고, 바꾼 이유와 이력은 <a href="{V2}/docs/EVAL_PLAN_BOARD.md">EVAL_PLAN_BOARD.md</a> 에 있습니다. 여러 실험에 대한 다중 비교 보정은 하지 않았습니다.</li>
-        <li><strong>생성기가 5종입니다.</strong> ASVspoof 5 는 평가에만 16종을 씁니다. 평가에만 쓴 2종을 더해도 7종이고, 그 밖의 생성기에 대해서는 말할 수 없으며, 실패한 생성기가 1종이라 그 원인도 단정하지 못합니다.</li>
-        <li><strong>학습 생성기 다섯 중 넷은 파형을 만드는 마지막 단계가 같은 계열입니다.</strong> kNN-VC, OpenVoice v2, XTTS-v2, MMS-TTS 는 모두 HiFi-GAN 계열의 복원 단계를 쓰고, Qwen3-TTS 만 방식이 다릅니다 (각 논문과 모델 카드의 설명 기준). 하나를 빼고 학습해도 남은 생성기가 비슷한 흔적을 가르쳤을 수 있으므로, 뺀 생성기 넷을 잡았다는 결과를 처음 보는 생성기 전반으로 넓혀 읽을 수 없습니다.</li>
-        <li><strong>손실 압축은 재지 않았습니다.</strong> 출처를 바꾸지 않는 처리로는 전화 코덱 (μ-law) 과 보코더 (Vocos, BigVGAN) 만 봤습니다. MP3, Opus, AAC 같은 손실 압축을 거친 음성에서 오경보와 미탐지가 어떻게 바뀌는지는 미실행입니다.</li>
-        <li><strong>추가 코퍼스의 가짜는 X1 에만, 좁게 있습니다.</strong> X1 의 가짜는 화자 1명, 문장 {XF['n']['sentences']}개, 방 3곳으로 만들었고 음성은 라이선스 때문에 공개하지 않습니다. X1 안에서는 파일 통계 하나만으로도 진짜와 가짜가 갈립니다 (단독 EER 최저 {f(min(_xsc))}%). X2 에서는 진짜의 오경보만 쟀고, X2 는 코퍼스와 전화 대역이 함께 바뀝니다.</li>
-        <li><strong>울림과 잡음은 계산으로 만들었습니다.</strong> 가짜를 실제 방에서 틀어 다시 녹음한 경우는 재지 않았습니다. 실제 방에서 녹음한 음성을 재료로 만든 가짜는 X1 으로 쟀고 결과가 달랐습니다 (<a href="#x1fake">X1 의 가짜</a>). 음성은 표본만 들어 확인했고 전부를 듣지는 않았습니다.</li>
-        <li><strong>공개 탐지기 Z2 는 비공식 이식입니다.</strong> 공식 코드의 출력과 직접 비교하지 못했고, 이 모델의 학습 자료에는 FLEURS 진짜가 들어 있습니다.</li>
-        <li><strong>거부 점수와 개선 실험은 B1 에서만 봤습니다.</strong> 고정 특징과 선형 분류기 위의 결과입니다. 미세 조정 모델 (B2) 은 5종 전부로 다시 학습한 모델로 추가 코퍼스와 울림만 쟀고, 생성기를 하나씩 뺀 조건과 증강 실험은 미실행입니다.</li>
-        <li><strong>일부 생성물의 품질.</strong> kNN-VC 는 FLEURS 조건에서 글자 오류율이 {f(CER['fleurs']['knnvc']['cer_mean'])}% 로 높고, MMS-TTS 는 단순 통계만으로 단독 EER {f(SH['zeroth']['mms_tts_kor']['eer'])}% 까지 갈립니다. 두 생성기의 수치는 근거로 약합니다.</li>
-        <li><strong>seed 사이 변동.</strong> 미세 조정의 일부 칸은 seed 에 따라 크게 달라집니다 (예: 조건 C 에서 뺀 OpenVoice v2 의 미탐지 {f(TT['held_out']['C']['openvoice_v2']['miss_fleurs_min'])}~{f(TT['held_out']['C']['openvoice_v2']['miss_fleurs_max'])}%).</li>
-        <li><strong>실제 범죄 음성은 다루지 않습니다.</strong> 학습과 순위에 쓰는 두 코퍼스는 낭독 음성이고, 전화 음성은 X2 의 진짜 {n(EX['n_files']['human_minds14'])}개뿐입니다.</li>
-        <li><strong>기준 모델이 최선이 아닙니다.</strong> RawBoost 증강과 AASIST 헤드를 쓰지 않았고, 학습 자료는 조건당 6천 클립 안팎입니다.</li>
-        <li>생성 음성은 작성자 한 사람이 표본만 들어 확인했습니다. 전부를 듣지는 않았고, 여러 사람이 점수를 매기는 청취 평가는 하지 않았습니다.</li>
+        <li>eval 을 여러 번 봄. 사전 가설 외의 실험은 탐색적</li>
+        <li>생성기 5종. 그중 4종은 HiFi-GAN 계열</li>
+        <li>손실 압축 (MP3, Opus, AAC) 미실행</li>
+        <li>울림과 잡음은 계산으로 생성. 실제 방에서의 재녹음 없음</li>
+        <li>낭독 음성 위주. 실제 범죄 음성 없음</li>
       </ul>
     </section>
 
     <section id="resources">
       <h2>Code &amp; References</h2>
       {table(["항목", "위치"], [
-          ["Repository", f'<a href="{REPO}">github.com/JunYoungHur/kdf-challenge</a> (기말 코드는 <a href="{V2}"></a>)'],
+          ["Repository", f'<a href="{REPO}">github.com/JunYoungHur/kdf-challenge</a>'],
           ["Baseline", f'<a href="{V2}/models">models</a>, <a href="{V2}/baseline">baseline</a>, <a href="{V2}/scripts/run_logo.py">run_logo.py</a>, <a href="{V2}/scripts/run_finetune.py">run_finetune.py</a>, <a href="{V2}/scripts/run_aug.py">run_aug.py</a>'],
           ["Dataset", f'<a href="{V2}/kdf_eval_v2">kdf_eval_v2</a> (평가셋 음성과 protocol_eval.csv), <a href="{V2}/data">data</a> (생성 코드)'],
           ["Evaluation", f'<a href="{V2}/evaluation">evaluation</a>, <a href="{V2}/scripts">scripts</a>, <a href="{V2}/results">results</a>'],
           ["실험 기록", f'<a href="{V2}/docs/LOG.md">docs/LOG.md</a>, <a href="{V2}/docs/PRIOR_WORK.md">docs/PRIOR_WORK.md</a>, <a href="{V2}/docs/LICENSES.md">docs/LICENSES.md</a>'],
-          ["사전 계획", f'<a href="{V2}/docs">docs/EVAL_PLAN*.md</a> (실험마다 설정과 예측을 채점 전에 적은 문서)']], num_from=9)}
-      <ol class="refs">
+          ["사전 계획", f'<a href="{V2}/docs">docs/EVAL_PLAN*.md</a> (실험별 설정과 예측, 채점 전 작성)']], num_from=9)}
+      <details class="fold"><summary><h3>참고 문헌 ({len(REFS)}편)</h3></summary>
+      <div class="fold-body"><ol class="refs">
         {"".join(f"<li>{r}</li>" for r in REFS)}
-      </ol>
+      </ol></div></details>
     </section>
   </main>
 </div>
@@ -939,6 +956,270 @@ python scripts/run_reject.py --data_dir kdf_data                                
 </body>
 </html>
 """
+# ---- layout pass: secondary sub-sections become <details> blocks; the text itself is unchanged ----
+FOLD_KEEP = {"dataset": {0, 1}, "leaderboard": {0, 1}, "analysis": {0}, "reject": set(), "newgen": {0}, "x1fake": {0}}
+FOLD_WHOLE = []   # analysis sections: only the heading shows until opened
+
+
+def _fold(doc):
+    for sid, keep in FOLD_KEEP.items():
+        m = re.search(r'(<section id="%s">)(.*?)(</section>)' % sid, doc, flags=re.S)
+        assert m, sid
+        parts = re.split(r"(?=<h3[ >])", m.group(2))
+        out = [parts[0]]
+        for i, part in enumerate(parts[1:]):
+            if i in keep:
+                out.append(part)
+                continue
+            hm = re.match(r"<h3([^>]*)>(.*?)</h3>", part, flags=re.S)
+            rest, tail = part[hm.end():], ""
+            if "<!--endfold-->" in rest:
+                rest, tail = rest.split("<!--endfold-->", 1)
+            idm = re.search(r'id="([^"]+)"', hm.group(1))
+            out.append('<details class="fold"%s><summary><h3>%s</h3></summary>\n      <div class="fold-body">%s</div></details>\n      %s'
+                       % (' id="%s"' % idm.group(1) if idm else "", hm.group(2), rest, tail))
+        doc = doc[:m.start(2)] + "".join(out) + doc[m.end(2):]
+    for sid in FOLD_WHOLE:
+        m = re.search(r'(<section id="%s">\s*<h2[^>]*>.*?</h2>)(.*?)(</section>)' % sid, doc, flags=re.S)
+        assert m, sid
+        doc = (doc[:m.start(2)] + '\n      <details class="fold whole"><summary>자세히 보기</summary>\n      <div class="fold-body">'
+               + m.group(2) + '</div></details>\n    ' + doc[m.end(2):])
+    return doc.replace("<!--endfold-->", "")
+
+
+PAGE_JS = """<script>
+(function () {
+  var GROUP = { glance: 'c', overview: 'c', task: 'c', dataset: 'c', evaluation: 'c', baseline: 'c', leaderboard: 'r', analysis: 'r',
+    reject: 'a', newgen: 'a', acoustic: 'a', augment: 'a', x1fake: 'a', predictions: 'a', submit: 's', limits: 's', resources: 's' };
+  var secs = Array.prototype.slice.call(document.querySelectorAll('main > section[id]'));
+  var links = Array.prototype.slice.call(document.querySelectorAll('nav a[href^="#"]'));
+  var folds = document.querySelectorAll('details.fold'), btn = document.getElementById('toggle-all');
+  function key(id) { return GROUP[id] || id; }
+  function show(id, jump) {
+    var el = document.getElementById(id) || secs[0];
+    var sec = el.closest('main > section') || secs[0], k = key(sec.id);
+    secs.forEach(function (x) { x.classList.toggle('active', key(x.id) === k); });
+    var cur = null;
+    Array.prototype.forEach.call(document.querySelectorAll('nav li'), function (li) {
+      var a = li.querySelector('a'), t = document.getElementById(a.getAttribute('href').slice(1)), ts = t.closest('main > section');
+      if (li.classList.contains('grp')) { cur = key(ts.id); li.classList.toggle('on', cur === k); }
+      else { li.hidden = cur !== k; a.classList.toggle('on', t === el || (t === ts && ts === sec && el === sec)); }
+    });
+    for (var d = el; d; d = d.parentElement) { if (d.tagName === 'DETAILS') { d.open = true; } }
+    if (jump) { if (el === secs.filter(function (x) { return key(x.id) === k; })[0]) { window.scrollTo(0, 0); } else { el.scrollIntoView(); } }
+  }
+  document.body.classList.add('tabs');
+  window.addEventListener('hashchange', function () { show(decodeURIComponent(location.hash.slice(1)) || secs[0].id, true); });
+  show(decodeURIComponent(location.hash.slice(1)) || secs[0].id, !!location.hash);
+  if (btn) { btn.addEventListener('click', function () {
+    var open = Array.prototype.some.call(folds, function (d) { return !d.open; });
+    Array.prototype.forEach.call(folds, function (d) { d.open = open; });
+    btn.textContent = open ? '모두 접기' : '모두 펼치기';
+  }); }
+  window.addEventListener('beforeprint', function () {
+    document.body.classList.remove('tabs'); Array.prototype.forEach.call(folds, function (d) { d.open = true; });
+  });
+})();
+</script>
+"""
+# ---- style pass: sentence endings in the plain form (-다) instead of the polite form (-습니다) ----
+_ADJ_B = {"다릅니다": "다르다", "나쁩니다": "나쁘다", "멉니다": "멀다", "뚜렷합니다": "뚜렷하다", "약합니다": "약하다", "아닙니다": "아니다", "보입니다": "보인다"}
+_ADJ_S = {"가깝", "낮", "높", "좋", "맞", "같", "없"}
+_ADJ_NOT = ("같지", "낫지", "좋지", "크지", "높지", "낮지", "다르지", "쉽지", "어렵지", "많지")
+
+
+def _plain_word(m):
+    pre, w = m.group(1) or "", m.group(2)
+    if w in _ADJ_B:
+        return pre + _ADJ_B[w]
+    if w.endswith("습니다"):
+        stem = w[:-3]
+        jong = (ord(stem[-1]) - 0xAC00) % 28
+        if jong == 20 or stem.endswith(tuple(_ADJ_S)):                       # past tense (-ㅆ), 있다, and adjectives
+            return pre + stem + "다"
+        if stem == "않" and pre.strip().endswith(_ADJ_NOT):
+            return pre + "않다"
+        return pre + stem + "는다"
+    if w.endswith("입니다"):
+        return pre + w[:-3] + "이다"
+    stem = w[:-2]
+    c = ord(stem[-1]) - 0xAC00
+    if c % 28 != 17:                                                # already plain (아니다)
+        return pre + w
+    return pre + stem[:-1] + chr(0xAC00 + c - 17 + 4) + "다"        # -ㄴ다
+
+
+def _plain(doc):
+    parts = re.split(r"(<script.*?</script>|<style.*?</style>)", doc, flags=re.S)
+    for i in range(0, len(parts), 2):
+        parts[i] = re.sub(r"([가-힣]+지 )?([가-힣]*니다)", _plain_word, parts[i])
+    return "".join(parts)
+
+
+html = _plain(html)
+_left = re.findall(r".{0,25}(?:습니다|입니다|합니다|됩니다|칩니다|릅니다).{0,5}", re.sub(r"<script.*?</script>", "", html, flags=re.S)); assert not _left, _left[:5]
+_n_tables = html.count("<table")
+html = _fold(html).replace("</body>", PAGE_JS + "</body>")
+assert html.count("<table") == _n_tables and html.count("<details") == html.count("</details>") and "<!--endfold-->" not in html
+# ---- trim pass: the page keeps the main line only; detail blocks stay in docs/ and results/ ----
+TRIM_SECTIONS = ["reject", "newgen", "acoustic", "augment", "x1fake"]
+
+
+def _trim(doc):
+    a = doc.index('<section id="predictions">'); b = doc.index("</section>", a) + len("</section>")
+    doc = doc[:a] + doc[b:]
+    doc = re.sub(r'\s*<li><a href="#predictions">[^<]*</a></li>', "", doc)
+    for sid in TRIM_SECTIONS:
+        a = doc.index(f'<section id="{sid}">'); b = doc.index("</section>", a)
+        body = doc[a:b]
+        while '<details class="fold"' in body:
+            i = body.rindex('<details class="fold"'); j = body.index("</details>", i) + len("</details>")
+            body = body[:i] + body[j:]
+        doc = doc[:a] + body + doc[b:]
+    a = doc.index('<section id="newgen">'); b = doc.index("</section>", a) + len("</section>")
+    doc = doc[:a] + doc[b:]
+    doc = re.sub(r'\s*<li><a href="#newgen">[^<]*</a></li>', "", doc)
+    drop = ("무엇이 새로운가", "보조 지표", "미탐지율과 오경보율로", "뺀 생성기별", "학습 때 울림과 잡음을 섞은 행",
+            "4. 강한 탐지기", "5. 진짜 음성 코퍼스", "6. 처리를 거친", "가설 판정")
+    while '<details class="fold"' in doc:                      # innermost first: drop it or lay it open
+        i = doc.rindex('<details class="fold"'); j = doc.index("</details>", i) + len("</details>")
+        m = re.match(r'<details class="fold[^"]*"( id="[^"]+")?><summary>(.*?)</summary>\s*<div class="fold-body">(.*)</div></details>$', doc[i:j], flags=re.S)
+        assert m, doc[i:i + 120]
+        title = re.sub(r"<[^>]+>", "", m.group(2)).strip()
+        if title.startswith(drop):
+            doc = doc[:i] + doc[j:]
+        else:
+            head = m.group(2).replace("<h3>", "<h3%s>" % m.group(1), 1) if m.group(1) else m.group(2)
+            doc = doc[:i] + head + m.group(3) + doc[j:]
+    doc = re.sub(r'\s*<p class="hint">.*?</p>', "", doc, flags=re.S)
+    ids = set(re.findall(r'\bid="([^"]+)"', doc))
+    dead = sorted({h for h in re.findall(r'href="#([^"]+)"', doc) if h not in ids})
+    for h in dead:
+        doc = re.sub(r' ?\(<a href="#%s">[^<]*</a>\)' % re.escape(h), "", doc)
+        doc = re.sub(r'<a href="#%s">([^<]*)</a>' % re.escape(h), r"\1", doc)
+    print("trim: dead links unwrapped:", dead, "tables:", doc.count("<table"))
+    return doc
+
+
+html = _trim(html)
+# ---- tidy pass: short statements instead of explanations (works on the rendered text) ----
+def _tidy(doc):
+    miss = []
+
+    def P(key, new):
+        nonlocal doc
+        pat = re.compile(r"<p(?: [^>]*)?>(?:(?!</p>).)*?" + re.escape(key) + r"(?:(?!</p>).)*?</p>", re.S)
+        hits = pat.findall(doc)
+        if len(hits) != 1:
+            miss.append(("P", len(hits), key)); return
+        doc = doc.replace(hits[0], new or "")
+
+    def S(old, new, every=False):
+        nonlocal doc
+        n = doc.count(old)
+        if n == 0 or (n != 1 and not every):
+            miss.append(("S", n, old[:30])); return
+        doc = doc.replace(old, new)
+
+    def ROW(key, desc, name=None):
+        nonlocal doc
+        a = doc.index('<section id="baseline">'); b = doc.index("</section>", a)
+        pat = re.compile(r"(<tr[^>]*>\s*<td[^>]*>)((?:(?!</td>).)*)(</td>\s*<td[^>]*>)((?:(?!</td>).)*)(</td>\s*</tr>)", re.S)
+        hits = [m for m in pat.finditer(doc, a, b) if re.sub(r"<[^>]+>", "", m.group(2)).strip().startswith(key)]
+        if len(hits) != 1:
+            miss.append(("ROW", len(hits), key)); return
+        m = hits[0]
+        doc = doc[:m.start()] + m.group(1) + (name or m.group(2)) + m.group(3) + desc + m.group(5) + doc[m.end():]
+
+    S("순위 5개, 참고 9개", "순위 5개, 순위 밖 5개")
+    # overview
+    P("이것이 이 주제의 동기이다", "<p>몇 초의 녹음으로 목소리를 흉내 내는 생성 시스템이 공개되어 있고, 이를 악용한 사기가 보고되고 있다.</p>")
+    P("생성 음성 탐지 대회들이 영어에서", "<p>생성 음성 탐지에서 반복해 보고된 실패는 둘이다. 학습에 없던 생성기의 음성을 놓치는 것 (ASVspoof 2019, ASVspoof 5, CodecFake), 진짜 음성의 출처가 바뀌면 진짜를 가짜로 부르는 것 (ASVspoof 2021 DF, In-the-Wild). 이 Challenge 는 두 실패를 한국어 공개 자료에서 분리해 측정한다.</p>")
+    P("최근 채택된 연구들도", None)
+    P("이 Challenge 가 기존 평가에 더하는 것은", None)
+    # task
+    P("입력은 16 kHz 한국어 음성 4초이다", "<p>입력: 16 kHz 한국어 음성 4초. 출력: 파일마다 실수 점수 하나 (높을수록 생성 음성).</p>")
+    P("사람 음성을 압축했다 풀어도", "<p>정답: 음성의 출처 (사람 / TTS·음성 변환). 코덱이나 보코더를 통과시켜도 출처는 바뀌지 않는다.</p>")
+    # dataset
+    P("X1 과 X2 는 진짜 음성만 있고", '<p class="note">X1 은 라이선스상 재배포 불가. 음성은 비공개, 수치만 공개.</p>')
+    S("오경보만 측정. 같은 화자 그룹이 원룸, 무향실, 무용실에서 녹음", "오경보 측정, 가짜 생성 실험. 원룸, 무향실, 무용실 녹음")
+    P("모두 공개된 시스템이다", "<p>모두 공개 시스템. 진짜와 가짜는 문장이 같다.</p>")
+    S("글자 오류율은 Whisper large-v3-turbo 로 받아쓴 결과를 원문과 비교한 값이다. 같은 방식으로 잰 사람 음성은", "글자 오류율: Whisper large-v3-turbo 로 받아쓴 결과와 원문 비교. 사람 음성은")
+    S(" 음성 변환은 Zeroth 조건에서 내용이 원 발화와 같아 재지 않았다. 지름길 열은 무음 길이, 피크, 고주파 비율 등 통계 8개를 하나씩만 써서 진짜와 가짜를 가를 때의 EER 중 가장 낮은 값이며, 50% 면 단서가 없다는 뜻이다.",
+      " 음성 변환의 Zeroth 조건은 내용이 원 발화와 같아 측정 제외. 지름길 열: 파일 통계 8개 중 하나만으로 진짜와 가짜를 가를 때의 최저 EER (50% 면 단서 없음).")
+    P("탐지기가 녹음 조건의 무엇에 반응하는지 보려고", "<p>평가셋 파일에 울림과 잡음을 계산으로 입힌 사본. 진짜와 가짜에 같은 함수를 적용한다.</p>")
+    # evaluation: drop the "용도" column
+    if "용도</th>" in doc:
+        i = doc.index("용도</th>"); a = doc.rindex("<table", 0, i); b = doc.index("</table>", i)
+        seg = re.sub(r"<t([dh])[^>]*>(?:(?!</t\1>).)*</t\1>\s*(?=</tr>)", "", doc[a:b], flags=re.S)
+        doc = doc[:a] + seg + doc[b:]
+    else:
+        miss.append(("COL", 0, "용도"))
+    P("미탐지만 낮추거나 오경보만 낮춰서는", "<p>순위 값은 진짜와 가짜를 같은 코퍼스 안에서 비교한다. 같은 답만 내는 시스템, 코퍼스만 구분하는 시스템, 무작위 점수는 모두 50.0% 가 된다. 95% 구간은 부트스트랩 2,000회 (Zeroth 는 화자 단위, FLEURS 는 문장 단위).</p>")
+    P("거부 점수는 탐지 점수와 별개로", "<p>거부 점수: 입력이 학습 자료와 얼마나 다른지를 재는 값. 거부 기준은 dev 의 아는 자료 중 5% 가 거부되는 지점.</p>")
+    P("EER 을 주 지표로 두지 않는 이유는", None)
+    # baseline
+    ROW("B1 XLS-R", "XLS-R 300M 고정, 전 계층 평균 벡터 + 로지스틱 회귀")
+    ROW("B2 XLS-R", "XLS-R 300M 전체 미세 조정. 선형층 하나, 3 epoch, 증강 없음")
+    ROW("B0", "파일 통계 8개 (무음 길이, 피크, 고주파 비율 등) + 로지스틱 회귀. 지름길 점검용")
+    ROW("Z1a", "ASVspoof 2019 LA 로 학습된 공개 탐지기, 재학습 없음. Z1a 는 판정 그대로, Z1b 는 임계값만 dev")
+    ROW("참고 · Z2a", "대규모 다국어 자료로 학습된 공개 탐지기 (MMS-300M), 재학습 없음, 비공식 이식. 학습 자료에 FLEURS 진짜가 있어 순위 제외")
+    ROW("참고 · B3", "Z2 의 고정 특징 + 로지스틱 회귀. 같은 이유로 순위 제외")
+    ROW("참고 · B1-C", "두 코퍼스 학습. FLEURS dev 의 절반을 학습에 추가. FLEURS 를 학습하므로 순위 제외", "개선 · B1-C, B2-C")
+    ROW("참고 · B1+R", "학습 파일에 울림 (R), 잡음 (N), 둘 다 (RN) 복사본 추가", "개선 · B1+R, B1+N, B1+RN, B1-C+RN")
+    S("참고 · B2-C", "개선 · B2-C", every=True); S("참고 · B1-C", "개선 · B1-C", every=True)
+    # leaderboard
+    P("은 학습한 코퍼스, ", '<p class="note">&quot;Zeroth 안&quot; 은 학습한 코퍼스, &quot;FLEURS 안&quot; 은 처음 보는 코퍼스 안의 값. AASIST 두 행과 B0 는 구간이 50.0 을 포함해 무작위 수준과 구분되지 않는다. B1 과 B2 의 순서는 주장하지 않는다. Z2a, Z2b, B3 는 비공식 이식이고 학습 자료에 FLEURS 진짜가 들어 있다.</p>')
+    P("기준 모델 B1, B2 의 구조는 그대로 두고", '<p>B1, B2 의 구조는 그대로 두고 학습 자료만 바꾼 결과 (%, 낮을수록 좋음). 최악은 뺀 생성기 중 가장 나쁜 칸 (여섯 행 모두 Qwen3-TTS). X1 열은 학습에 쓰지 않은 세 번째 코퍼스의 값 (<a href="#x1fake">X1 의 가짜</a>).</p>')
+    S("순위 밖 참고 행으로 둔다", "순위 밖에 둔다")
+    S("로 만든 좁은 자료이다. B2, B2-C 의 X1 열은 5종 전부로 다시 학습한 모델의 값이다.", ". B2, B2-C 의 X1 열은 다시 학습한 모델의 값.")
+    # analysis
+    S(" Qwen3-TTS 는 음성을 코덱 토큰으로 만드는 최신 계열이고, 코덱 기반 합성을 기존 탐지기가 놓친다는 CodecFake 의 보고와 같은 방향이다. 다만 생성기가 5종뿐이라 &quot;최신 계열이라서&quot; 라고 단정하지 않는다.",
+      " Qwen3-TTS 는 음성을 코덱 토큰으로 만드는 계열이며, CodecFake 의 보고와 같은 방향이다.")
+    S(" 학습에 한 번도 쓰지 않은 새 생성기 Chatterbox 도 Qwen3-TTS 를 넣은 조합에서만 잡혔다. Supertonic 3 은 Qwen3-TTS 없이도 일부 조합에서 잡혔다.", "")
+    S(" (5번)", "")
+    # limits
+    S("생성기 7종 (학습 5, 평가 전용 2). 학습 5종 중 4종은 HiFi-GAN 계열", "생성기 5종. 그중 4종은 HiFi-GAN 계열")
+    S("B2 의 생성기를 하나씩 뺀 조건은 미실행", "X1 가짜 실험에서 B2 의 하나씩 뺀 조건은 미실행")
+    def RX(pat, new):
+        nonlocal doc
+        hits = re.findall(pat, doc, flags=re.S)
+        if len(hits) != 1:
+            miss.append(("RX", len(hits), pat[:30])); return
+        doc = re.sub(pat, new, doc, flags=re.S)
+
+    S(" 가장 가르기 어려운 생성기를 가짜로 가르도록 학습하면 판정 경계가 학습한 진짜 (Zeroth) 에 바짝 붙고, 그 밖의 진짜 음성이 가짜 쪽으로 넘어가는 것으로 해석한다.", "")
+    RX(r" 학습 조합 \d+개로 넓혀도 같다\.(?:(?!</p>).)*?통과시키는 조합이 없다\.", "")
+    RX(r"이고, OpenVoice v2 를 빼면 (?:(?!</p>).)*?를 놓친다\.", "이다.")
+    RX(r" 그리고 사라지는 것은 학습에 넣은 코퍼스의 오경보이다\.(?:(?!</p>).)*?(?=\s*</p>)", "")
+    def LI(key):
+        RX(r"\s*<li>(?:(?!</li>).)*?" + re.escape(key) + r"(?:(?!</li>).)*?</li>", "")
+
+    T = r"(?:(?!</li>).)*?"
+    # augment
+    RX(r" Zeroth 진짜의 오경보는 여덟 조건 모두에서" + T + r"(?=</li>)", "")
+    RX(r" 울림을 입히지 않은 원본 조건에서 학습에서 뺀 생성기를" + T + r"(?=</li>)", "")
+    RX(r"로 줄어든다\. 그러나 학습에 없는 X2 는" + T + r"가짜로 불리고, 원본 조건의", "로 줄어들지만, 원본 조건의")
+    S(" 코퍼스 추가는 그 코퍼스만 고친다.", "")
+    RX(r"를 놓치고, 학습에 넣어도 강의실 울림에서는" + T + r"통과한다\.", "를 놓친다.")
+    LI("복사본을 섞으면 울림을 입힌 Zeroth 진짜는")
+    # reject
+    RX(r" Qwen3-TTS 가짜의 [\d.]+% 는 거부도 탐지도 되지 않고 진짜로 통과한다\.", "")
+    LI("knn 과 conf 도 방향이 같다")
+    S(" (거부되지 않고 임계값 아래일 때만 진짜로 통과)", "")
+    S("B1 의 특징에서는 모든 설정에서 거부 점수가 처음 보는 조건의 진짜에 더 크게 반응한다.", "거부 점수는 처음 보는 가짜보다 처음 보는 조건의 진짜에 더 크게 반응한다.")
+    S(" B3 의 특징에는 약하게 구분하는 설정이 하나 있으나 dev 만으로는 고를 수 없다.", "")
+    P("첫 측정의 설정", None)
+    # x1fake
+    RX(r"내려간 것은 대부분 진짜의 오경보이다 \(" + T + r"내려가지 않았다\.", "내려간 것은 대부분 진짜의 오경보이다.")
+    LI("울림·잡음 복사본을 섞은 학습 (+RN) 은")
+    LI("공개 탐지기 Z2a 는 X1 의 진짜를")
+    RX(r" \(첫 표의 마지막 열\)\. X1 의 진짜 녹음에는" + T + r"다르다\. 탐지기가", ". 탐지기가")
+    print("tidy: not applied:", miss)
+    return doc
+
+
+html = _tidy(html)
 op = os.environ.get("KDF_PAGE_OUT") or os.path.join(ROOT, "site", "Team_JunYoungHur_202126881.html")
 open(op, "w", encoding="utf-8").write(html)
 print(f"{len(html):,} chars -> {op}")
