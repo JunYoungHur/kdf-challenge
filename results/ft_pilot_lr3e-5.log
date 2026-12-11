@@ -1,0 +1,26 @@
+load train:   0%|          | 0/6462 [00:00<?, ?it/s]load train: 100%|##########| 6462/6462 [00:01<00:00, 3740.83it/s]
+W1129 00:16:31.384000 7500 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|##########| 422/422 [00:00<00:00, 45072.48it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-xls-r-300m
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+project_q.bias               | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+project_hid.bias             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+all s2026 ep1:   0%|          | 0/403 [00:00<?, ?it/s]all s2026 ep1:  21%|##        | 83/403 [00:30<01:56,  2.74it/s]all s2026 ep1:  21%|##        | 83/403 [00:44<01:56,  2.74it/s]all s2026 ep1:  42%|####1     | 168/403 [01:00<01:24,  2.79it/s]all s2026 ep1:  42%|####1     | 168/403 [01:14<01:24,  2.79it/s]all s2026 ep1:  63%|######2   | 253/403 [01:30<00:53,  2.79it/s]all s2026 ep1:  63%|######2   | 253/403 [01:45<00:53,  2.79it/s]all s2026 ep1:  84%|########3 | 338/403 [02:01<00:23,  2.80it/s]all s2026 ep1:  84%|########3 | 338/403 [02:15<00:23,  2.80it/s]all s2026 ep1: 100%|##########| 403/403 [02:24<00:00,  2.80it/s]
+score dev:   0%|          | 0/33 [00:00<?, ?it/s]score dev: 100%|##########| 33/33 [00:04<00:00,  6.93it/s]
+{"epoch": 1, "train_loss": 0.09462711074309789, "dev_seen_eer": 0.0, "dev_real_score_std": 0.15421386063098907, "dev_gap": 13.34375}
+all s2026 ep2:   0%|          | 0/403 [00:00<?, ?it/s]all s2026 ep2:  21%|##1       | 85/403 [00:30<01:52,  2.83it/s]all s2026 ep2:  21%|##1       | 85/403 [00:46<01:52,  2.83it/s]all s2026 ep2:  42%|####2     | 170/403 [01:00<01:22,  2.83it/s]all s2026 ep2:  42%|####2     | 170/403 [01:16<01:22,  2.83it/s]all s2026 ep2:  63%|######3   | 255/403 [01:30<00:52,  2.83it/s]all s2026 ep2:  63%|######3   | 255/403 [01:46<00:52,  2.83it/s]all s2026 ep2:  84%|########4 | 340/403 [02:00<00:22,  2.83it/s]all s2026 ep2:  84%|########4 | 340/403 [02:16<00:22,  2.83it/s]all s2026 ep2: 100%|##########| 403/403 [02:22<00:00,  2.83it/s]
+score dev:   0%|          | 0/33 [00:00<?, ?it/s]score dev: 100%|##########| 33/33 [00:04<00:00,  7.13it/s]
+{"epoch": 2, "train_loss": 0.011844264510926553, "dev_seen_eer": 0.0, "dev_real_score_std": 0.15522855520248413, "dev_gap": 16.05859375}
+all s2026 ep3:   0%|          | 0/403 [00:00<?, ?it/s]all s2026 ep3:  21%|##1       | 85/403 [00:30<01:52,  2.82it/s]all s2026 ep3:  21%|##1       | 85/403 [00:49<01:52,  2.82it/s]all s2026 ep3:  42%|####2     | 170/403 [01:00<01:22,  2.83it/s]all s2026 ep3:  42%|####2     | 170/403 [01:19<01:22,  2.83it/s]all s2026 ep3:  63%|######3   | 255/403 [01:30<00:52,  2.83it/s]all s2026 ep3:  63%|######3   | 255/403 [01:49<00:52,  2.83it/s]all s2026 ep3:  84%|########4 | 340/403 [02:00<00:22,  2.83it/s]all s2026 ep3:  84%|########4 | 340/403 [02:19<00:22,  2.83it/s]all s2026 ep3: 100%|##########| 403/403 [02:22<00:00,  2.83it/s]
+score dev:   0%|          | 0/33 [00:00<?, ?it/s]score dev: 100%|##########| 33/33 [00:04<00:00,  7.10it/s]
+{"epoch": 3, "train_loss": 0.00080351696321371, "dev_seen_eer": 0.0, "dev_real_score_std": 0.16678661108016968, "dev_gap": 16.9453125}

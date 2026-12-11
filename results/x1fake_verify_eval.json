@@ -1,0 +1,96 @@
+{
+ "asr": "openai/whisper-large-v3-turbo",
+ "note": "CER of the full generated file against the sentence it was made to carry; human_x1 = the real recordings",
+ "systems": {
+  "human_x1": {
+   "planned": 360,
+   "files": 360,
+   "shorter_than_crop": 0,
+   "seconds_mean": 7.145601388888888,
+   "seconds_min": 4.2318125,
+   "cer_mean": 0.032634951774753465,
+   "cer_median": 0.025,
+   "share_cer_above_0.5": 0.0,
+   "cer_mean_by_room": {
+    "AirbnbStudio": 0.02859807793623739,
+    "AnechoicChamber": 0.02835839675197834,
+    "DanceStudio": 0.04094838063604466
+   }
+  },
+  "knnvc": {
+   "planned": 360,
+   "files": 360,
+   "shorter_than_crop": 0,
+   "seconds_mean": 7.130944444444445,
+   "seconds_min": 4.22,
+   "cer_mean": 0.314533629798733,
+   "cer_median": 0.26794871794871794,
+   "share_cer_above_0.5": 0.19444444444444445,
+   "cer_mean_by_room": {
+    "AirbnbStudio": 0.3047301568136303,
+    "AnechoicChamber": 0.16439889635674668,
+    "DanceStudio": 0.47447183622582223
+   }
+  },
+  "openvoice_v2": {
+   "planned": 360,
+   "files": 360,
+   "shorter_than_crop": 0,
+   "seconds_mean": 7.139908506944445,
+   "seconds_min": 4.2260625,
+   "cer_mean": 0.21439002459583203,
+   "cer_median": 0.15384615384615385,
+   "share_cer_above_0.5": 0.09722222222222222,
+   "cer_mean_by_room": {
+    "AirbnbStudio": 0.1864644845506683,
+    "AnechoicChamber": 0.08189607366592994,
+    "DanceStudio": 0.374809515570898
+   }
+  },
+  "xtts_v2": {
+   "planned": 360,
+   "files": 360,
+   "shorter_than_crop": 0,
+   "seconds_mean": 12.676938541666667,
+   "seconds_min": 5.43,
+   "cer_mean": 0.42780833151492914,
+   "cer_median": 0.13484848484848483,
+   "share_cer_above_0.5": 0.15833333333333333,
+   "cer_mean_by_room": {
+    "AirbnbStudio": 0.37387421440756236,
+    "AnechoicChamber": 0.3026089759222737,
+    "DanceStudio": 0.6069418042149515
+   }
+  },
+  "mms_tts_kor": {
+   "planned": 360,
+   "files": 360,
+   "shorter_than_crop": 3,
+   "seconds_mean": 8.329644444444444,
+   "seconds_min": 4.672,
+   "cer_mean": 0.10832160646956465,
+   "cer_median": 0.1,
+   "share_cer_above_0.5": 0.0,
+   "cer_mean_by_room": {
+    "AirbnbStudio": 0.1030480504541637,
+    "AnechoicChamber": 0.11082242788210396,
+    "DanceStudio": 0.11109434107242636
+   }
+  },
+  "qwen3_tts": {
+   "planned": 360,
+   "files": 360,
+   "shorter_than_crop": 6,
+   "seconds_mean": 7.138893576388889,
+   "seconds_min": 3.84,
+   "cer_mean": 0.02692675800297347,
+   "cer_median": 0.0,
+   "share_cer_above_0.5": 0.0,
+   "cer_mean_by_room": {
+    "AirbnbStudio": 0.027696351635573862,
+    "AnechoicChamber": 0.023718579869404694,
+    "DanceStudio": 0.02936534250394186
+   }
+  }
+ }
+}

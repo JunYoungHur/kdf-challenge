@@ -1,0 +1,97 @@
+  1000 / 9120 sources
+  2000 / 9120 sources
+  3000 / 9120 sources
+  4000 / 9120 sources
+  5000 / 9120 sources
+  6000 / 9120 sources
+  7000 / 9120 sources
+  8000 / 9120 sources
+  9000 / 9120 sources
+
+=== sources (train and dev c0 cells): 9120 files -> 27360 copies
+   dev/human 174, dev/knnvc 174, dev/mms_tts_kor 174, dev/openvoice_v2 174, dev/qwen3_tts 174, dev/xtts_v2 174, train/human 1346, train/knnvc 1346, train/mms_tts_kor 1346, train/openvoice_v2 1346, train/qwen3_tts 1346, train/xtts_v2 1346
+=== c0 rebuilt from the source vs the stored c0 file: max |difference| 3.05e-05 (limit 6.10e-05)
+=== drawn parameters (min / p10 / median / p90 / max)
+   aug_r  rt60              0.200     0.285     0.606     0.921     1.000
+   aug_r  rt60_measured     0.200     0.284     0.608     0.924     1.008
+   aug_r  drr_db           -5.999    -4.492     1.276     7.477     8.998
+   aug_r  drr_measured     -5.999    -4.492     1.276     7.477     8.998
+   aug_r  gap_s             0.003     0.005     0.011     0.018     0.020
+   aug_n  snr_db           15.041    17.131    25.321    32.969    34.983
+   aug_n  snr_measured     15.041    17.131    25.321    32.969    34.983
+   aug_rn rt60              0.201     0.278     0.613     0.917     1.000
+   aug_rn drr_db           -5.943    -4.484     1.637     7.524     8.995
+   aug_rn gap_s             0.003     0.005     0.012     0.018     0.020
+   aug_rn snr_db           15.002    17.396    25.402    33.169    34.986
+   aug_rn snr_measured     15.002    17.396    25.402    33.169    34.986
+   largest |measured - drawn|: {"aug_r_drr_db": 3.552713678800501e-15, "aug_n_snr_db": 1.5173384326772066e-07, "aug_rn_snr_db": 1.55546509006399e-07, "aug_r_rt60_rel": 0.03550459714167897}
+=== difference to the un-rendered crop (before the final processing)
+   copy    system               n  corr median        (p10, p90)  LSD dB median      (p10, p90)
+   aug_r   human             1520        0.767    (0.508, 0.924)          10.32   (6.91, 14.33)
+   aug_r   knnvc             1520        0.755    (0.513, 0.921)           9.73   (6.49, 13.48)
+   aug_r   mms_tts_kor       1520        0.755    (0.510, 0.921)          12.88   (8.91, 17.25)
+   aug_r   openvoice_v2      1520        0.762    (0.513, 0.924)           9.08   (5.95, 12.92)
+   aug_r   qwen3_tts         1520        0.762    (0.507, 0.926)          10.21   (6.85, 14.17)
+   aug_r   xtts_v2           1520        0.762    (0.508, 0.923)          10.64   (7.07, 14.56)
+   aug_n   human             1520        0.999    (0.990, 1.000)          14.12   (9.34, 20.16)
+   aug_n   knnvc             1520        0.999    (0.990, 1.000)          10.43   (6.36, 15.80)
+   aug_n   mms_tts_kor       1520        0.999    (0.990, 1.000)          13.94   (9.28, 20.00)
+   aug_n   openvoice_v2      1520        0.999    (0.990, 1.000)          12.62   (7.89, 18.55)
+   aug_n   qwen3_tts         1520        0.999    (0.990, 1.000)          12.09   (7.65, 17.90)
+   aug_n   xtts_v2           1520        0.999    (0.990, 1.000)          12.43   (7.91, 18.04)
+   aug_rn  human             1520        0.782    (0.505, 0.926)          17.24  (12.55, 23.03)
+   aug_rn  knnvc             1520        0.776    (0.517, 0.921)          14.21  (10.17, 19.43)
+   aug_rn  mms_tts_kor       1520        0.772    (0.507, 0.921)          18.68  (13.89, 24.17)
+   aug_rn  openvoice_v2      1520        0.773    (0.511, 0.922)          15.53  (11.10, 21.63)
+   aug_rn  qwen3_tts         1520        0.781    (0.505, 0.923)          15.69  (11.24, 21.13)
+   aug_rn  xtts_v2           1520        0.779    (0.506, 0.922)          16.10  (11.75, 21.49)
+=== file statistics after processing (medians, dev; the eight numbers B0 sees)
+   cell                         lead_sil  trail_sil        rms       peak      crest   hf_ratio         dc  zero_frac
+   human/aug_n                         0          0    0.07079      0.504       7.12  0.0001388  3.902e-07    0.00055
+   human/aug_r                         0          0    0.07079     0.4599      6.496  2.768e-05  7.613e-07    0.00044
+   human/aug_rn                        0          0    0.07079     0.4627      6.536  0.0001619 -6.879e-07    0.00036
+   human/c0                            0          0    0.07079     0.5054      7.139  2.744e-05  2.348e-07   0.002955
+   knnvc/aug_n                         0          0    0.07079     0.4681      6.612  0.0001527 -4.181e-07    0.00057
+   knnvc/aug_r                         0          0    0.07079     0.4461      6.302  4.847e-05  1.963e-07    0.00043
+   knnvc/aug_rn                        0          0    0.07079     0.4385      6.194  0.0001616  1.392e-06    0.00037
+   knnvc/c0                            0          0    0.07079     0.4678      6.608  4.963e-05  7.932e-07   0.001415
+   mms_tts_kor/aug_n                   0          0    0.07079     0.3615      5.107  0.0004428 -1.956e-06    0.00084
+   mms_tts_kor/aug_r                   0          0    0.07079     0.3948      5.577  0.0003091 -2.383e-07    0.00133
+   mms_tts_kor/aug_rn                  0          0    0.07079     0.3946      5.574  0.0004699 -2.208e-06     0.0005
+   mms_tts_kor/c0                      0          0    0.07079     0.3594      5.077  0.0003263 -1.217e-06   0.004935
+   openvoice_v2/aug_n                  0          0    0.07079     0.4955      6.999  0.0001945  -1.69e-06    0.00048
+   openvoice_v2/aug_r                  0          0    0.07079     0.4598      6.495  5.975e-05  6.626e-07    0.00041
+   openvoice_v2/aug_rn                 0          0    0.07079     0.4629      6.539  0.0001753  6.699e-07    0.00034
+   openvoice_v2/c0                     0          0    0.07079     0.4929      6.962  6.265e-05 -2.007e-06   0.000765
+   qwen3_tts/aug_n                     0          0    0.07079     0.4809      6.792  0.0001563  2.021e-07    0.00054
+   qwen3_tts/aug_r                     0          0    0.07079     0.4476      6.323  4.654e-05 -2.546e-07     0.0004
+   qwen3_tts/aug_rn                    0          0    0.07079     0.4423      6.247  0.0001625 -1.562e-07    0.00036
+   qwen3_tts/c0                        0          0    0.07079     0.4826      6.817  4.291e-05  2.022e-07   0.001695
+   xtts_v2/aug_n                       0          0    0.07079     0.4683      6.615  0.0001511  1.225e-06    0.00049
+   xtts_v2/aug_r                       0          0    0.07079     0.4521      6.387  3.565e-05  1.304e-06     0.0004
+   xtts_v2/aug_rn                      0          0    0.07079     0.4498      6.354  0.0001481  1.769e-06    0.00036
+   xtts_v2/c0                          0          0    0.07079     0.4695      6.632  3.587e-05  5.106e-07   0.000985
+=== listen (c0 and the three copies of five dev utterances)
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_aug\1_Zeroth-real__c0.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_aug\1_Zeroth-real__aug_r.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_aug\1_Zeroth-real__aug_n.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_aug\1_Zeroth-real__aug_rn.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_aug\2_Qwen3TTS-fake-same-sentence__c0.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_aug\2_Qwen3TTS-fake-same-sentence__aug_r.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_aug\2_Qwen3TTS-fake-same-sentence__aug_n.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_aug\2_Qwen3TTS-fake-same-sentence__aug_rn.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_aug\3_Zeroth-real__c0.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_aug\3_Zeroth-real__aug_r.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_aug\3_Zeroth-real__aug_n.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_aug\3_Zeroth-real__aug_rn.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_aug\4_kNN-VC-fake-same-sentence__c0.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_aug\4_kNN-VC-fake-same-sentence__aug_r.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_aug\4_kNN-VC-fake-same-sentence__aug_n.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_aug\4_kNN-VC-fake-same-sentence__aug_rn.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_aug\5_XTTS-fake__c0.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_aug\5_XTTS-fake__aug_r.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_aug\5_XTTS-fake__aug_n.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_aug\5_XTTS-fake__aug_rn.wav
+
+27360 rows -> C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\protocol_aug.csv
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results\aug_data.json

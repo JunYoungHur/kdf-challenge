@@ -1,0 +1,8 @@
+voices: ['F1', 'F2', 'F3', 'F4', 'F5', 'M1', 'M2', 'M3', 'M4', 'M5'] sample rate: 44100
+  50/344  24s
+  100/344  61s
+  150/344  102s
+  200/344  142s
+  250/344  184s
+  300/344  224s
+supertonic3/zeroth: 324 new, 20 already there, 0 failed []; mean duration 8.27 s, shorter than 4.2 s: 1; 259s

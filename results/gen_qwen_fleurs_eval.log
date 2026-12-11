@@ -1,0 +1,52 @@
+'sox'은(는) 내부 또는 외부 명령, 실행할 수 있는 프로그램, 또는
+배치 파일이 아닙니다.
+SoX could not be found!
+
+    If you do not have SoX, proceed here:
+     - - - http://sox.sourceforge.net/ - - -
+
+    If you do (or think that you should) have SoX, double-check your
+    path variables.
+    
+
+********
+Warning: flash-attn is not installed. Will only run the manual PyTorch version. Please install flash-attn for faster inference.
+********
+ 
+Fetching 4 files:   0%|          | 0/4 [00:00<?, ?it/s]Fetching 4 files: 100%|##########| 4/4 [00:00<00:00, 4003.15it/s]
+qwen3_tts/fleurs_test:   0%|          | 0/47 [00:00<?, ?it/s]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:   2%|2         | 1/47 [01:13<56:26, 73.62s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:   4%|4         | 2/47 [02:20<52:26, 69.92s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:   6%|6         | 3/47 [04:18<1:07:23, 91.90s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:   9%|8         | 4/47 [05:41<1:03:17, 88.32s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  11%|#         | 5/47 [07:00<59:15, 84.66s/it]  Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  13%|#2        | 6/47 [07:51<50:06, 73.32s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  15%|#4        | 7/47 [08:24<40:14, 60.35s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  17%|#7        | 8/47 [08:48<31:33, 48.54s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  19%|#9        | 9/47 [09:27<28:54, 45.64s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  21%|##1       | 10/47 [10:37<32:44, 53.08s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  23%|##3       | 11/47 [12:45<45:36, 76.02s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  26%|##5       | 12/47 [13:30<38:57, 66.78s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  28%|##7       | 13/47 [14:30<36:33, 64.53s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  30%|##9       | 14/47 [15:35<35:41, 64.89s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  32%|###1      | 15/47 [16:49<35:54, 67.34s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  34%|###4      | 16/47 [18:09<36:51, 71.34s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  36%|###6      | 17/47 [19:04<33:09, 66.30s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  38%|###8      | 18/47 [20:23<33:57, 70.25s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  40%|####      | 19/47 [21:21<31:03, 66.54s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  43%|####2     | 20/47 [22:08<27:18, 60.69s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  45%|####4     | 21/47 [23:18<27:32, 63.56s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  47%|####6     | 22/47 [25:10<32:32, 78.08s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  49%|####8     | 23/47 [26:21<30:18, 75.79s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  51%|#####1    | 24/47 [27:49<30:27, 79.44s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  53%|#####3    | 25/47 [28:56<27:46, 75.77s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  55%|#####5    | 26/47 [29:57<25:00, 71.44s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  57%|#####7    | 27/47 [31:05<23:23, 70.19s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  60%|#####9    | 28/47 [32:14<22:09, 69.95s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  62%|######1   | 29/47 [33:08<19:33, 65.20s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  64%|######3   | 30/47 [33:50<16:27, 58.09s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  66%|######5   | 31/47 [34:27<13:49, 51.86s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  68%|######8   | 32/47 [35:01<11:37, 46.49s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  70%|#######   | 33/47 [36:08<12:16, 52.62s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  72%|#######2  | 34/47 [37:03<11:33, 53.32s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.
+qwen3_tts/fleurs_test:  74%|#######4  | 35/47 [38:12<11:37, 58.13s/it]Setting `pad_token_id` to `eos_token_id`:2150 for open-end generation.

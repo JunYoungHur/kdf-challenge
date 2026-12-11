@@ -1,0 +1,22 @@
+eval, % mean over seeds [min,max]
+
+=== train_VC: trained on ['knnvc', 'openvoice_v2'] ===
+generator         family in training               miss R1               miss R2                   EER
+knnvc                 VC         yes     1.0 [  0.6,  1.2]     0.0 [  0.0,  0.0]     0.0 [  0.0,  0.0]
+mms_tts_kor          TTS          no   100.0 [100.0,100.0]    96.8 [ 96.2, 97.4]     1.0 [  0.9,  1.2]
+openvoice_v2          VC         yes     1.0 [  0.6,  1.2]     0.0 [  0.0,  0.0]     0.0 [  0.0,  0.0]
+qwen3_tts            TTS          no   100.0 [100.0,100.0]   100.0 [100.0,100.0]    25.7 [ 25.0, 26.7]
+xtts_v2              TTS          no    90.3 [ 89.8, 90.7]    50.5 [ 45.6, 57.3]     0.1 [  0.0,  0.3]
+false alarm R1: human/c0 0.0  human/vocos 0.0  human_fleurs/c0 0.0  human_fleurs/vocos 0.6
+false alarm R2: human/c0 0.0  human/vocos 1.0  human_fleurs/c0 0.0  human_fleurs/vocos 2.8
+
+=== train_TTS: trained on ['mms_tts_kor', 'qwen3_tts', 'xtts_v2'] ===
+generator         family in training               miss R1               miss R2                   EER
+knnvc                 VC          no     0.0 [  0.0,  0.0]     0.0 [  0.0,  0.0]     0.3 [  0.3,  0.3]
+mms_tts_kor          TTS         yes     0.0 [  0.0,  0.0]     0.0 [  0.0,  0.0]     0.0 [  0.0,  0.0]
+openvoice_v2          VC          no     5.3 [  4.7,  6.4]     5.0 [  4.7,  5.5]     2.1 [  1.7,  2.6]
+qwen3_tts            TTS         yes     0.2 [  0.0,  0.6]     0.0 [  0.0,  0.0]     0.3 [  0.3,  0.3]
+xtts_v2              TTS         yes     0.0 [  0.0,  0.0]     0.0 [  0.0,  0.0]     0.1 [  0.0,  0.3]
+false alarm R1: human/c0 0.4  human/vocos 0.6  human_fleurs/c0 78.4  human_fleurs/vocos 31.0
+false alarm R2: human/c0 0.6  human/vocos 0.7  human_fleurs/c0 81.5  human_fleurs/vocos 32.7
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results\family_eval.json

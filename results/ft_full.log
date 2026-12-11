@@ -1,0 +1,416 @@
+load train:   0%|          | 0/6462 [00:00<?, ?it/s]load train: 100%|##########| 6462/6462 [00:01<00:00, 3679.12it/s]
+W1129 00:24:11.723000 30616 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|##########| 422/422 [00:00<?, ?it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-xls-r-300m
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_hid.bias             | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+project_q.bias               | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+all s2026 ep1:   0%|          | 0/403 [00:00<?, ?it/s]all s2026 ep1:  20%|##        | 82/403 [00:30<01:58,  2.71it/s]all s2026 ep1:  20%|##        | 82/403 [00:44<01:58,  2.71it/s]all s2026 ep1:  41%|####1     | 167/403 [01:00<01:25,  2.77it/s]all s2026 ep1:  41%|####1     | 167/403 [01:14<01:25,  2.77it/s]all s2026 ep1:  63%|######2   | 253/403 [01:30<00:53,  2.80it/s]all s2026 ep1:  63%|######2   | 253/403 [01:44<00:53,  2.80it/s]all s2026 ep1:  84%|########4 | 339/403 [02:01<00:22,  2.82it/s]all s2026 ep1:  84%|########4 | 339/403 [02:14<00:22,  2.82it/s]all s2026 ep1: 100%|##########| 403/403 [02:23<00:00,  2.80it/s]
+{"epoch": 1, "train_loss": 0.11476078046189399}
+all s2026 ep2:   0%|          | 0/403 [00:00<?, ?it/s]all s2026 ep2:  21%|##1       | 86/403 [00:30<01:51,  2.84it/s]all s2026 ep2:  21%|##1       | 86/403 [00:40<01:51,  2.84it/s]all s2026 ep2:  43%|####2     | 172/403 [01:00<01:21,  2.84it/s]all s2026 ep2:  43%|####2     | 172/403 [01:10<01:21,  2.84it/s]all s2026 ep2:  64%|######4   | 258/403 [01:30<00:51,  2.84it/s]all s2026 ep2:  64%|######4   | 258/403 [01:41<00:51,  2.84it/s]all s2026 ep2:  85%|########5 | 344/403 [02:01<00:20,  2.84it/s]all s2026 ep2:  85%|########5 | 344/403 [02:21<00:20,  2.84it/s]all s2026 ep2: 100%|##########| 403/403 [02:21<00:00,  2.84it/s]
+{"epoch": 2, "train_loss": 0.0065170214448985585}
+all s2026 ep3:   0%|          | 0/403 [00:00<?, ?it/s]all s2026 ep3:  21%|##1       | 86/403 [00:30<01:51,  2.84it/s]all s2026 ep3:  21%|##1       | 86/403 [00:49<01:51,  2.84it/s]all s2026 ep3:  43%|####2     | 172/403 [01:00<01:21,  2.85it/s]all s2026 ep3:  43%|####2     | 172/403 [01:19<01:21,  2.85it/s]all s2026 ep3:  64%|######4   | 258/403 [01:30<00:51,  2.84it/s]all s2026 ep3:  64%|######4   | 258/403 [01:49<00:51,  2.84it/s]all s2026 ep3:  85%|########5 | 344/403 [02:00<00:20,  2.85it/s]all s2026 ep3:  85%|########5 | 344/403 [02:19<00:20,  2.85it/s]all s2026 ep3: 100%|##########| 403/403 [02:21<00:00,  2.85it/s]
+{"epoch": 3, "train_loss": 0.0009667258438851832}
+score:   0%|          | 0/589 [00:00<?, ?it/s]score:  32%|###1      | 188/589 [00:30<01:04,  6.26it/s]score:  32%|###1      | 188/589 [00:47<01:04,  6.26it/s]score:  64%|######3   | 375/589 [01:00<00:34,  6.23it/s]score:  64%|######3   | 375/589 [01:17<00:34,  6.23it/s]score:  96%|#########5| 564/589 [01:30<00:03,  6.26it/s]score: 100%|##########| 589/589 [01:33<00:00,  6.28it/s]
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results/ft\scores_all_s2026.csv (8.7 min)
+load train:   0%|          | 0/6684 [00:00<?, ?it/s]load train: 100%|##########| 6684/6684 [00:02<00:00, 2650.56it/s]
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|##########| 422/422 [00:00<?, ?it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-xls-r-300m
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_hid.bias             | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+project_q.bias               | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+all s2027 ep1:   0%|          | 0/417 [00:00<?, ?it/s]all s2027 ep1:  20%|##        | 85/417 [00:30<01:57,  2.82it/s]all s2027 ep1:  20%|##        | 85/417 [00:49<01:57,  2.82it/s]all s2027 ep1:  41%|####1     | 171/417 [01:00<01:26,  2.83it/s]all s2027 ep1:  41%|####1     | 171/417 [01:19<01:26,  2.83it/s]all s2027 ep1:  62%|######1   | 257/417 [01:30<00:56,  2.84it/s]all s2027 ep1:  62%|######1   | 257/417 [01:49<00:56,  2.84it/s]all s2027 ep1:  82%|########2 | 343/417 [02:00<00:26,  2.84it/s]all s2027 ep1:  82%|########2 | 343/417 [02:19<00:26,  2.84it/s]all s2027 ep1: 100%|##########| 417/417 [02:26<00:00,  2.84it/s]
+{"epoch": 1, "train_loss": 0.11649564722744409}
+all s2027 ep2:   0%|          | 0/417 [00:00<?, ?it/s]all s2027 ep2:  21%|##        | 86/417 [00:30<01:56,  2.84it/s]all s2027 ep2:  21%|##        | 86/417 [00:42<01:56,  2.84it/s]all s2027 ep2:  41%|####1     | 172/417 [01:00<01:26,  2.84it/s]all s2027 ep2:  41%|####1     | 172/417 [01:12<01:26,  2.84it/s]all s2027 ep2:  62%|######1   | 258/417 [01:30<00:55,  2.84it/s]all s2027 ep2:  62%|######1   | 258/417 [01:42<00:55,  2.84it/s]all s2027 ep2:  82%|########2 | 344/417 [02:01<00:25,  2.84it/s]all s2027 ep2:  82%|########2 | 344/417 [02:12<00:25,  2.84it/s]all s2027 ep2: 100%|##########| 417/417 [02:26<00:00,  2.84it/s]
+{"epoch": 2, "train_loss": 0.004811269144282779}
+all s2027 ep3:   0%|          | 0/417 [00:00<?, ?it/s]all s2027 ep3:  21%|##        | 86/417 [00:30<01:56,  2.84it/s]all s2027 ep3:  21%|##        | 86/417 [00:46<01:56,  2.84it/s]all s2027 ep3:  41%|####1     | 171/417 [01:00<01:26,  2.83it/s]all s2027 ep3:  41%|####1     | 171/417 [01:16<01:26,  2.83it/s]all s2027 ep3:  61%|######1   | 256/417 [01:30<00:56,  2.83it/s]all s2027 ep3:  61%|######1   | 256/417 [01:46<00:56,  2.83it/s]all s2027 ep3:  82%|########2 | 342/417 [02:00<00:26,  2.83it/s]all s2027 ep3:  82%|########2 | 342/417 [02:16<00:26,  2.83it/s]all s2027 ep3: 100%|##########| 417/417 [02:27<00:00,  2.83it/s]
+{"epoch": 3, "train_loss": 0.003583327524335519}
+score:   0%|          | 0/589 [00:00<?, ?it/s]score:  36%|###5      | 211/589 [00:30<00:53,  7.02it/s]score:  36%|###5      | 211/589 [00:49<00:53,  7.02it/s]score:  72%|#######1  | 423/589 [01:00<00:23,  7.04it/s]score:  72%|#######1  | 423/589 [01:19<00:23,  7.04it/s]score: 100%|##########| 589/589 [01:23<00:00,  7.05it/s]
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results/ft\scores_all_s2027.csv (8.7 min)
+load train:   0%|          | 0/6462 [00:00<?, ?it/s]load train: 100%|##########| 6462/6462 [00:01<00:00, 3346.46it/s]
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|##########| 422/422 [00:00<?, ?it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-xls-r-300m
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_hid.bias             | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+project_q.bias               | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+all s2028 ep1:   0%|          | 0/403 [00:00<?, ?it/s]all s2028 ep1:  21%|##1       | 85/403 [00:30<01:52,  2.82it/s]all s2028 ep1:  21%|##1       | 85/403 [00:42<01:52,  2.82it/s]all s2028 ep1:  42%|####2     | 171/403 [01:00<01:21,  2.83it/s]all s2028 ep1:  42%|####2     | 171/403 [01:12<01:21,  2.83it/s]all s2028 ep1:  64%|######3   | 257/403 [01:30<00:51,  2.84it/s]all s2028 ep1:  64%|######3   | 257/403 [01:42<00:51,  2.84it/s]all s2028 ep1:  85%|########5 | 343/403 [02:00<00:21,  2.84it/s]all s2028 ep1:  85%|########5 | 343/403 [02:12<00:21,  2.84it/s]all s2028 ep1: 100%|##########| 403/403 [02:21<00:00,  2.84it/s]
+{"epoch": 1, "train_loss": 0.11973853066081769}
+all s2028 ep2:   0%|          | 0/403 [00:00<?, ?it/s]all s2028 ep2:  21%|##1       | 86/403 [00:30<01:51,  2.84it/s]all s2028 ep2:  21%|##1       | 86/403 [00:40<01:51,  2.84it/s]all s2028 ep2:  43%|####2     | 172/403 [01:00<01:21,  2.84it/s]all s2028 ep2:  43%|####2     | 172/403 [01:20<01:21,  2.84it/s]all s2028 ep2:  64%|######3   | 257/403 [01:30<00:51,  2.83it/s]all s2028 ep2:  64%|######3   | 257/403 [01:50<00:51,  2.83it/s]all s2028 ep2:  85%|########4 | 342/403 [02:00<00:21,  2.83it/s]all s2028 ep2:  85%|########4 | 342/403 [02:20<00:21,  2.83it/s]all s2028 ep2: 100%|##########| 403/403 [02:22<00:00,  2.83it/s]
+{"epoch": 2, "train_loss": 0.004660739362134111}
+all s2028 ep3:   0%|          | 0/403 [00:00<?, ?it/s]all s2028 ep3:  21%|##1       | 86/403 [00:30<01:51,  2.84it/s]all s2028 ep3:  21%|##1       | 86/403 [00:48<01:51,  2.84it/s]all s2028 ep3:  43%|####2     | 172/403 [01:00<01:21,  2.84it/s]all s2028 ep3:  43%|####2     | 172/403 [01:18<01:21,  2.84it/s]all s2028 ep3:  64%|######4   | 258/403 [01:30<00:51,  2.84it/s]all s2028 ep3:  64%|######4   | 258/403 [01:48<00:51,  2.84it/s]all s2028 ep3:  85%|########5 | 344/403 [02:01<00:20,  2.84it/s]all s2028 ep3:  85%|########5 | 344/403 [02:18<00:20,  2.84it/s]all s2028 ep3: 100%|##########| 403/403 [02:22<00:00,  2.84it/s]
+{"epoch": 3, "train_loss": 0.001473263459661155}
+score:   0%|          | 0/589 [00:00<?, ?it/s]score:  36%|###5      | 211/589 [00:30<00:53,  7.02it/s]score:  36%|###5      | 211/589 [00:46<00:53,  7.02it/s]score:  71%|#######1  | 421/589 [01:00<00:24,  7.00it/s]score:  71%|#######1  | 421/589 [01:16<00:24,  7.00it/s]score: 100%|##########| 589/589 [01:23<00:00,  7.01it/s]
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results/ft\scores_all_s2028.csv (8.5 min)
+load train:   0%|          | 0/5385 [00:00<?, ?it/s]load train: 100%|##########| 5385/5385 [00:01<00:00, 3617.93it/s]
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|##########| 422/422 [00:00<00:00, 17682.81it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-xls-r-300m
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_hid.bias             | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+project_q.bias               | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+without_knnvc s2026 ep1:   0%|          | 0/336 [00:00<?, ?it/s]without_knnvc s2026 ep1:  25%|##5       | 85/336 [00:30<01:28,  2.83it/s]without_knnvc s2026 ep1:  25%|##5       | 85/336 [00:49<01:28,  2.83it/s]without_knnvc s2026 ep1:  51%|#####     | 171/336 [01:00<00:58,  2.83it/s]without_knnvc s2026 ep1:  51%|#####     | 171/336 [01:19<00:58,  2.83it/s]without_knnvc s2026 ep1:  76%|#######6  | 256/336 [01:30<00:28,  2.83it/s]without_knnvc s2026 ep1:  76%|#######6  | 256/336 [01:49<00:28,  2.83it/s]without_knnvc s2026 ep1: 100%|##########| 336/336 [01:58<00:00,  2.83it/s]
+{"epoch": 1, "train_loss": 0.1658520883904116}
+without_knnvc s2026 ep2:   0%|          | 0/336 [00:00<?, ?it/s]without_knnvc s2026 ep2:  26%|##5       | 86/336 [00:30<01:28,  2.84it/s]without_knnvc s2026 ep2:  26%|##5       | 86/336 [00:41<01:28,  2.84it/s]without_knnvc s2026 ep2:  51%|#####1    | 172/336 [01:00<00:57,  2.84it/s]without_knnvc s2026 ep2:  51%|#####1    | 172/336 [01:11<00:57,  2.84it/s]without_knnvc s2026 ep2:  76%|#######6  | 257/336 [01:30<00:27,  2.83it/s]without_knnvc s2026 ep2:  76%|#######6  | 257/336 [01:41<00:27,  2.83it/s]without_knnvc s2026 ep2: 100%|##########| 336/336 [01:58<00:00,  2.83it/s]
+{"epoch": 2, "train_loss": 0.0069001502484059615}
+without_knnvc s2026 ep3:   0%|          | 0/336 [00:00<?, ?it/s]without_knnvc s2026 ep3:  26%|##5       | 86/336 [00:30<01:27,  2.84it/s]without_knnvc s2026 ep3:  26%|##5       | 86/336 [00:42<01:27,  2.84it/s]without_knnvc s2026 ep3:  51%|#####     | 171/336 [01:00<00:58,  2.83it/s]without_knnvc s2026 ep3:  51%|#####     | 171/336 [01:12<00:58,  2.83it/s]without_knnvc s2026 ep3:  76%|#######6  | 257/336 [01:30<00:27,  2.84it/s]without_knnvc s2026 ep3:  76%|#######6  | 257/336 [01:42<00:27,  2.84it/s]without_knnvc s2026 ep3: 100%|##########| 336/336 [01:58<00:00,  2.84it/s]
+{"epoch": 3, "train_loss": 0.0007368660556364505}
+score:   0%|          | 0/589 [00:00<?, ?it/s]score:  36%|###6      | 214/589 [00:30<00:52,  7.11it/s]score:  36%|###6      | 214/589 [00:44<00:52,  7.11it/s]score:  72%|#######2  | 425/589 [01:00<00:23,  7.05it/s]score:  72%|#######2  | 425/589 [01:14<00:23,  7.05it/s]score: 100%|##########| 589/589 [01:23<00:00,  7.05it/s]
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results/ft\scores_without_knnvc_s2026.csv (7.3 min)
+load train:   0%|          | 0/5570 [00:00<?, ?it/s]load train: 100%|##########| 5570/5570 [00:01<00:00, 3581.41it/s]
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|##########| 422/422 [00:00<00:00, 26916.00it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-xls-r-300m
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_hid.bias             | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+project_q.bias               | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+without_knnvc s2027 ep1:   0%|          | 0/348 [00:00<?, ?it/s]without_knnvc s2027 ep1:  24%|##4       | 85/348 [00:30<01:33,  2.83it/s]without_knnvc s2027 ep1:  24%|##4       | 85/348 [00:47<01:33,  2.83it/s]without_knnvc s2027 ep1:  49%|####9     | 171/348 [01:00<01:02,  2.84it/s]without_knnvc s2027 ep1:  49%|####9     | 171/348 [01:17<01:02,  2.84it/s]without_knnvc s2027 ep1:  74%|#######3  | 257/348 [01:30<00:32,  2.84it/s]without_knnvc s2027 ep1:  74%|#######3  | 257/348 [01:47<00:32,  2.84it/s]without_knnvc s2027 ep1:  99%|#########8| 343/348 [02:00<00:01,  2.84it/s]without_knnvc s2027 ep1: 100%|##########| 348/348 [02:02<00:00,  2.84it/s]
+{"epoch": 1, "train_loss": 0.14622407823288547}
+without_knnvc s2027 ep2:   0%|          | 0/348 [00:00<?, ?it/s]without_knnvc s2027 ep2:  24%|##4       | 85/348 [00:30<01:32,  2.83it/s]without_knnvc s2027 ep2:  24%|##4       | 85/348 [00:44<01:32,  2.83it/s]without_knnvc s2027 ep2:  49%|####9     | 171/348 [01:00<01:02,  2.83it/s]without_knnvc s2027 ep2:  49%|####9     | 171/348 [01:15<01:02,  2.83it/s]without_knnvc s2027 ep2:  74%|#######3  | 257/348 [01:30<00:32,  2.83it/s]without_knnvc s2027 ep2:  74%|#######3  | 257/348 [01:45<00:32,  2.83it/s]without_knnvc s2027 ep2:  98%|#########8| 342/348 [02:00<00:02,  2.83it/s]without_knnvc s2027 ep2: 100%|##########| 348/348 [02:02<00:00,  2.83it/s]
+{"epoch": 2, "train_loss": 0.004912690401355597}
+without_knnvc s2027 ep3:   0%|          | 0/348 [00:00<?, ?it/s]without_knnvc s2027 ep3:  25%|##4       | 86/348 [00:30<01:32,  2.84it/s]without_knnvc s2027 ep3:  25%|##4       | 86/348 [00:42<01:32,  2.84it/s]without_knnvc s2027 ep3:  49%|####9     | 171/348 [01:00<01:02,  2.84it/s]without_knnvc s2027 ep3:  49%|####9     | 171/348 [01:12<01:02,  2.84it/s]without_knnvc s2027 ep3:  74%|#######3  | 257/348 [01:30<00:32,  2.84it/s]without_knnvc s2027 ep3:  74%|#######3  | 257/348 [01:42<00:32,  2.84it/s]without_knnvc s2027 ep3:  98%|#########8| 342/348 [02:00<00:02,  2.83it/s]without_knnvc s2027 ep3: 100%|##########| 348/348 [02:02<00:00,  2.84it/s]
+{"epoch": 3, "train_loss": 0.0009280591496452421}
+score:   0%|          | 0/589 [00:00<?, ?it/s]score:  36%|###5      | 210/589 [00:30<00:54,  6.99it/s]score:  36%|###5      | 210/589 [00:49<00:54,  6.99it/s]score:  71%|#######1  | 420/589 [01:00<00:24,  6.99it/s]score:  71%|#######1  | 420/589 [01:19<00:24,  6.99it/s]score: 100%|##########| 589/589 [01:24<00:00,  7.00it/s]
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results/ft\scores_without_knnvc_s2027.csv (7.5 min)
+load train:   0%|          | 0/5385 [00:00<?, ?it/s]load train: 100%|##########| 5385/5385 [00:01<00:00, 3570.49it/s]
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|##########| 422/422 [00:00<00:00, 26333.35it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-xls-r-300m
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_hid.bias             | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+project_q.bias               | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+without_knnvc s2028 ep1:   0%|          | 0/336 [00:00<?, ?it/s]without_knnvc s2028 ep1:  25%|##5       | 85/336 [00:30<01:28,  2.83it/s]without_knnvc s2028 ep1:  25%|##5       | 85/336 [00:42<01:28,  2.83it/s]without_knnvc s2028 ep1:  51%|#####     | 171/336 [01:00<00:57,  2.85it/s]without_knnvc s2028 ep1:  51%|#####     | 171/336 [01:12<00:57,  2.85it/s]without_knnvc s2028 ep1:  76%|#######6  | 257/336 [01:30<00:27,  2.85it/s]without_knnvc s2028 ep1:  76%|#######6  | 257/336 [01:42<00:27,  2.85it/s]without_knnvc s2028 ep1: 100%|##########| 336/336 [01:58<00:00,  2.84it/s]
+{"epoch": 1, "train_loss": 0.1644987648199146}
+without_knnvc s2028 ep2:   0%|          | 0/336 [00:00<?, ?it/s]without_knnvc s2028 ep2:  26%|##5       | 86/336 [00:30<01:27,  2.84it/s]without_knnvc s2028 ep2:  26%|##5       | 86/336 [00:44<01:27,  2.84it/s]without_knnvc s2028 ep2:  51%|#####1    | 172/336 [01:00<00:57,  2.85it/s]without_knnvc s2028 ep2:  51%|#####1    | 172/336 [01:14<00:57,  2.85it/s]without_knnvc s2028 ep2:  77%|#######6  | 258/336 [01:30<00:27,  2.85it/s]without_knnvc s2028 ep2:  77%|#######6  | 258/336 [01:44<00:27,  2.85it/s]without_knnvc s2028 ep2: 100%|##########| 336/336 [01:58<00:00,  2.84it/s]
+{"epoch": 2, "train_loss": 0.010392245305757527}
+without_knnvc s2028 ep3:   0%|          | 0/336 [00:00<?, ?it/s]without_knnvc s2028 ep3:  26%|##5       | 86/336 [00:30<01:28,  2.84it/s]without_knnvc s2028 ep3:  26%|##5       | 86/336 [00:46<01:28,  2.84it/s]without_knnvc s2028 ep3:  51%|#####1    | 172/336 [01:00<00:57,  2.84it/s]without_knnvc s2028 ep3:  51%|#####1    | 172/336 [01:16<00:57,  2.84it/s]without_knnvc s2028 ep3:  77%|#######6  | 258/336 [01:30<00:27,  2.84it/s]without_knnvc s2028 ep3:  77%|#######6  | 258/336 [01:46<00:27,  2.84it/s]without_knnvc s2028 ep3: 100%|##########| 336/336 [01:58<00:00,  2.84it/s]
+{"epoch": 3, "train_loss": 0.0016138945687825547}
+score:   0%|          | 0/589 [00:00<?, ?it/s]score:  36%|###5      | 211/589 [00:30<00:53,  7.01it/s]score:  36%|###5      | 211/589 [00:47<00:53,  7.01it/s]score:  71%|#######1  | 421/589 [01:00<00:23,  7.00it/s]score:  71%|#######1  | 421/589 [01:17<00:23,  7.00it/s]score: 100%|##########| 589/589 [01:23<00:00,  7.01it/s]
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results/ft\scores_without_knnvc_s2028.csv (7.3 min)
+load train:   0%|          | 0/5385 [00:00<?, ?it/s]load train: 100%|##########| 5385/5385 [00:01<00:00, 3556.09it/s]
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|##########| 422/422 [00:00<?, ?it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-xls-r-300m
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_hid.bias             | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+project_q.bias               | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+without_mms_tts_kor s2026 ep1:   0%|          | 0/336 [00:00<?, ?it/s]without_mms_tts_kor s2026 ep1:  25%|##5       | 85/336 [00:30<01:29,  2.81it/s]without_mms_tts_kor s2026 ep1:  25%|##5       | 85/336 [00:40<01:29,  2.81it/s]without_mms_tts_kor s2026 ep1:  51%|#####     | 171/336 [01:00<00:58,  2.84it/s]without_mms_tts_kor s2026 ep1:  51%|#####     | 171/336 [01:10<00:58,  2.84it/s]without_mms_tts_kor s2026 ep1:  76%|#######6  | 257/336 [01:30<00:27,  2.84it/s]without_mms_tts_kor s2026 ep1:  76%|#######6  | 257/336 [01:40<00:27,  2.84it/s]without_mms_tts_kor s2026 ep1: 100%|##########| 336/336 [01:58<00:00,  2.84it/s]
+{"epoch": 1, "train_loss": 0.17125214220764715}
+without_mms_tts_kor s2026 ep2:   0%|          | 0/336 [00:00<?, ?it/s]without_mms_tts_kor s2026 ep2:  25%|##5       | 85/336 [00:30<01:28,  2.83it/s]without_mms_tts_kor s2026 ep2:  25%|##5       | 85/336 [00:42<01:28,  2.83it/s]without_mms_tts_kor s2026 ep2:  51%|#####     | 171/336 [01:00<00:58,  2.84it/s]without_mms_tts_kor s2026 ep2:  51%|#####     | 171/336 [01:12<00:58,  2.84it/s]without_mms_tts_kor s2026 ep2:  76%|#######6  | 256/336 [01:30<00:28,  2.83it/s]without_mms_tts_kor s2026 ep2:  76%|#######6  | 256/336 [01:42<00:28,  2.83it/s]without_mms_tts_kor s2026 ep2: 100%|##########| 336/336 [01:58<00:00,  2.84it/s]
+{"epoch": 2, "train_loss": 0.011179973972979323}
+without_mms_tts_kor s2026 ep3:   0%|          | 0/336 [00:00<?, ?it/s]without_mms_tts_kor s2026 ep3:  26%|##5       | 86/336 [00:30<01:28,  2.84it/s]without_mms_tts_kor s2026 ep3:  26%|##5       | 86/336 [00:44<01:28,  2.84it/s]without_mms_tts_kor s2026 ep3:  51%|#####     | 171/336 [01:00<00:58,  2.83it/s]without_mms_tts_kor s2026 ep3:  51%|#####     | 171/336 [01:14<00:58,  2.83it/s]without_mms_tts_kor s2026 ep3:  76%|#######6  | 257/336 [01:30<00:27,  2.83it/s]without_mms_tts_kor s2026 ep3:  76%|#######6  | 257/336 [01:44<00:27,  2.83it/s]without_mms_tts_kor s2026 ep3: 100%|##########| 336/336 [01:58<00:00,  2.83it/s]
+{"epoch": 3, "train_loss": 0.004089783680466921}
+score:   0%|          | 0/589 [00:00<?, ?it/s]score:  35%|###5      | 209/589 [00:30<00:54,  6.95it/s]score:  35%|###5      | 209/589 [00:45<00:54,  6.95it/s]score:  72%|#######1  | 423/589 [01:00<00:23,  7.04it/s]score:  72%|#######1  | 423/589 [01:15<00:23,  7.04it/s]score: 100%|##########| 589/589 [01:23<00:00,  7.01it/s]
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results/ft\scores_without_mms_tts_kor_s2026.csv (7.3 min)
+load train:   0%|          | 0/5570 [00:00<?, ?it/s]load train: 100%|##########| 5570/5570 [00:01<00:00, 3554.36it/s]
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|##########| 422/422 [00:00<00:00, 26851.89it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-xls-r-300m
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_hid.bias             | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+project_q.bias               | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+without_mms_tts_kor s2027 ep1:   0%|          | 0/348 [00:00<?, ?it/s]without_mms_tts_kor s2027 ep1:  24%|##4       | 85/348 [00:30<01:33,  2.83it/s]without_mms_tts_kor s2027 ep1:  24%|##4       | 85/348 [00:48<01:33,  2.83it/s]without_mms_tts_kor s2027 ep1:  49%|####9     | 171/348 [01:00<01:02,  2.84it/s]without_mms_tts_kor s2027 ep1:  49%|####9     | 171/348 [01:18<01:02,  2.84it/s]without_mms_tts_kor s2027 ep1:  74%|#######3  | 257/348 [01:30<00:32,  2.84it/s]without_mms_tts_kor s2027 ep1:  74%|#######3  | 257/348 [01:48<00:32,  2.84it/s]without_mms_tts_kor s2027 ep1:  98%|#########8| 342/348 [02:00<00:02,  2.84it/s]without_mms_tts_kor s2027 ep1: 100%|##########| 348/348 [02:02<00:00,  2.84it/s]
+{"epoch": 1, "train_loss": 0.14399545660627813}
+without_mms_tts_kor s2027 ep2:   0%|          | 0/348 [00:00<?, ?it/s]without_mms_tts_kor s2027 ep2:  24%|##4       | 85/348 [00:30<01:33,  2.82it/s]without_mms_tts_kor s2027 ep2:  24%|##4       | 85/348 [00:46<01:33,  2.82it/s]without_mms_tts_kor s2027 ep2:  49%|####8     | 170/348 [01:00<01:03,  2.83it/s]without_mms_tts_kor s2027 ep2:  49%|####8     | 170/348 [01:16<01:03,  2.83it/s]without_mms_tts_kor s2027 ep2:  74%|#######3  | 256/348 [01:30<00:32,  2.83it/s]without_mms_tts_kor s2027 ep2:  74%|#######3  | 256/348 [01:46<00:32,  2.83it/s]without_mms_tts_kor s2027 ep2:  98%|#########8| 342/348 [02:00<00:02,  2.84it/s]without_mms_tts_kor s2027 ep2: 100%|##########| 348/348 [02:02<00:00,  2.83it/s]
+{"epoch": 2, "train_loss": 0.009920548927473793}
+without_mms_tts_kor s2027 ep3:   0%|          | 0/348 [00:00<?, ?it/s]without_mms_tts_kor s2027 ep3:  24%|##4       | 85/348 [00:30<01:33,  2.82it/s]without_mms_tts_kor s2027 ep3:  24%|##4       | 85/348 [00:43<01:33,  2.82it/s]without_mms_tts_kor s2027 ep3:  49%|####8     | 170/348 [01:00<01:02,  2.83it/s]without_mms_tts_kor s2027 ep3:  49%|####8     | 170/348 [01:13<01:02,  2.83it/s]without_mms_tts_kor s2027 ep3:  74%|#######3  | 256/348 [01:30<00:32,  2.83it/s]without_mms_tts_kor s2027 ep3:  74%|#######3  | 256/348 [01:43<00:32,  2.83it/s]without_mms_tts_kor s2027 ep3:  98%|#########8| 342/348 [02:00<00:02,  2.83it/s]without_mms_tts_kor s2027 ep3: 100%|##########| 348/348 [02:02<00:00,  2.83it/s]
+{"epoch": 3, "train_loss": 0.0025261889835140514}
+score:   0%|          | 0/589 [00:00<?, ?it/s]score:  35%|###5      | 209/589 [00:30<00:54,  6.96it/s]score:  35%|###5      | 209/589 [00:40<00:54,  6.96it/s]score:  71%|#######1  | 420/589 [01:00<00:24,  6.99it/s]score:  71%|#######1  | 420/589 [01:10<00:24,  6.99it/s]score: 100%|##########| 589/589 [01:23<00:00,  7.03it/s]
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results/ft\scores_without_mms_tts_kor_s2027.csv (7.5 min)
+load train:   0%|          | 0/5385 [00:00<?, ?it/s]load train: 100%|##########| 5385/5385 [00:01<00:00, 3286.78it/s]
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|##########| 422/422 [00:00<00:00, 26615.69it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-xls-r-300m
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_hid.bias             | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+project_q.bias               | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+without_mms_tts_kor s2028 ep1:   0%|          | 0/336 [00:00<?, ?it/s]without_mms_tts_kor s2028 ep1:  25%|##5       | 85/336 [00:30<01:28,  2.83it/s]without_mms_tts_kor s2028 ep1:  25%|##5       | 85/336 [00:43<01:28,  2.83it/s]without_mms_tts_kor s2028 ep1:  51%|#####     | 170/336 [01:00<00:58,  2.83it/s]without_mms_tts_kor s2028 ep1:  51%|#####     | 170/336 [01:13<00:58,  2.83it/s]without_mms_tts_kor s2028 ep1:  76%|#######6  | 256/336 [01:30<00:28,  2.84it/s]without_mms_tts_kor s2028 ep1:  76%|#######6  | 256/336 [01:43<00:28,  2.84it/s]without_mms_tts_kor s2028 ep1: 100%|##########| 336/336 [01:58<00:00,  2.83it/s]
+{"epoch": 1, "train_loss": 0.17607473683823455}
+without_mms_tts_kor s2028 ep2:   0%|          | 0/336 [00:00<?, ?it/s]without_mms_tts_kor s2028 ep2:  26%|##5       | 86/336 [00:30<01:27,  2.85it/s]without_mms_tts_kor s2028 ep2:  26%|##5       | 86/336 [00:45<01:27,  2.85it/s]without_mms_tts_kor s2028 ep2:  51%|#####1    | 172/336 [01:00<00:57,  2.85it/s]without_mms_tts_kor s2028 ep2:  51%|#####1    | 172/336 [01:15<00:57,  2.85it/s]without_mms_tts_kor s2028 ep2:  77%|#######6  | 258/336 [01:30<00:27,  2.84it/s]without_mms_tts_kor s2028 ep2:  77%|#######6  | 258/336 [01:45<00:27,  2.84it/s]without_mms_tts_kor s2028 ep2: 100%|##########| 336/336 [01:58<00:00,  2.84it/s]
+{"epoch": 2, "train_loss": 0.009291288248017995}
+without_mms_tts_kor s2028 ep3:   0%|          | 0/336 [00:00<?, ?it/s]without_mms_tts_kor s2028 ep3:  26%|##5       | 86/336 [00:30<01:28,  2.84it/s]without_mms_tts_kor s2028 ep3:  26%|##5       | 86/336 [00:46<01:28,  2.84it/s]without_mms_tts_kor s2028 ep3:  51%|#####1    | 172/336 [01:00<00:57,  2.84it/s]without_mms_tts_kor s2028 ep3:  51%|#####1    | 172/336 [01:16<00:57,  2.84it/s]without_mms_tts_kor s2028 ep3:  77%|#######6  | 258/336 [01:30<00:27,  2.84it/s]without_mms_tts_kor s2028 ep3:  77%|#######6  | 258/336 [01:47<00:27,  2.84it/s]without_mms_tts_kor s2028 ep3: 100%|##########| 336/336 [01:58<00:00,  2.83it/s]
+{"epoch": 3, "train_loss": 0.003569800190841003}
+score:   0%|          | 0/589 [00:00<?, ?it/s]score:  36%|###5      | 210/589 [00:30<00:54,  6.97it/s]score:  36%|###5      | 210/589 [00:48<00:54,  6.97it/s]score:  71%|#######1  | 420/589 [01:00<00:24,  6.97it/s]score:  71%|#######1  | 420/589 [01:18<00:24,  6.97it/s]score: 100%|##########| 589/589 [01:24<00:00,  6.98it/s]
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results/ft\scores_without_mms_tts_kor_s2028.csv (7.3 min)
+load train:   0%|          | 0/5385 [00:00<?, ?it/s]load train: 100%|##########| 5385/5385 [00:01<00:00, 3234.70it/s]
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|##########| 422/422 [00:00<00:00, 34861.66it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-xls-r-300m
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_hid.bias             | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+project_q.bias               | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+without_openvoice_v2 s2026 ep1:   0%|          | 0/336 [00:00<?, ?it/s]without_openvoice_v2 s2026 ep1:  25%|##5       | 85/336 [00:30<01:29,  2.82it/s]without_openvoice_v2 s2026 ep1:  25%|##5       | 85/336 [00:41<01:29,  2.82it/s]without_openvoice_v2 s2026 ep1:  51%|#####     | 171/336 [01:00<00:58,  2.83it/s]without_openvoice_v2 s2026 ep1:  51%|#####     | 171/336 [01:11<00:58,  2.83it/s]without_openvoice_v2 s2026 ep1:  76%|#######6  | 257/336 [01:30<00:27,  2.83it/s]without_openvoice_v2 s2026 ep1:  76%|#######6  | 257/336 [01:41<00:27,  2.83it/s]without_openvoice_v2 s2026 ep1: 100%|##########| 336/336 [01:58<00:00,  2.84it/s]
+{"epoch": 1, "train_loss": 0.17778682686323355}
+without_openvoice_v2 s2026 ep2:   0%|          | 0/336 [00:00<?, ?it/s]without_openvoice_v2 s2026 ep2:  25%|##5       | 85/336 [00:30<01:28,  2.83it/s]without_openvoice_v2 s2026 ep2:  25%|##5       | 85/336 [00:42<01:28,  2.83it/s]without_openvoice_v2 s2026 ep2:  51%|#####     | 171/336 [01:00<00:58,  2.84it/s]without_openvoice_v2 s2026 ep2:  51%|#####     | 171/336 [01:12<00:58,  2.84it/s]without_openvoice_v2 s2026 ep2:  76%|#######6  | 256/336 [01:30<00:28,  2.84it/s]without_openvoice_v2 s2026 ep2:  76%|#######6  | 256/336 [01:42<00:28,  2.84it/s]without_openvoice_v2 s2026 ep2: 100%|##########| 336/336 [01:58<00:00,  2.84it/s]
+{"epoch": 2, "train_loss": 0.010519514806912326}
+without_openvoice_v2 s2026 ep3:   0%|          | 0/336 [00:00<?, ?it/s]without_openvoice_v2 s2026 ep3:  26%|##5       | 86/336 [00:30<01:28,  2.84it/s]without_openvoice_v2 s2026 ep3:  26%|##5       | 86/336 [00:44<01:28,  2.84it/s]without_openvoice_v2 s2026 ep3:  51%|#####1    | 172/336 [01:00<00:57,  2.84it/s]without_openvoice_v2 s2026 ep3:  51%|#####1    | 172/336 [01:14<00:57,  2.84it/s]without_openvoice_v2 s2026 ep3:  77%|#######6  | 258/336 [01:30<00:27,  2.84it/s]without_openvoice_v2 s2026 ep3:  77%|#######6  | 258/336 [01:44<00:27,  2.84it/s]without_openvoice_v2 s2026 ep3: 100%|##########| 336/336 [01:58<00:00,  2.84it/s]
+{"epoch": 3, "train_loss": 0.0025797077240938614}
+score:   0%|          | 0/589 [00:00<?, ?it/s]score:  36%|###5      | 210/589 [00:30<00:54,  7.00it/s]score:  36%|###5      | 210/589 [00:46<00:54,  7.00it/s]score:  71%|#######1  | 420/589 [01:00<00:24,  6.98it/s]score:  71%|#######1  | 420/589 [01:16<00:24,  6.98it/s]score: 100%|##########| 589/589 [01:24<00:00,  6.99it/s]
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results/ft\scores_without_openvoice_v2_s2026.csv (7.3 min)
+load train:   0%|          | 0/5570 [00:00<?, ?it/s]load train: 100%|##########| 5570/5570 [00:01<00:00, 3581.72it/s]
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|##########| 422/422 [00:00<00:00, 35725.74it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-xls-r-300m
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_hid.bias             | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+project_q.bias               | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+without_openvoice_v2 s2027 ep1:   0%|          | 0/348 [00:00<?, ?it/s]without_openvoice_v2 s2027 ep1:  24%|##4       | 85/348 [00:30<01:33,  2.83it/s]without_openvoice_v2 s2027 ep1:  24%|##4       | 85/348 [00:48<01:33,  2.83it/s]without_openvoice_v2 s2027 ep1:  49%|####9     | 171/348 [01:00<01:02,  2.83it/s]without_openvoice_v2 s2027 ep1:  49%|####9     | 171/348 [01:18<01:02,  2.83it/s]without_openvoice_v2 s2027 ep1:  74%|#######3  | 256/348 [01:30<00:32,  2.83it/s]without_openvoice_v2 s2027 ep1:  74%|#######3  | 256/348 [01:48<00:32,  2.83it/s]without_openvoice_v2 s2027 ep1:  98%|#########8| 342/348 [02:00<00:02,  2.84it/s]without_openvoice_v2 s2027 ep1: 100%|##########| 348/348 [02:02<00:00,  2.84it/s]
+{"epoch": 1, "train_loss": 0.13630523054991667}
+without_openvoice_v2 s2027 ep2:   0%|          | 0/348 [00:00<?, ?it/s]without_openvoice_v2 s2027 ep2:  25%|##4       | 86/348 [00:30<01:32,  2.84it/s]without_openvoice_v2 s2027 ep2:  25%|##4       | 86/348 [00:46<01:32,  2.84it/s]without_openvoice_v2 s2027 ep2:  49%|####9     | 172/348 [01:00<01:01,  2.84it/s]without_openvoice_v2 s2027 ep2:  49%|####9     | 172/348 [01:16<01:01,  2.84it/s]without_openvoice_v2 s2027 ep2:  74%|#######4  | 258/348 [01:30<00:31,  2.84it/s]without_openvoice_v2 s2027 ep2:  74%|#######4  | 258/348 [01:46<00:31,  2.84it/s]without_openvoice_v2 s2027 ep2:  99%|#########8| 343/348 [02:00<00:01,  2.84it/s]without_openvoice_v2 s2027 ep2: 100%|##########| 348/348 [02:02<00:00,  2.84it/s]
+{"epoch": 2, "train_loss": 0.004561987361969726}
+without_openvoice_v2 s2027 ep3:   0%|          | 0/348 [00:00<?, ?it/s]without_openvoice_v2 s2027 ep3:  24%|##4       | 85/348 [00:30<01:32,  2.83it/s]without_openvoice_v2 s2027 ep3:  24%|##4       | 85/348 [00:43<01:32,  2.83it/s]without_openvoice_v2 s2027 ep3:  49%|####9     | 171/348 [01:00<01:02,  2.83it/s]without_openvoice_v2 s2027 ep3:  49%|####9     | 171/348 [01:13<01:02,  2.83it/s]without_openvoice_v2 s2027 ep3:  74%|#######3  | 257/348 [01:30<00:32,  2.83it/s]without_openvoice_v2 s2027 ep3:  74%|#######3  | 257/348 [01:43<00:32,  2.83it/s]without_openvoice_v2 s2027 ep3:  98%|#########8| 342/348 [02:00<00:02,  2.83it/s]without_openvoice_v2 s2027 ep3: 100%|##########| 348/348 [02:02<00:00,  2.83it/s]
+{"epoch": 3, "train_loss": 0.0010394342892653383}
+score:   0%|          | 0/589 [00:00<?, ?it/s]score:  36%|###5      | 211/589 [00:30<00:53,  7.02it/s]score:  36%|###5      | 211/589 [00:41<00:53,  7.02it/s]score:  72%|#######1  | 423/589 [01:00<00:23,  7.03it/s]score:  72%|#######1  | 423/589 [01:11<00:23,  7.03it/s]score: 100%|##########| 589/589 [01:23<00:00,  7.02it/s]
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results/ft\scores_without_openvoice_v2_s2027.csv (7.5 min)
+load train:   0%|          | 0/5385 [00:00<?, ?it/s]load train: 100%|##########| 5385/5385 [00:01<00:00, 3425.30it/s]
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|##########| 422/422 [00:00<?, ?it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-xls-r-300m
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_hid.bias             | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+project_q.bias               | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+without_openvoice_v2 s2028 ep1:   0%|          | 0/336 [00:00<?, ?it/s]without_openvoice_v2 s2028 ep1:  25%|##5       | 85/336 [00:30<01:28,  2.83it/s]without_openvoice_v2 s2028 ep1:  25%|##5       | 85/336 [00:44<01:28,  2.83it/s]without_openvoice_v2 s2028 ep1:  51%|#####     | 171/336 [01:00<00:58,  2.84it/s]without_openvoice_v2 s2028 ep1:  51%|#####     | 171/336 [01:14<00:58,  2.84it/s]without_openvoice_v2 s2028 ep1:  76%|#######6  | 257/336 [01:30<00:27,  2.84it/s]without_openvoice_v2 s2028 ep1:  76%|#######6  | 257/336 [01:44<00:27,  2.84it/s]without_openvoice_v2 s2028 ep1: 100%|##########| 336/336 [01:58<00:00,  2.84it/s]
+{"epoch": 1, "train_loss": 0.15572745187646}
+without_openvoice_v2 s2028 ep2:   0%|          | 0/336 [00:00<?, ?it/s]without_openvoice_v2 s2028 ep2:  25%|##5       | 85/336 [00:30<01:28,  2.83it/s]without_openvoice_v2 s2028 ep2:  25%|##5       | 85/336 [00:45<01:28,  2.83it/s]without_openvoice_v2 s2028 ep2:  51%|#####     | 171/336 [01:00<00:58,  2.83it/s]without_openvoice_v2 s2028 ep2:  51%|#####     | 171/336 [01:15<00:58,  2.83it/s]without_openvoice_v2 s2028 ep2:  76%|#######6  | 256/336 [01:30<00:28,  2.83it/s]without_openvoice_v2 s2028 ep2:  76%|#######6  | 256/336 [01:45<00:28,  2.83it/s]without_openvoice_v2 s2028 ep2: 100%|##########| 336/336 [01:58<00:00,  2.83it/s]
+{"epoch": 2, "train_loss": 0.008802219422899984}
+without_openvoice_v2 s2028 ep3:   0%|          | 0/336 [00:00<?, ?it/s]without_openvoice_v2 s2028 ep3:  25%|##5       | 85/336 [00:30<01:28,  2.83it/s]without_openvoice_v2 s2028 ep3:  25%|##5       | 85/336 [00:47<01:28,  2.83it/s]without_openvoice_v2 s2028 ep3:  51%|#####     | 170/336 [01:00<00:58,  2.83it/s]without_openvoice_v2 s2028 ep3:  51%|#####     | 170/336 [01:17<00:58,  2.83it/s]without_openvoice_v2 s2028 ep3:  76%|#######5  | 255/336 [01:30<00:28,  2.83it/s]without_openvoice_v2 s2028 ep3:  76%|#######5  | 255/336 [01:47<00:28,  2.83it/s]without_openvoice_v2 s2028 ep3: 100%|##########| 336/336 [01:58<00:00,  2.83it/s]
+{"epoch": 3, "train_loss": 0.0011710650547857291}
+score:   0%|          | 0/589 [00:00<?, ?it/s]score:  36%|###5      | 210/589 [00:30<00:54,  6.99it/s]score:  36%|###5      | 210/589 [00:48<00:54,  6.99it/s]score:  71%|#######1  | 420/589 [01:00<00:24,  6.99it/s]score:  71%|#######1  | 420/589 [01:18<00:24,  6.99it/s]score: 100%|##########| 589/589 [01:24<00:00,  7.00it/s]
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results/ft\scores_without_openvoice_v2_s2028.csv (7.3 min)
+load train:   0%|          | 0/5385 [00:00<?, ?it/s]load train: 100%|##########| 5385/5385 [00:01<00:00, 3570.02it/s]
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|##########| 422/422 [00:00<?, ?it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-xls-r-300m
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_hid.bias             | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+project_q.bias               | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+without_qwen3_tts s2026 ep1:   0%|          | 0/336 [00:00<?, ?it/s]without_qwen3_tts s2026 ep1:  26%|##5       | 86/336 [00:30<01:28,  2.83it/s]without_qwen3_tts s2026 ep1:  26%|##5       | 86/336 [00:41<01:28,  2.83it/s]without_qwen3_tts s2026 ep1:  51%|#####1    | 172/336 [01:00<00:57,  2.84it/s]without_qwen3_tts s2026 ep1:  51%|#####1    | 172/336 [01:11<00:57,  2.84it/s]without_qwen3_tts s2026 ep1:  77%|#######6  | 258/336 [01:30<00:27,  2.84it/s]without_qwen3_tts s2026 ep1:  77%|#######6  | 258/336 [01:41<00:27,  2.84it/s]without_qwen3_tts s2026 ep1: 100%|##########| 336/336 [01:58<00:00,  2.84it/s]
+{"epoch": 1, "train_loss": 0.13073162921968365}
+without_qwen3_tts s2026 ep2:   0%|          | 0/336 [00:00<?, ?it/s]without_qwen3_tts s2026 ep2:  26%|##5       | 86/336 [00:30<01:28,  2.83it/s]without_qwen3_tts s2026 ep2:  26%|##5       | 86/336 [00:43<01:28,  2.83it/s]without_qwen3_tts s2026 ep2:  51%|#####1    | 172/336 [01:00<00:57,  2.84it/s]without_qwen3_tts s2026 ep2:  51%|#####1    | 172/336 [01:13<00:57,  2.84it/s]without_qwen3_tts s2026 ep2:  77%|#######6  | 258/336 [01:30<00:27,  2.84it/s]without_qwen3_tts s2026 ep2:  77%|#######6  | 258/336 [01:43<00:27,  2.84it/s]without_qwen3_tts s2026 ep2: 100%|##########| 336/336 [01:58<00:00,  2.84it/s]
+{"epoch": 2, "train_loss": 0.0014431890288809275}
+without_qwen3_tts s2026 ep3:   0%|          | 0/336 [00:00<?, ?it/s]without_qwen3_tts s2026 ep3:  25%|##5       | 85/336 [00:30<01:28,  2.83it/s]without_qwen3_tts s2026 ep3:  25%|##5       | 85/336 [00:44<01:28,  2.83it/s]without_qwen3_tts s2026 ep3:  51%|#####     | 171/336 [01:00<00:58,  2.84it/s]without_qwen3_tts s2026 ep3:  51%|#####     | 171/336 [01:14<00:58,  2.84it/s]without_qwen3_tts s2026 ep3:  76%|#######6  | 256/336 [01:30<00:28,  2.83it/s]without_qwen3_tts s2026 ep3:  76%|#######6  | 256/336 [01:44<00:28,  2.83it/s]without_qwen3_tts s2026 ep3: 100%|##########| 336/336 [01:58<00:00,  2.83it/s]
+{"epoch": 3, "train_loss": 0.0018229957069187158}
+score:   0%|          | 0/589 [00:00<?, ?it/s]score:  36%|###5      | 212/589 [00:30<00:53,  7.03it/s]score:  36%|###5      | 212/589 [00:46<00:53,  7.03it/s]score:  72%|#######1  | 424/589 [01:00<00:23,  7.04it/s]score:  72%|#######1  | 424/589 [01:16<00:23,  7.04it/s]score: 100%|##########| 589/589 [01:23<00:00,  7.04it/s]
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results/ft\scores_without_qwen3_tts_s2026.csv (7.3 min)
+load train:   0%|          | 0/5570 [00:00<?, ?it/s]load train: 100%|##########| 5570/5570 [00:01<00:00, 3556.18it/s]
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|##########| 422/422 [00:00<00:00, 26279.40it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-xls-r-300m
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_hid.bias             | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+project_q.bias               | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+without_qwen3_tts s2027 ep1:   0%|          | 0/348 [00:00<?, ?it/s]without_qwen3_tts s2027 ep1:  24%|##4       | 85/348 [00:30<01:33,  2.83it/s]without_qwen3_tts s2027 ep1:  24%|##4       | 85/348 [00:49<01:33,  2.83it/s]without_qwen3_tts s2027 ep1:  49%|####9     | 171/348 [01:00<01:02,  2.83it/s]without_qwen3_tts s2027 ep1:  49%|####9     | 171/348 [01:19<01:02,  2.83it/s]without_qwen3_tts s2027 ep1:  74%|#######3  | 257/348 [01:30<00:32,  2.84it/s]without_qwen3_tts s2027 ep1:  74%|#######3  | 257/348 [01:49<00:32,  2.84it/s]without_qwen3_tts s2027 ep1:  98%|#########8| 342/348 [02:00<00:02,  2.84it/s]without_qwen3_tts s2027 ep1: 100%|##########| 348/348 [02:02<00:00,  2.84it/s]
+{"epoch": 1, "train_loss": 0.10883383845794015}
+without_qwen3_tts s2027 ep2:   0%|          | 0/348 [00:00<?, ?it/s]without_qwen3_tts s2027 ep2:  25%|##4       | 86/348 [00:30<01:32,  2.84it/s]without_qwen3_tts s2027 ep2:  25%|##4       | 86/348 [00:46<01:32,  2.84it/s]without_qwen3_tts s2027 ep2:  49%|####9     | 172/348 [01:00<01:01,  2.85it/s]without_qwen3_tts s2027 ep2:  49%|####9     | 172/348 [01:16<01:01,  2.85it/s]without_qwen3_tts s2027 ep2:  74%|#######4  | 258/348 [01:30<00:31,  2.84it/s]without_qwen3_tts s2027 ep2:  74%|#######4  | 258/348 [01:46<00:31,  2.84it/s]without_qwen3_tts s2027 ep2:  99%|#########8| 344/348 [02:01<00:01,  2.84it/s]without_qwen3_tts s2027 ep2: 100%|##########| 348/348 [02:02<00:00,  2.84it/s]
+{"epoch": 2, "train_loss": 0.00292993699651728}
+without_qwen3_tts s2027 ep3:   0%|          | 0/348 [00:00<?, ?it/s]without_qwen3_tts s2027 ep3:  25%|##4       | 86/348 [00:30<01:32,  2.84it/s]without_qwen3_tts s2027 ep3:  25%|##4       | 86/348 [00:44<01:32,  2.84it/s]without_qwen3_tts s2027 ep3:  49%|####9     | 172/348 [01:00<01:01,  2.85it/s]without_qwen3_tts s2027 ep3:  49%|####9     | 172/348 [01:14<01:01,  2.85it/s]without_qwen3_tts s2027 ep3:  74%|#######3  | 257/348 [01:30<00:32,  2.84it/s]without_qwen3_tts s2027 ep3:  74%|#######3  | 257/348 [01:44<00:32,  2.84it/s]without_qwen3_tts s2027 ep3:  98%|#########8| 342/348 [02:00<00:02,  2.83it/s]without_qwen3_tts s2027 ep3: 100%|##########| 348/348 [02:02<00:00,  2.84it/s]
+{"epoch": 3, "train_loss": 0.00021286283642449683}
+score:   0%|          | 0/589 [00:00<?, ?it/s]score:  35%|###5      | 209/589 [00:30<00:54,  6.96it/s]score:  35%|###5      | 209/589 [00:41<00:54,  6.96it/s]score:  71%|#######   | 418/589 [01:00<00:24,  6.95it/s]score:  71%|#######   | 418/589 [01:11<00:24,  6.95it/s]score: 100%|##########| 589/589 [01:24<00:00,  6.97it/s]
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results/ft\scores_without_qwen3_tts_s2027.csv (7.5 min)
+load train:   0%|          | 0/5385 [00:00<?, ?it/s]load train: 100%|##########| 5385/5385 [00:01<00:00, 3368.25it/s]
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|##########| 422/422 [00:00<00:00, 26542.25it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-xls-r-300m
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_hid.bias             | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+project_q.bias               | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+without_qwen3_tts s2028 ep1:   0%|          | 0/336 [00:00<?, ?it/s]without_qwen3_tts s2028 ep1:  25%|##5       | 85/336 [00:30<01:28,  2.83it/s]without_qwen3_tts s2028 ep1:  25%|##5       | 85/336 [00:44<01:28,  2.83it/s]without_qwen3_tts s2028 ep1:  51%|#####     | 171/336 [01:00<00:58,  2.84it/s]without_qwen3_tts s2028 ep1:  51%|#####     | 171/336 [01:14<00:58,  2.84it/s]without_qwen3_tts s2028 ep1:  76%|#######6  | 257/336 [01:30<00:27,  2.85it/s]without_qwen3_tts s2028 ep1:  76%|#######6  | 257/336 [01:44<00:27,  2.85it/s]without_qwen3_tts s2028 ep1: 100%|##########| 336/336 [01:58<00:00,  2.84it/s]
+{"epoch": 1, "train_loss": 0.14097575490675462}
+without_qwen3_tts s2028 ep2:   0%|          | 0/336 [00:00<?, ?it/s]without_qwen3_tts s2028 ep2:  26%|##5       | 86/336 [00:30<01:28,  2.84it/s]without_qwen3_tts s2028 ep2:  26%|##5       | 86/336 [00:46<01:28,  2.84it/s]without_qwen3_tts s2028 ep2:  51%|#####1    | 172/336 [01:00<00:57,  2.84it/s]without_qwen3_tts s2028 ep2:  51%|#####1    | 172/336 [01:16<00:57,  2.84it/s]without_qwen3_tts s2028 ep2:  77%|#######6  | 258/336 [01:30<00:27,  2.84it/s]without_qwen3_tts s2028 ep2:  77%|#######6  | 258/336 [01:46<00:27,  2.84it/s]without_qwen3_tts s2028 ep2: 100%|##########| 336/336 [01:58<00:00,  2.84it/s]
+{"epoch": 2, "train_loss": 0.0008588133562062424}
+without_qwen3_tts s2028 ep3:   0%|          | 0/336 [00:00<?, ?it/s]without_qwen3_tts s2028 ep3:  26%|##5       | 86/336 [00:30<01:27,  2.84it/s]without_qwen3_tts s2028 ep3:  26%|##5       | 86/336 [00:48<01:27,  2.84it/s]without_qwen3_tts s2028 ep3:  51%|#####     | 171/336 [01:00<00:58,  2.83it/s]without_qwen3_tts s2028 ep3:  51%|#####     | 171/336 [01:18<00:58,  2.83it/s]without_qwen3_tts s2028 ep3:  76%|#######6  | 257/336 [01:30<00:27,  2.84it/s]without_qwen3_tts s2028 ep3:  76%|#######6  | 257/336 [01:48<00:27,  2.84it/s]without_qwen3_tts s2028 ep3: 100%|##########| 336/336 [01:58<00:00,  2.84it/s]
+{"epoch": 3, "train_loss": 0.0002525354318658217}
+score:   0%|          | 0/589 [00:00<?, ?it/s]score:  36%|###5      | 210/589 [00:30<00:54,  6.98it/s]score:  36%|###5      | 210/589 [00:49<00:54,  6.98it/s]score:  72%|#######1  | 422/589 [01:00<00:23,  7.02it/s]score:  72%|#######1  | 422/589 [01:19<00:23,  7.02it/s]score: 100%|##########| 589/589 [01:23<00:00,  7.03it/s]
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results/ft\scores_without_qwen3_tts_s2028.csv (7.3 min)
+load train:   0%|          | 0/5385 [00:00<?, ?it/s]load train: 100%|##########| 5385/5385 [00:01<00:00, 3559.79it/s]
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|##########| 422/422 [00:00<00:00, 26951.25it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-xls-r-300m
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_hid.bias             | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+project_q.bias               | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+without_xtts_v2 s2026 ep1:   0%|          | 0/336 [00:00<?, ?it/s]without_xtts_v2 s2026 ep1:  25%|##5       | 85/336 [00:30<01:28,  2.83it/s]without_xtts_v2 s2026 ep1:  25%|##5       | 85/336 [00:43<01:28,  2.83it/s]without_xtts_v2 s2026 ep1:  51%|#####     | 171/336 [01:00<00:58,  2.84it/s]without_xtts_v2 s2026 ep1:  51%|#####     | 171/336 [01:13<00:58,  2.84it/s]without_xtts_v2 s2026 ep1:  76%|#######6  | 257/336 [01:30<00:27,  2.85it/s]without_xtts_v2 s2026 ep1:  76%|#######6  | 257/336 [01:43<00:27,  2.85it/s]without_xtts_v2 s2026 ep1: 100%|##########| 336/336 [01:58<00:00,  2.85it/s]
+{"epoch": 1, "train_loss": 0.17600742637781272}
+without_xtts_v2 s2026 ep2:   0%|          | 0/336 [00:00<?, ?it/s]without_xtts_v2 s2026 ep2:  26%|##5       | 86/336 [00:30<01:27,  2.85it/s]without_xtts_v2 s2026 ep2:  26%|##5       | 86/336 [00:45<01:27,  2.85it/s]without_xtts_v2 s2026 ep2:  51%|#####1    | 172/336 [01:00<00:57,  2.85it/s]without_xtts_v2 s2026 ep2:  51%|#####1    | 172/336 [01:15<00:57,  2.85it/s]without_xtts_v2 s2026 ep2:  77%|#######6  | 258/336 [01:30<00:27,  2.85it/s]without_xtts_v2 s2026 ep2:  77%|#######6  | 258/336 [01:45<00:27,  2.85it/s]without_xtts_v2 s2026 ep2: 100%|##########| 336/336 [01:58<00:00,  2.84it/s]
+{"epoch": 2, "train_loss": 0.00775076444456534}
+without_xtts_v2 s2026 ep3:   0%|          | 0/336 [00:00<?, ?it/s]without_xtts_v2 s2026 ep3:  26%|##5       | 86/336 [00:30<01:27,  2.84it/s]without_xtts_v2 s2026 ep3:  26%|##5       | 86/336 [00:47<01:27,  2.84it/s]without_xtts_v2 s2026 ep3:  51%|#####1    | 172/336 [01:00<00:57,  2.84it/s]without_xtts_v2 s2026 ep3:  51%|#####1    | 172/336 [01:17<00:57,  2.84it/s]without_xtts_v2 s2026 ep3:  77%|#######6  | 258/336 [01:30<00:27,  2.84it/s]without_xtts_v2 s2026 ep3:  77%|#######6  | 258/336 [01:47<00:27,  2.84it/s]without_xtts_v2 s2026 ep3: 100%|##########| 336/336 [01:58<00:00,  2.84it/s]
+{"epoch": 3, "train_loss": 0.0009657945023545402}
+score:   0%|          | 0/589 [00:00<?, ?it/s]score:  36%|###5      | 211/589 [00:30<00:54,  7.00it/s]score:  36%|###5      | 211/589 [00:48<00:54,  7.00it/s]score:  72%|#######1  | 423/589 [01:00<00:23,  7.03it/s]score:  72%|#######1  | 423/589 [01:18<00:23,  7.03it/s]score: 100%|##########| 589/589 [01:23<00:00,  7.02it/s]
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results/ft\scores_without_xtts_v2_s2026.csv (7.3 min)
+load train:   0%|          | 0/5570 [00:00<?, ?it/s]load train: 100%|##########| 5570/5570 [00:01<00:00, 3402.13it/s]
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|##########| 422/422 [00:00<00:00, 26614.08it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-xls-r-300m
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_hid.bias             | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+project_q.bias               | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+without_xtts_v2 s2027 ep1:   0%|          | 0/348 [00:00<?, ?it/s]without_xtts_v2 s2027 ep1:  24%|##4       | 85/348 [00:30<01:33,  2.82it/s]without_xtts_v2 s2027 ep1:  24%|##4       | 85/348 [00:41<01:33,  2.82it/s]without_xtts_v2 s2027 ep1:  49%|####9     | 171/348 [01:00<01:02,  2.83it/s]without_xtts_v2 s2027 ep1:  49%|####9     | 171/348 [01:11<01:02,  2.83it/s]without_xtts_v2 s2027 ep1:  74%|#######3  | 257/348 [01:30<00:32,  2.84it/s]without_xtts_v2 s2027 ep1:  74%|#######3  | 257/348 [01:41<00:32,  2.84it/s]without_xtts_v2 s2027 ep1:  99%|#########8| 343/348 [02:00<00:01,  2.84it/s]without_xtts_v2 s2027 ep1: 100%|##########| 348/348 [02:02<00:00,  2.84it/s]
+{"epoch": 1, "train_loss": 0.13852339726922921}
+without_xtts_v2 s2027 ep2:   0%|          | 0/348 [00:00<?, ?it/s]without_xtts_v2 s2027 ep2:  25%|##4       | 86/348 [00:30<01:31,  2.85it/s]without_xtts_v2 s2027 ep2:  25%|##4       | 86/348 [00:49<01:31,  2.85it/s]without_xtts_v2 s2027 ep2:  49%|####9     | 172/348 [01:00<01:01,  2.85it/s]without_xtts_v2 s2027 ep2:  49%|####9     | 172/348 [01:19<01:01,  2.85it/s]without_xtts_v2 s2027 ep2:  74%|#######4  | 258/348 [01:30<00:31,  2.84it/s]without_xtts_v2 s2027 ep2:  74%|#######4  | 258/348 [01:49<00:31,  2.84it/s]without_xtts_v2 s2027 ep2:  99%|#########8| 344/348 [02:00<00:01,  2.84it/s]without_xtts_v2 s2027 ep2: 100%|##########| 348/348 [02:02<00:00,  2.84it/s]
+{"epoch": 2, "train_loss": 0.005621187560174657}
+without_xtts_v2 s2027 ep3:   0%|          | 0/348 [00:00<?, ?it/s]without_xtts_v2 s2027 ep3:  25%|##4       | 86/348 [00:30<01:32,  2.85it/s]without_xtts_v2 s2027 ep3:  25%|##4       | 86/348 [00:47<01:32,  2.85it/s]without_xtts_v2 s2027 ep3:  49%|####9     | 172/348 [01:00<01:01,  2.84it/s]without_xtts_v2 s2027 ep3:  49%|####9     | 172/348 [01:17<01:01,  2.84it/s]without_xtts_v2 s2027 ep3:  74%|#######4  | 258/348 [01:30<00:31,  2.84it/s]without_xtts_v2 s2027 ep3:  74%|#######4  | 258/348 [01:47<00:31,  2.84it/s]without_xtts_v2 s2027 ep3:  99%|#########8| 344/348 [02:00<00:01,  2.84it/s]without_xtts_v2 s2027 ep3: 100%|##########| 348/348 [02:02<00:00,  2.84it/s]
+{"epoch": 3, "train_loss": 0.001153303203519217}
+score:   0%|          | 0/589 [00:00<?, ?it/s]score:  35%|###5      | 209/589 [00:30<00:54,  6.94it/s]score:  35%|###5      | 209/589 [00:45<00:54,  6.94it/s]score:  71%|#######1  | 421/589 [01:00<00:23,  7.00it/s]score:  71%|#######1  | 421/589 [01:15<00:23,  7.00it/s]score: 100%|##########| 589/589 [01:24<00:00,  6.97it/s]
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results/ft\scores_without_xtts_v2_s2027.csv (7.5 min)
+load train:   0%|          | 0/5385 [00:00<?, ?it/s]load train: 100%|##########| 5385/5385 [00:01<00:00, 3201.92it/s]
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|##########| 422/422 [00:00<?, ?it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-xls-r-300m
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_hid.bias             | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+project_q.bias               | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+without_xtts_v2 s2028 ep1:   0%|          | 0/336 [00:00<?, ?it/s]without_xtts_v2 s2028 ep1:  25%|##5       | 85/336 [00:30<01:28,  2.82it/s]without_xtts_v2 s2028 ep1:  25%|##5       | 85/336 [00:47<01:28,  2.82it/s]without_xtts_v2 s2028 ep1:  51%|#####     | 171/336 [01:00<00:58,  2.83it/s]without_xtts_v2 s2028 ep1:  51%|#####     | 171/336 [01:17<00:58,  2.83it/s]without_xtts_v2 s2028 ep1:  76%|#######6  | 257/336 [01:30<00:27,  2.84it/s]without_xtts_v2 s2028 ep1:  76%|#######6  | 257/336 [01:47<00:27,  2.84it/s]without_xtts_v2 s2028 ep1: 100%|##########| 336/336 [01:58<00:00,  2.84it/s]
+{"epoch": 1, "train_loss": 0.17561329165792336}
+without_xtts_v2 s2028 ep2:   0%|          | 0/336 [00:00<?, ?it/s]without_xtts_v2 s2028 ep2:  25%|##5       | 85/336 [00:30<01:28,  2.82it/s]without_xtts_v2 s2028 ep2:  25%|##5       | 85/336 [00:49<01:28,  2.82it/s]without_xtts_v2 s2028 ep2:  51%|#####     | 171/336 [01:00<00:58,  2.84it/s]without_xtts_v2 s2028 ep2:  51%|#####     | 171/336 [01:19<00:58,  2.84it/s]without_xtts_v2 s2028 ep2:  76%|#######6  | 257/336 [01:30<00:27,  2.84it/s]without_xtts_v2 s2028 ep2:  76%|#######6  | 257/336 [01:49<00:27,  2.84it/s]without_xtts_v2 s2028 ep2: 100%|##########| 336/336 [01:58<00:00,  2.84it/s]
+{"epoch": 2, "train_loss": 0.011980767462210636}
+without_xtts_v2 s2028 ep3:   0%|          | 0/336 [00:00<?, ?it/s]without_xtts_v2 s2028 ep3:  26%|##5       | 86/336 [00:30<01:27,  2.85it/s]without_xtts_v2 s2028 ep3:  26%|##5       | 86/336 [00:40<01:27,  2.85it/s]without_xtts_v2 s2028 ep3:  51%|#####1    | 172/336 [01:00<00:57,  2.84it/s]without_xtts_v2 s2028 ep3:  51%|#####1    | 172/336 [01:10<00:57,  2.84it/s]without_xtts_v2 s2028 ep3:  77%|#######6  | 258/336 [01:30<00:27,  2.84it/s]without_xtts_v2 s2028 ep3:  77%|#######6  | 258/336 [01:40<00:27,  2.84it/s]without_xtts_v2 s2028 ep3: 100%|##########| 336/336 [01:58<00:00,  2.84it/s]
+{"epoch": 3, "train_loss": 0.000657553525776339}
+score:   0%|          | 0/589 [00:00<?, ?it/s]score:  35%|###5      | 209/589 [00:30<00:54,  6.94it/s]score:  35%|###5      | 209/589 [00:42<00:54,  6.94it/s]score:  71%|#######   | 418/589 [01:00<00:24,  6.94it/s]score:  71%|#######   | 418/589 [01:12<00:24,  6.94it/s]score: 100%|##########| 589/589 [01:24<00:00,  6.95it/s]
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results/ft\scores_without_xtts_v2_s2028.csv (7.3 min)

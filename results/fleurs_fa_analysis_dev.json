@@ -1,0 +1,168 @@
+{
+ "A. false alarm by training set (FLEURS real measured on half of the sentences)": {
+  "knnvc": {
+   "FA_zeroth": 0.0,
+   "FA_fleurs": 0.0,
+   "miss_knnvc": 1.4942528735632183,
+   "miss_mms_tts_kor": 100.0,
+   "miss_openvoice_v2": 32.28027400441194,
+   "miss_qwen3_tts": 100.0,
+   "miss_xtts_v2": 97.3566120979914
+  },
+  "mms_tts_kor": {
+   "FA_zeroth": 0.0,
+   "FA_fleurs": 0.0,
+   "miss_knnvc": 100.0,
+   "miss_mms_tts_kor": 0.0,
+   "miss_openvoice_v2": 100.0,
+   "miss_qwen3_tts": 100.0,
+   "miss_xtts_v2": 100.0
+  },
+  "openvoice_v2": {
+   "FA_zeroth": 0.0,
+   "FA_fleurs": 0.0,
+   "miss_knnvc": 27.88633461047254,
+   "miss_mms_tts_kor": 100.0,
+   "miss_openvoice_v2": 0.7619296412399862,
+   "miss_qwen3_tts": 100.0,
+   "miss_xtts_v2": 98.11418785556715
+  },
+  "qwen3_tts": {
+   "FA_zeroth": 0.37878787878787884,
+   "FA_fleurs": 62.60442773600668,
+   "miss_knnvc": 49.01428073841868,
+   "miss_mms_tts_kor": 7.526413560896319,
+   "miss_openvoice_v2": 48.57511900615349,
+   "miss_qwen3_tts": 2.6181353767560664,
+   "miss_xtts_v2": 15.798212005108558
+  },
+  "xtts_v2": {
+   "FA_zeroth": 0.0,
+   "FA_fleurs": 0.0,
+   "miss_knnvc": 1.1366538952745848,
+   "miss_mms_tts_kor": 73.22477650063857,
+   "miss_openvoice_v2": 16.22721467549054,
+   "miss_qwen3_tts": 100.0,
+   "miss_xtts_v2": 2.2733077905491696
+  },
+  "knnvc+openvoice_v2": {
+   "FA_zeroth": 0.0,
+   "FA_fleurs": 0.0,
+   "miss_knnvc": 1.123882503192848,
+   "miss_mms_tts_kor": 100.0,
+   "miss_openvoice_v2": 0.7535121328224776,
+   "miss_qwen3_tts": 100.0,
+   "miss_xtts_v2": 95.0835945663532
+  },
+  "knnvc+openvoice_v2+xtts_v2": {
+   "FA_zeroth": 0.0,
+   "FA_fleurs": 0.0,
+   "miss_knnvc": 0.0,
+   "miss_mms_tts_kor": 83.43666550563103,
+   "miss_openvoice_v2": 0.38314176245210724,
+   "miss_qwen3_tts": 100.0,
+   "miss_xtts_v2": 1.9029374201787992
+  },
+  "knnvc+openvoice_v2+mms_tts_kor": {
+   "FA_zeroth": 0.0,
+   "FA_fleurs": 0.2976190476190476,
+   "miss_knnvc": 0.0,
+   "miss_mms_tts_kor": 0.0,
+   "miss_openvoice_v2": 1.123882503192848,
+   "miss_qwen3_tts": 100.0,
+   "miss_xtts_v2": 70.52565888772784
+  },
+  "knnvc+openvoice_v2+qwen3_tts": {
+   "FA_zeroth": 0.37878787878787884,
+   "FA_fleurs": 67.50208855472015,
+   "miss_knnvc": 0.0,
+   "miss_mms_tts_kor": 1.1366538952745848,
+   "miss_openvoice_v2": 1.1494252873563218,
+   "miss_qwen3_tts": 1.532567049808429,
+   "miss_xtts_v2": 0.0
+  },
+  "knnvc+openvoice_v2+xtts_v2+mms_tts_kor": {
+   "FA_zeroth": 0.0,
+   "FA_fleurs": 1.4672096908939014,
+   "miss_knnvc": 0.0,
+   "miss_mms_tts_kor": 0.0,
+   "miss_openvoice_v2": 0.38314176245210724,
+   "miss_qwen3_tts": 100.0,
+   "miss_xtts_v2": 2.2733077905491696
+  },
+  "knnvc+mms_tts_kor+openvoice_v2+qwen3_tts+xtts_v2": {
+   "FA_zeroth": 0.37878787878787884,
+   "FA_fleurs": 76.91624895572265,
+   "miss_knnvc": 0.0,
+   "miss_mms_tts_kor": 0.0,
+   "miss_openvoice_v2": 1.1494252873563218,
+   "miss_qwen3_tts": 1.9157088122605364,
+   "miss_xtts_v2": 0.0
+  }
+ },
+ "C. same, with real FLEURS (other half of the sentences) added to the training negatives": {
+  "qwen3_tts": {
+   "FA_zeroth": 0.0,
+   "FA_fleurs": 0.0,
+   "miss_knnvc": 60.758736793219555,
+   "miss_mms_tts_kor": 93.56031580169513,
+   "miss_openvoice_v2": 62.63526065250204,
+   "miss_qwen3_tts": 4.9169859514687095,
+   "miss_xtts_v2": 22.29449669104842
+  },
+  "knnvc+openvoice_v2+qwen3_tts": {
+   "FA_zeroth": 0.0,
+   "FA_fleurs": 1.461988304093567,
+   "miss_knnvc": 0.0,
+   "miss_mms_tts_kor": 34.94514106583072,
+   "miss_openvoice_v2": 1.1494252873563218,
+   "miss_qwen3_tts": 1.532567049808429,
+   "miss_xtts_v2": 0.0
+  },
+  "knnvc+openvoice_v2+xtts_v2+mms_tts_kor": {
+   "FA_zeroth": 0.0,
+   "FA_fleurs": 0.0,
+   "miss_knnvc": 0.0,
+   "miss_mms_tts_kor": 0.0,
+   "miss_openvoice_v2": 0.3703703703703704,
+   "miss_qwen3_tts": 100.0,
+   "miss_xtts_v2": 2.260536398467433
+  },
+  "knnvc+mms_tts_kor+openvoice_v2+qwen3_tts+xtts_v2": {
+   "FA_zeroth": 0.0,
+   "FA_fleurs": 0.8771929824561403,
+   "miss_knnvc": 0.0,
+   "miss_mms_tts_kor": 0.0,
+   "miss_openvoice_v2": 1.1494252873563218,
+   "miss_qwen3_tts": 0.7662835249042145,
+   "miss_xtts_v2": 0.0
+  }
+ },
+ "B": {
+  "knnvc": {
+   "d_zeroth": 17.85736083984375,
+   "d_fleurs": 29.01803207397461,
+   "cos": 0.1972445547580719
+  },
+  "mms_tts_kor": {
+   "d_zeroth": 26.701807022094727,
+   "d_fleurs": 22.241207122802734,
+   "cos": 0.6526158452033997
+  },
+  "openvoice_v2": {
+   "d_zeroth": 21.279199600219727,
+   "d_fleurs": 27.872501373291016,
+   "cos": 0.34096550941467285
+  },
+  "qwen3_tts": {
+   "d_zeroth": 9.980417251586914,
+   "d_fleurs": 25.44672393798828,
+   "cos": 0.3063865303993225
+  },
+  "xtts_v2": {
+   "d_zeroth": 15.775622367858887,
+   "d_fleurs": 23.94036102294922,
+   "cos": 0.4596806466579437
+  }
+ }
+}

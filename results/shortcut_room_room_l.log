@@ -1,0 +1,11 @@
+split=eval reference=human/room_l (n=344)  stand-alone EER %, 50 = no information
+cell                    lead_sil trail_sil       rms      peak     crest  hf_ratio        dc zero_frac
+human_fleurs/room_l        48.16     46.09     50.00     49.72     49.72     12.26     49.17     34.17
+human_minds14/room_l       40.85     47.15     49.86     42.73     42.73      0.00     48.20     24.04
+human_slr97/room_l         45.71     49.93     50.00     40.45     40.45     14.30     47.66     35.40
+knnvc/room_l               49.71     49.85     50.00     45.64     45.64     41.28     48.84     49.71
+mms_tts_kor/room_l         45.35     50.00     50.00     37.50     37.50     16.86     46.51     44.77
+openvoice_v2/room_l        48.69     49.85     50.00     48.98     48.98     44.19     49.13     49.56
+qwen3_tts/room_l           45.35     50.00     50.00     45.64     45.64     43.60     47.67     44.91
+xtts_v2/room_l             44.77     49.85     50.00     47.09     47.09     45.06     49.71     45.64
+-> results/shortcut_room_room_l.json

@@ -1,0 +1,34 @@
+eval; setting chosen on dev per fold; quantile 0.95; values in %
+
+=== features: XLS-R 300M (B1) ===
+held-out            chosen dev crit. | known  FLEURS     X1     X2  new fake | AUROC real vs new fake FLEURS / X1 / X2 | known vs new fake
+knnvc               maha 1      47.8 |   3.6    14.1    6.3   18.3       5.1 |       29.3 /  21.5 /  26.3          |  58.1
+mms_tts_kor         maha 1      35.0 |   3.3    18.2    8.0   20.3       7.6 |       49.7 /  34.9 /  44.6          |  77.6
+openvoice_v2        maha 1      44.8 |   3.0    15.4    7.3   20.7       3.6 |       32.5 /  23.0 /  28.9          |  64.0
+qwen3_tts           maha 1      37.6 |   5.1    18.8   12.6   25.1       8.1 |       29.7 /  23.7 /  27.8          |  63.4
+xtts_v2             maha 1      44.9 |   4.3    15.4   15.2   20.6       3.8 |       36.8 /  24.5 /  30.8          |  63.2
+   dev criterion per candidate (mean over inner held-out generators):
+   knnvc         maha|0.1 27.1  knn|10 29.6  maha|0.01 26.1  maha|0.5 27.5  maha|1 47.8  knn|1 30.9  knn|5 30.1  knn|50 28.7
+   mms_tts_kor   maha|0.1 10.5  knn|10 25.4  maha|0.01 10.3  maha|0.5 10.8  maha|1 35.0  knn|1 29.0  knn|5 26.1  knn|50 24.5
+   openvoice_v2  maha|0.1 17.1  knn|10 29.8  maha|0.01 16.8  maha|0.5 18.2  maha|1 44.8  knn|1 30.3  knn|5 30.2  knn|50 28.9
+   qwen3_tts     maha|0.1 18.6  knn|10 30.9  maha|0.01 16.8  maha|0.5 18.7  maha|1 37.6  knn|1 33.5  knn|5 31.4  knn|50 30.7
+   xtts_v2       maha|0.1 27.1  knn|10 32.0  maha|0.01 26.4  maha|0.5 27.8  maha|1 44.9  knn|1 33.0  knn|5 32.2  knn|50 32.2
+
+=== features: NII MMS-300M (B3) ===
+held-out            chosen dev crit. | known  FLEURS     X1     X2  new fake | AUROC real vs new fake FLEURS / X1 / X2 | known vs new fake
+knnvc               maha 1      55.7 |   5.7    14.4    4.1   15.7       0.6 |       22.9 /  19.0 /  16.8          |  41.2
+mms_tts_kor         knn 50      44.3 |   3.4    12.3    0.8    5.3      52.3 |       84.6 /  91.9 /  87.4          |  92.9
+openvoice_v2        maha 1      52.4 |   5.6    15.7    5.1   17.8      11.9 |       26.1 /  24.0 /  22.2          |  46.2
+qwen3_tts           knn 50      67.5 |   3.3     4.5    0.9    2.8       1.0 |       59.1 /  56.5 /  53.5          |  48.0
+xtts_v2             maha 1      58.0 |   5.6    15.2    4.7   16.5       3.4 |       21.7 /  17.4 /  15.9          |  38.8
+   dev criterion per candidate (mean over inner held-out generators):
+   knnvc         maha|0.1 37.7  knn|10 41.8  maha|0.01 37.3  maha|0.5 40.3  maha|1 55.7  knn|1 40.5  knn|5 41.4  knn|50 43.2
+   mms_tts_kor   maha|0.1 21.0  knn|10 41.3  maha|0.01 20.2  maha|0.5 23.7  maha|1 42.4  knn|1 38.1  knn|5 40.3  knn|50 44.3
+   openvoice_v2  maha|0.1 34.9  knn|10 37.6  maha|0.01 34.8  maha|0.5 37.1  maha|1 52.4  knn|1 36.0  knn|5 37.1  knn|50 39.4
+   qwen3_tts     maha|0.1 24.8  knn|10 66.6  maha|0.01 23.8  maha|0.5 27.0  maha|1 42.3  knn|1 65.0  knn|5 66.4  knn|50 67.5
+   xtts_v2       maha|0.1 37.7  knn|10 40.8  maha|0.01 37.6  maha|0.5 40.4  maha|1 58.0  knn|1 39.4  knn|5 40.4  knn|50 42.5
+
+=== predictions (docs/EVAL_PLAN_AUX.md, section 6) ===
+   DS1: HOLDS  {"auroc_x1": 23.661969259975905, "auroc_x2": 27.845690054992378}
+   DS2: HOLDS  {"chosen": {"score": "knn", "param": 50, "q": 0.95}, "reject_new_fake": 0.9689922480620154, "reject_x1": 0.8634222919937203, "reject_x2": 2.7540360873694207}
+   DS3: HOLDS  {"folds_over_50": ["mms_tts_kor", "qwen3_tts"]}

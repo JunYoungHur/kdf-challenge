@@ -1,0 +1,20 @@
+W1209 03:29:25.928000 29464 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|##########| 422/422 [00:00<00:00, 45208.32it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-xls-r-300m
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_q.bias               | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+project_hid.bias             | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+feats/train:   0%|          | 0/758 [00:00<?, ?it/s]feats/train:   9%|9         | 72/758 [00:15<02:24,  4.75it/s]feats/train:   9%|9         | 72/758 [00:29<02:24,  4.75it/s]feats/train:  19%|#9        | 146/758 [00:30<02:06,  4.85it/s]feats/train:  29%|##9       | 221/758 [00:45<01:49,  4.89it/s]feats/train:  29%|##9       | 221/758 [00:59<01:49,  4.89it/s]feats/train:  39%|###8      | 293/758 [01:00<01:36,  4.84it/s]feats/train:  49%|####8     | 369/758 [01:15<01:19,  4.90it/s]feats/train:  49%|####8     | 369/758 [01:29<01:19,  4.90it/s]feats/train:  58%|#####8    | 440/758 [01:30<01:05,  4.82it/s]feats/train:  67%|######7   | 511/758 [01:46<00:51,  4.75it/s]feats/train:  67%|######7   | 511/758 [01:59<00:51,  4.75it/s]feats/train:  77%|#######6  | 582/758 [02:01<00:37,  4.73it/s]feats/train:  86%|########6 | 653/758 [02:16<00:22,  4.73it/s]feats/train:  86%|########6 | 653/758 [02:29<00:22,  4.73it/s]feats/train:  96%|#########5| 725/758 [02:31<00:06,  4.74it/s]feats/train: 100%|##########| 758/758 [02:38<00:00,  4.78it/s]
+train: 24228 vectors (24228 new) -> kdf_data\feats\xlsr300m_aug_train.npz
+feats/dev:   0%|          | 0/98 [00:00<?, ?it/s]feats/dev:  72%|#######2  | 71/98 [00:15<00:05,  4.72it/s]feats/dev: 100%|##########| 98/98 [00:20<00:00,  4.73it/s]
+dev: 3132 vectors (3132 new) -> kdf_data\feats\xlsr300m_aug_dev.npz
+exit 0

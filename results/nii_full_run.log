@@ -1,0 +1,21 @@
+W1209 00:15:42.670000 5876 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+port check 1: 422 encoder parameters filled, 7 checkpoint tensors left (all in ('quantizer.', 'project_q.', 'final_proj.')), head (2, 1024)
+port check 2: 8 dev files, max |logit difference| to the second implementation 5.65e-05 (limit 0.01); batch of 1 vs batch of 8: 8.39e-05
+train:   0%|          | 0/505 [00:00<?, ?it/s]train:  12%|#2        | 61/505 [00:15<01:50,  4.03it/s]train:  12%|#2        | 61/505 [00:30<01:50,  4.03it/s]train:  24%|##4       | 123/505 [00:30<01:33,  4.07it/s]train:  37%|###6      | 185/505 [00:45<01:19,  4.01it/s]train:  37%|###6      | 185/505 [01:00<01:19,  4.01it/s]train:  49%|####8     | 245/505 [01:01<01:05,  3.99it/s]train:  60%|######    | 305/505 [01:16<00:50,  3.99it/s]train:  60%|######    | 305/505 [01:30<00:50,  3.99it/s]train:  73%|#######2  | 367/505 [01:31<00:34,  4.03it/s]train:  85%|########4 | 429/505 [01:46<00:18,  4.01it/s]train:  85%|########4 | 429/505 [02:00<00:18,  4.01it/s]train:  97%|#########6| 489/505 [02:01<00:03,  4.00it/s]train: 100%|##########| 505/505 [02:05<00:00,  4.01it/s]
+train: 8076 files (8076 new) -> C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\feats\niimms300m_train.npz
+dev:   0%|          | 0/283 [00:00<?, ?it/s]dev:  22%|##1       | 61/283 [00:15<00:55,  4.01it/s]dev:  43%|####3     | 122/283 [00:30<00:39,  4.03it/s]dev:  43%|####3     | 122/283 [00:44<00:39,  4.03it/s]dev:  65%|######4   | 183/283 [00:45<00:24,  4.04it/s]dev:  86%|########6 | 244/283 [01:00<00:09,  4.03it/s]dev: 100%|##########| 283/283 [01:10<00:00,  4.03it/s]
+dev: 4524 files (4524 new) -> C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\feats\niimms300m_dev.npz
+eval:   0%|          | 0/559 [00:00<?, ?it/s]eval:  11%|#         | 61/559 [00:15<02:04,  4.01it/s]eval:  22%|##1       | 122/559 [00:30<01:49,  4.00it/s]eval:  22%|##1       | 122/559 [00:43<01:49,  4.00it/s]eval:  33%|###2      | 182/559 [00:45<01:34,  3.99it/s]eval:  43%|####3     | 243/559 [01:00<01:18,  4.00it/s]eval:  43%|####3     | 243/559 [01:13<01:18,  4.00it/s]eval:  54%|#####4    | 304/559 [01:15<01:03,  4.02it/s]eval:  65%|######5   | 365/559 [01:31<00:48,  4.01it/s]eval:  65%|######5   | 365/559 [01:43<00:48,  4.01it/s]eval:  76%|#######6  | 426/559 [01:46<00:33,  4.02it/s]eval:  87%|########7 | 487/559 [02:01<00:17,  4.03it/s]eval:  87%|########7 | 487/559 [02:14<00:17,  4.03it/s]eval:  98%|#########8| 548/559 [02:16<00:02,  4.03it/s]eval: 100%|##########| 559/559 [02:19<00:00,  4.02it/s]
+eval: 8944 files (8944 new) -> C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\feats\niimms300m_eval.npz
+fleurs_dev:   0%|          | 0/56 [00:00<?, ?it/s]fleurs_dev: 100%|##########| 56/56 [00:13<00:00,  4.10it/s]
+fleurs_dev: 896 files (896 new) -> C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\feats\niimms300m_fleurs_dev.npz
+fleurs_eval:   0%|          | 0/96 [00:00<?, ?it/s]fleurs_eval:  65%|######4   | 62/96 [00:15<00:08,  4.13it/s]fleurs_eval: 100%|##########| 96/96 [00:23<00:00,  4.10it/s]
+fleurs_eval: 1528 files (1528 new) -> C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\feats\niimms300m_fleurs_eval.npz
+fleurs_fake_dev:   0%|          | 0/68 [00:00<?, ?it/s]fleurs_fake_dev:  88%|########8 | 60/68 [00:15<00:02,  4.00it/s]fleurs_fake_dev: 100%|##########| 68/68 [00:16<00:00,  4.05it/s]
+fleurs_fake_dev: 1075 files (1075 new) -> C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\feats\niimms300m_fleurs_fake_dev.npz
+fleurs_fake_eval:   0%|          | 0/118 [00:00<?, ?it/s]fleurs_fake_eval:  52%|#####1    | 61/118 [00:15<00:14,  4.03it/s]fleurs_fake_eval: 100%|##########| 118/118 [00:29<00:00,  4.01it/s]
+fleurs_fake_eval: 1880 files (1880 new) -> C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\feats\niimms300m_fleurs_fake_eval.npz
+ext_eval:   0%|          | 0/102 [00:00<?, ?it/s]ext_eval:  64%|######3   | 65/102 [00:15<00:08,  4.30it/s]ext_eval: 100%|##########| 102/102 [00:23<00:00,  4.32it/s]
+ext_eval: 1625 files (1625 new) -> C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\feats\niimms300m_ext_eval.npz
+28548 scores -> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results/scores_nii_mms300m.csv
+exit 0

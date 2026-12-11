@@ -1,0 +1,18 @@
+W1209 01:32:19.347000 17868 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|##########| 422/422 [00:00<00:00, 38286.75it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-xls-r-300m
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_hid.bias             | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+project_q.bias               | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+feats/eval:   0%|          | 0/509 [00:00<?, ?it/s]feats/eval:  11%|#         | 55/509 [00:15<02:04,  3.63it/s]feats/eval:  11%|#         | 55/509 [00:29<02:04,  3.63it/s]feats/eval:  21%|##1       | 109/509 [00:30<01:51,  3.59it/s]feats/eval:  32%|###2      | 164/509 [00:45<01:35,  3.60it/s]feats/eval:  32%|###2      | 164/509 [00:59<01:35,  3.60it/s]feats/eval:  43%|####3     | 219/509 [01:00<01:20,  3.62it/s]feats/eval:  54%|#####4    | 275/509 [01:15<01:03,  3.66it/s]feats/eval:  54%|#####4    | 275/509 [01:29<01:03,  3.66it/s]feats/eval:  65%|######4   | 330/509 [01:30<00:49,  3.65it/s]feats/eval:  76%|#######5  | 386/509 [01:45<00:33,  3.67it/s]feats/eval:  76%|#######5  | 386/509 [01:59<00:33,  3.67it/s]feats/eval:  87%|########7 | 443/509 [02:00<00:17,  3.71it/s]feats/eval:  98%|#########8| 500/509 [02:16<00:02,  3.69it/s]feats/eval: 100%|##########| 509/509 [02:18<00:00,  3.66it/s]
+eval: 16284 vectors (16284 new) -> kdf_data\feats\xlsr300m_reverb_eval.npz
+exit 0 seconds 145

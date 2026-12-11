@@ -1,0 +1,6 @@
+W1210 23:39:39.783000 23816 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+port check 1: 422 encoder parameters filled, 7 checkpoint tensors left (all in ('quantizer.', 'project_q.', 'final_proj.')), head (2, 1024)
+port check 2: 8 dev files, max |logit difference| to the second implementation 5.65e-05 (limit 0.01); batch of 1 vs batch of 8: 8.39e-05
+newgen_eval:   0%|          | 0/88 [00:00<?, ?it/s]newgen_eval:  36%|███▋      | 32/88 [00:15<00:26,  2.11it/s]newgen_eval:  36%|███▋      | 32/88 [00:30<00:26,  2.11it/s]newgen_eval:  75%|███████▌  | 66/88 [00:30<00:09,  2.20it/s]newgen_eval: 100%|██████████| 88/88 [00:39<00:00,  2.23it/s]
+newgen_eval: 1400 files (1400 new) -> C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\feats\niimms300m_newgen_eval.npz
+1400 scores -> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results/scores_nii_newgen.csv

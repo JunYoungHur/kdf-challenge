@@ -1,0 +1,9 @@
+voices: ['F1', 'F2', 'F3', 'F4', 'F5', 'M1', 'M2', 'M3', 'M4', 'M5'] sample rate: 44100
+  50/382  26s
+  100/382  66s
+  150/382  106s
+  200/382  148s
+  250/382  187s
+  300/382  229s
+  350/382  270s
+supertonic3/fleurs: 362 new, 20 already there, 0 failed []; mean duration 8.72 s, shorter than 4.2 s: 9; 295s

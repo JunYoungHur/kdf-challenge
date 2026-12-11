@@ -1,0 +1,82 @@
+eval; values in %, mean over seeds, threshold rule R1 of each training combination
+
+=== B1 frozen XLS-R + LR: leave-one-out conditions ===
+training                                    chatterbox             chatterbox_fleurs                   supertonic3            supertonic3_fleurs  FA Zeroth  FA FLEURS
+all                              1.2 [  0.0,   2.7]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]          0.3       78.8
+without_knnvc                    1.1 [  0.0,   2.5]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]          0.6       82.5
+without_mms_tts_kor              1.1 [  0.0,   2.4]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]          0.2       66.8
+without_openvoice_v2             3.3 [  0.8,   6.9]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]          0.3       72.1
+without_qwen3_tts               86.4 [ 79.2,  92.4]          40.9 [ 36.6,  44.9]          15.2 [ 11.4,  19.3]          18.9 [ 15.1,  22.5]          0.0        1.7
+without_xtts_v2                  1.5 [  0.0,   3.6]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]          0.4       80.3
+
+=== B1-C two-corpus training: leave-one-out conditions ===
+training                                    chatterbox             chatterbox_fleurs                   supertonic3            supertonic3_fleurs  FA Zeroth  FA FLEURS
+all                              1.8 [  0.7,   3.0]           3.5 [  2.0,   5.3]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]          0.0        0.3
+without_knnvc                    1.9 [  0.7,   3.4]           4.3 [  2.5,   6.2]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]          0.0        0.5
+without_mms_tts_kor              1.8 [  0.7,   3.0]           4.0 [  2.4,   5.9]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]          0.0        0.4
+without_openvoice_v2             2.8 [  1.1,   4.9]           3.9 [  2.2,   5.8]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]          0.0        0.3
+without_qwen3_tts               54.0 [ 45.1,  62.2]          75.0 [ 71.2,  78.4]          16.8 [ 13.3,  20.2]          17.8 [ 14.8,  21.1]          0.0        0.0
+without_xtts_v2                  1.9 [  0.8,   3.3]           4.1 [  2.4,   6.0]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]          0.0        0.4
+
+=== B3 frozen NII MMS-300M feats + LR: leave-one-out conditions ===
+training                                    chatterbox             chatterbox_fleurs                   supertonic3            supertonic3_fleurs  FA Zeroth  FA FLEURS
+all                              0.5 [  0.0,   1.3]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]          0.7       53.2
+without_knnvc                    0.6 [  0.0,   1.5]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]          1.1       54.7
+without_mms_tts_kor              0.6 [  0.0,   1.5]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]          1.2       54.7
+without_openvoice_v2             0.6 [  0.0,   1.5]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]          1.0       55.5
+without_qwen3_tts                5.4 [  2.4,   8.8]           0.4 [  0.0,   1.0]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]          0.0        1.5
+without_xtts_v2                  0.5 [  0.0,   1.3]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]           0.0 [  0.0,   0.0]          1.0       54.6
+
+=== B1, all training subsets: mean miss of the new generators by number of training generators and Qwen3-TTS in / out ===
+ k  Qwen in subsets            chatterbox     chatterbox_fleurs           supertonic3    supertonic3_fleurs  FA Zeroth  FA FLEURS
+ 1       no       4                  98.5                  97.1                  93.2                  93.6        0.0        0.0
+ 1      yes       1                  12.2                   0.0                   0.0                   0.0        0.5       68.1
+ 2       no       6                  95.8                  82.9                  65.4                  65.9        0.0        0.4
+ 2      yes       4                   4.8                   0.0                   0.0                   0.0        0.4       72.4
+ 3       no       4                  91.7                  64.5                  41.9                  43.2        0.0        0.9
+ 3      yes       6                   2.5                   0.0                   0.0                   0.0        0.3       72.1
+ 4       no       1                  86.4                  40.9                  15.2                  18.9        0.0        1.7
+ 4      yes       4                   1.7                   0.0                   0.0                   0.0        0.4       75.4
+ 5      yes       1                   1.2                   0.0                   0.0                   0.0        0.3       78.8
+
+=== B1, every subset: miss inside Zeroth (supertonic3, chatterbox), FA FLEURS ===
+  knnvc                                                       100.0   99.4     0.0
+  mms_tts_kor                                                  99.3  100.0     0.0
+  openvoice_v2                                                100.0   99.3     0.0
+  qwen3_tts                                                     0.0   12.2    68.1
+  xtts_v2                                                      73.6   95.2     0.0
+  knnvc+mms_tts_kor                                            64.1   99.4     0.0
+  knnvc+openvoice_v2                                          100.0   99.0     0.0
+  knnvc+qwen3_tts                                               0.0    2.9    62.8
+  knnvc+xtts_v2                                                78.2   94.2     0.0
+  mms_tts_kor+openvoice_v2                                     61.3   98.2     0.6
+  mms_tts_kor+qwen3_tts                                         0.0   12.2    86.8
+  mms_tts_kor+xtts_v2                                           4.8   91.4     1.4
+  openvoice_v2+qwen3_tts                                        0.0    0.8    72.1
+  openvoice_v2+xtts_v2                                         84.3   92.2     0.2
+  qwen3_tts+xtts_v2                                             0.0    3.5    67.7
+  knnvc+mms_tts_kor+openvoice_v2                               60.0   97.7     0.3
+  knnvc+mms_tts_kor+qwen3_tts                                   0.0    4.4    71.8
+  knnvc+mms_tts_kor+xtts_v2                                     8.6   89.8     1.2
+  knnvc+openvoice_v2+qwen3_tts                                  0.0    1.2    65.8
+  knnvc+openvoice_v2+xtts_v2                                   84.8   92.8     0.1
+  knnvc+qwen3_tts+xtts_v2                                       0.0    3.3    59.9
+  mms_tts_kor+openvoice_v2+qwen3_tts                            0.0    1.1    86.0
+  mms_tts_kor+openvoice_v2+xtts_v2                             14.1   86.5     1.9
+  mms_tts_kor+qwen3_tts+xtts_v2                                 0.0    4.6    78.4
+  openvoice_v2+qwen3_tts+xtts_v2                                0.0    0.7    70.9
+  knnvc+mms_tts_kor+openvoice_v2+qwen3_tts                      0.0    1.5    80.3
+  knnvc+mms_tts_kor+openvoice_v2+xtts_v2                       15.2   86.4     1.7
+  knnvc+mms_tts_kor+qwen3_tts+xtts_v2                           0.0    3.3    72.1
+  knnvc+openvoice_v2+qwen3_tts+xtts_v2                          0.0    1.1    66.8
+  mms_tts_kor+openvoice_v2+qwen3_tts+xtts_v2                    0.0    1.1    82.5
+  knnvc+mms_tts_kor+openvoice_v2+qwen3_tts+xtts_v2              0.0    1.2    78.8
+
+=== predictions (docs/EVAL_PLAN_NEWGEN.md section 9) ===
+   NQ1: HOLDS  {"b1_without_qwen_miss_zeroth": 86.35477582846005}
+   NQ2: FAILS  {"b1_without_qwen_miss_zeroth": 15.215215215215215}
+   NQ3: HOLDS  {"b1_miss_zeroth": {"mms_tts_kor+openvoice_v2+qwen3_tts+xtts_v2": {"supertonic3": 0.0, "chatterbox": 1.0721247563352827}, "knnvc+openvoice_v2+qwen3_tts+xtts_v2": {"supertonic3": 0.0, "chatterbox": 1.0721247563352825}, "knnvc+mms_tts_kor+qwen3_tts+xtts_v2": {"supertonic3": 0.0, "chatterbox": 3.3138401559454187}, "knnvc+mms_tts_kor+openvoice_v2+qwen3_tts": {"supertonic3": 0.0, "chatterbox": 1.461988304093567}}}
+   NQ4: HOLDS  {"b1_mean_miss_zeroth": {"supertonic3": {"without_qwen": 63.20987654320989, "with_qwen": 0.0}, "chatterbox": {"without_qwen": 94.77582846003898, "with_qwen": 3.4295808966861596}}, "n_subsets": {"without_qwen": 15, "with_qwen": 16}}
+   NQ5: HOLDS  {"b1_C_without_qwen_miss_zeroth": 53.99610136452241}
+
+check: fold all vs results/newgen_eval.json, largest difference of a miss rate 0.00e+00

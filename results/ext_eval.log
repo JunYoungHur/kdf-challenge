@@ -1,0 +1,89 @@
+  b0 done
+  aasist_asis done
+  aasist_cal done
+  nii_asis done
+  nii_cal done
+  b1 done
+  b3 done
+  b1_C done
+  subsets done
+  reject all done
+  reject without_knnvc done
+  reject without_mms_tts_kor done
+  reject without_openvoice_v2 done
+  reject without_qwen3_tts done
+  reject without_xtts_v2 done
+extra real corpora; values in %; thresholds as on the leaderboard (R1 from Zeroth dev, or the model's own decision)
+files: Zeroth 344, FLEURS 382, X1 SLR97 1274, X2 MInDS-14 351; 95% interval: bootstrap over utterances, 2000 draws
+
+=== false alarm on real speech: mean of the five leave-one-out models [95% interval] ===
+system                                  Zeroth    FLEURS     X1 SLR97                 X2 MInDS-14                  corpus AUROC X1 SLR97 / X2 MInDS-14
+B0 file statistics only + LR              44.9      83.5         82.5   [80.8, 84.1]         29.8   [25.6, 34.0]   77.4 / 35.1
+Z1a AASIST, as shipped                    94.5      68.8         82.7   [80.6, 84.8]         79.5   [75.2, 83.8]   47.8 / 50.7
+Z1b AASIST, dev threshold                 60.3      20.4         55.0   [52.5, 57.7]         57.0   [51.6, 62.2]   48.5 / 53.3
+Z2a NII MMS-300M, as shipped               0.0       0.0          0.1     [0.0, 0.2]          0.6     [0.0, 1.4]   83.7 / 77.7
+Z2b NII MMS-300M, dev threshold            5.9      33.4         34.8   [32.5, 37.2]         31.8   [27.4, 36.4]   83.7 / 77.7
+B1 frozen XLS-R + LR                       0.3      60.7         18.3   [16.6, 20.1]         34.0   [29.9, 37.9]   57.5 / 90.7
+B3 frozen NII MMS-300M feats + LR          0.8      44.2         12.3   [10.8, 13.9]         17.8   [14.6, 21.1]   58.1 / 81.1
+B1-C two-corpus training                   0.0       0.3          0.5     [0.3, 0.7]         17.4   [14.3, 20.5]   65.7 / 87.1
+
+=== false alarm on real speech: model trained on all five generators [95% interval] ===
+system                                  Zeroth    FLEURS     X1 SLR97                 X2 MInDS-14               
+B0 file statistics only + LR              47.0      92.1         83.5   [81.5, 85.4]         30.3   [25.5, 35.0]
+Z1a AASIST, as shipped                    94.5      68.8         82.7   [80.6, 84.8]         79.5   [75.2, 83.8]
+Z1b AASIST, dev threshold                 58.1      19.4         54.0   [51.3, 56.7]         56.7   [51.3, 61.8]
+Z2a NII MMS-300M, as shipped               0.0       0.0          0.1     [0.0, 0.2]          0.6     [0.0, 1.4]
+Z2b NII MMS-300M, dev threshold            6.7      36.4         38.7   [36.1, 41.3]         35.0   [30.2, 40.2]
+B1 frozen XLS-R + LR                       0.3      78.8         25.0   [22.7, 27.4]         42.6   [37.6, 47.8]
+B3 frozen NII MMS-300M feats + LR          0.7      53.2         14.7   [12.8, 16.5]         19.9   [16.1, 23.9]
+B1-C two-corpus training                   0.0       0.3          0.4     [0.2, 0.8]         18.9   [15.2, 22.7]
+
+=== X1 SLR97 by room (same subject group, same phone): false alarm, mean of the five leave-one-out models ===
+system                                      AirbnbStudio (430)     AnechoicChamber (418)         DanceStudio (426)
+B0 file statistics only + LR                              81.5                      82.4                      83.6
+Z1a AASIST, as shipped                                    98.4                      49.0                     100.0
+Z1b AASIST, dev threshold                                 68.0                       6.4                      89.7
+Z2a NII MMS-300M, as shipped                               0.0                       0.0                       0.2
+Z2b NII MMS-300M, dev threshold                           19.8                      38.5                      46.4
+B1 frozen XLS-R + LR                                       0.0                      55.9                       0.0
+B3 frozen NII MMS-300M feats + LR                          0.6                      36.4                       0.6
+B1-C two-corpus training                                   0.0                       1.3                       0.2
+
+=== X1 SLR97 by file-name prefix (last two characters: room digit + a digit the archive does not document): same measure ===
+system                                00 (144)  01 (142)  02 (144)  10 (143)  11 (143)  12 (140)  20 (140)  21 (138)  22 (140)
+B0 file statistics only + LR              76.4      86.3      81.8      73.3      92.9      84.8      75.7      88.5      83.2
+Z1a AASIST, as shipped                    96.5      99.3      99.3     100.0     100.0     100.0      49.3      63.0      35.0
+Z1b AASIST, dev threshold                 70.8      69.2      64.0      89.8      92.2      87.0       9.3       4.5       5.4
+Z2a NII MMS-300M, as shipped               0.0       0.0       0.0       0.0       0.7       0.0       0.0       0.0       0.0
+Z2b NII MMS-300M, dev threshold           28.9      15.5      15.0      41.0      71.6      26.1      40.3      25.2      49.7
+B1 frozen XLS-R + LR                       0.0       0.0       0.0       0.0       0.0       0.0      59.2      59.3      49.1
+B3 frozen NII MMS-300M feats + LR          1.7       0.0       0.0       0.5       1.2       0.0      39.1      37.5      32.7
+B1-C two-corpus training                   0.0       0.0       0.0       0.2       0.0       0.4       1.6       0.8       1.3
+
+=== B1 by training subset: false alarm on real speech, by number of training generators k and whether qwen3_tts is among them ===
+ k  Qwen in subsets       Zeroth       FLEURS     X1 SLR97  X2 MInDS-14
+   training
+ 1       no       4          0.0          0.0          0.0          0.1
+ 1      yes       1          0.5         68.1         13.7         29.0
+ 2       no       6          0.0          0.4          0.1          1.3
+ 2      yes       4          0.4         72.4         19.5         35.8
+ 3       no       4          0.0          0.9          0.3          3.4
+ 3      yes       6          0.3         72.1         20.4         37.9
+ 4       no       1          0.0          1.7          0.6          6.4
+ 4      yes       4          0.4         75.4         22.8         40.9
+ 5      yes       1          0.3         78.8         25.0         42.6
+
+=== B1 trained on ONE generator: false alarm on real speech ===
+trained on             Zeroth       FLEURS     X1 SLR97  X2 MInDS-14
+knnvc                     0.0          0.0          0.0          0.0
+mms_tts_kor               0.0          0.0          0.0          0.0
+openvoice_v2              0.0          0.0          0.0          0.0
+qwen3_tts                 0.5         68.1         13.7         29.0
+xtts_v2                   0.0          0.0          0.0          0.6
+
+=== reject scores on real speech (B1 features), mean of the five leave-one-out models: passed as real / called fake / rejected ===
+score                       Zeroth                    FLEURS                  X1 SLR97               X2 MInDS-14
+maha             87.1 / 0.2 / 12.7          0.0 / 2.3 / 97.7          1.9 / 0.0 / 98.1         0.0 / 0.0 / 100.0
+knn               90.8 / 0.3 / 8.9        22.3 / 40.2 / 37.5        59.4 / 13.8 / 26.8        32.9 / 17.5 / 49.6
+conf              94.8 / 0.0 / 5.2        18.8 / 29.1 / 52.1         71.4 / 2.4 / 26.2        36.3 / 11.9 / 51.8
+-> results/ext_eval.json, results/ext_eval.txt

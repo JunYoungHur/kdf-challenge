@@ -1,0 +1,8 @@
+split=dev reference=human/aug_r (n=174)  stand-alone EER %, 50 = no information
+cell                    lead_sil trail_sil       rms      peak     crest  hf_ratio        dc zero_frac
+knnvc/aug_r                45.69     50.00     50.00     47.13     47.13     41.38     48.85     49.71
+mms_tts_kor/aug_r          45.69     49.14     50.00     30.46     30.46     11.49     47.70     32.47
+openvoice_v2/aug_r         49.14     49.71     49.71     50.00     50.00     39.08     49.43     47.41
+qwen3_tts/aug_r            43.97     48.85     50.00     47.13     47.13     43.68     47.13     45.40
+xtts_v2/aug_r              42.53     48.85     50.00     48.28     48.28     45.98     48.85     47.13
+-> results/shortcut_aug_aug_r.json

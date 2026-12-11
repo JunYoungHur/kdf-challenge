@@ -1,0 +1,313 @@
+{
+ "system": "B1 AASIST zero-shot",
+ "split": "dev",
+ "threshold": 2.883504,
+ "threshold_rule": "dev EER point (human x c0 vs generated x c0)",
+ "n_speakers": 2,
+ "n_boot": 2000,
+ "git": null,
+ "cells": {
+  "human/bigvgan": {
+   "n": 20,
+   "mean_score": 2.7578660000000004,
+   "FAR": 0.4,
+   "FAR_ci": [
+    0.1,
+    0.7
+   ],
+   "paired_shift": -0.24162749999999997,
+   "paired_shift_ci": [
+    -0.33714339999999987,
+    -0.1461116
+   ],
+   "share_score_up": 0.3,
+   "render_AUROC": 0.4375,
+   "render_AUROC_ci": [
+    0.39,
+    0.4375
+   ],
+   "corr_src_mean": 0.354745,
+   "lsd_src_mean": 7.0376
+  },
+  "human/c0": {
+   "n": 20,
+   "mean_score": 2.9994935000000003,
+   "FAR": 0.45,
+   "FAR_ci": [
+    0.2,
+    0.7
+   ]
+  },
+  "human/m_knnvc": {
+   "n": 20,
+   "mean_score": 4.500812649999999,
+   "FAR": 0.95,
+   "FAR_ci": [
+    0.9,
+    1.0
+   ],
+   "paired_shift": 1.50131915,
+   "paired_shift_ci": [
+    1.1153887999999998,
+    1.8872495
+   ],
+   "share_score_up": 0.95,
+   "render_AUROC": 0.8275,
+   "render_AUROC_ci": [
+    0.8275,
+    0.95
+   ],
+   "corr_src_mean": 0.029064999999999997,
+   "lsd_src_mean": 21.927200000000003
+  },
+  "human/m_openvoice_v2": {
+   "n": 20,
+   "mean_score": 2.2641636,
+   "FAR": 0.35,
+   "FAR_ci": [
+    0.2,
+    0.5
+   ],
+   "paired_shift": -0.7353299,
+   "paired_shift_ci": [
+    -1.0677996,
+    -0.4028602
+   ],
+   "share_score_up": 0.3,
+   "render_AUROC": 0.385,
+   "render_AUROC_ci": [
+    0.37,
+    0.41
+   ],
+   "corr_src_mean": 0.04376000000000001,
+   "lsd_src_mean": 17.5857
+  },
+  "human/mulaw": {
+   "n": 20,
+   "mean_score": 3.6950325499999996,
+   "FAR": 0.75,
+   "FAR_ci": [
+    0.6,
+    0.9
+   ],
+   "paired_shift": 0.69553905,
+   "paired_shift_ci": [
+    0.5747745000000002,
+    0.8163035999999998
+   ],
+   "share_score_up": 1.0,
+   "render_AUROC": 0.67,
+   "render_AUROC_ci": [
+    0.67,
+    0.74
+   ],
+   "corr_src_mean": 0.999055,
+   "lsd_src_mean": 16.26775
+  },
+  "human/vocos": {
+   "n": 20,
+   "mean_score": 3.0396154999999996,
+   "FAR": 0.6,
+   "FAR_ci": [
+    0.4,
+    0.8
+   ],
+   "paired_shift": 0.04012199999999999,
+   "paired_shift_ci": [
+    -0.11751370000000003,
+    0.1977577
+   ],
+   "share_score_up": 0.55,
+   "render_AUROC": 0.53,
+   "render_AUROC_ci": [
+    0.43,
+    0.65
+   ],
+   "corr_src_mean": 0.09985999999999999,
+   "lsd_src_mean": 8.413
+  },
+  "knnvc/bigvgan": {
+   "n": 20,
+   "mean_score": 4.1166396999999995,
+   "FRR": 0.05,
+   "FRR_ci": [
+    0.0,
+    0.1
+   ],
+   "EER_std": 0.35,
+   "AUROC_std": 0.76,
+   "EER_std_ci": [
+    0.1,
+    0.35
+   ],
+   "EER_matched": 0.35,
+   "AUROC_matched": 0.7675,
+   "EER_matched_ci": [
+    0.1,
+    0.35
+   ]
+  },
+  "knnvc/c0": {
+   "n": 20,
+   "mean_score": 4.212982599999999,
+   "FRR": 0.05,
+   "FRR_ci": [
+    0.0,
+    0.1
+   ],
+   "EER_std": 0.35,
+   "AUROC_std": 0.765,
+   "EER_std_ci": [
+    0.2,
+    0.35
+   ],
+   "EER_matched": 0.35,
+   "AUROC_matched": 0.765,
+   "EER_matched_ci": [
+    0.2,
+    0.35
+   ],
+   "EER_decoder_matched": 0.6,
+   "AUROC_decoder_matched": 0.3825,
+   "EER_decoder_matched_ci": [
+    0.6,
+    0.7
+   ]
+  },
+  "knnvc/mulaw": {
+   "n": 20,
+   "mean_score": 4.7502341,
+   "FRR": 0.0,
+   "FRR_ci": [
+    0.0,
+    0.0
+   ],
+   "EER_std": 0.3,
+   "AUROC_std": 0.85,
+   "EER_std_ci": [
+    0.1,
+    0.3
+   ],
+   "EER_matched": 0.4,
+   "AUROC_matched": 0.745,
+   "EER_matched_ci": [
+    0.2,
+    0.4
+   ]
+  },
+  "knnvc/vocos": {
+   "n": 20,
+   "mean_score": 4.047350100000001,
+   "FRR": 0.05,
+   "FRR_ci": [
+    0.0,
+    0.1
+   ],
+   "EER_std": 0.4,
+   "AUROC_std": 0.7425,
+   "EER_std_ci": [
+    0.1,
+    0.4
+   ],
+   "EER_matched": 0.4,
+   "AUROC_matched": 0.7525,
+   "EER_matched_ci": [
+    0.2,
+    0.4
+   ]
+  },
+  "openvoice_v2/bigvgan": {
+   "n": 20,
+   "mean_score": 1.6889374499999998,
+   "FRR": 0.8,
+   "FRR_ci": [
+    0.7,
+    0.9
+   ],
+   "EER_std": 0.65,
+   "AUROC_std": 0.225,
+   "EER_std_ci": [
+    0.65,
+    0.7
+   ],
+   "EER_matched": 0.6,
+   "AUROC_matched": 0.295,
+   "EER_matched_ci": [
+    0.6,
+    0.7
+   ]
+  },
+  "openvoice_v2/c0": {
+   "n": 20,
+   "mean_score": 1.98221625,
+   "FRR": 0.85,
+   "FRR_ci": [
+    0.8,
+    0.9
+   ],
+   "EER_std": 0.65,
+   "AUROC_std": 0.295,
+   "EER_std_ci": [
+    0.6,
+    0.7
+   ],
+   "EER_matched": 0.65,
+   "AUROC_matched": 0.295,
+   "EER_matched_ci": [
+    0.6,
+    0.7
+   ],
+   "EER_decoder_matched": 0.5,
+   "AUROC_decoder_matched": 0.445,
+   "EER_decoder_matched_ci": [
+    0.5,
+    0.6
+   ]
+  },
+  "openvoice_v2/mulaw": {
+   "n": 20,
+   "mean_score": 2.63635185,
+   "FRR": 0.55,
+   "FRR_ci": [
+    0.5,
+    0.6
+   ],
+   "EER_std": 0.45,
+   "AUROC_std": 0.45,
+   "EER_std_ci": [
+    0.45,
+    0.7
+   ],
+   "EER_matched": 0.6,
+   "AUROC_matched": 0.29,
+   "EER_matched_ci": [
+    0.6,
+    0.8
+   ]
+  },
+  "openvoice_v2/vocos": {
+   "n": 20,
+   "mean_score": 2.5047600500000002,
+   "FRR": 0.55,
+   "FRR_ci": [
+    0.4,
+    0.7
+   ],
+   "EER_std": 0.55,
+   "AUROC_std": 0.3975,
+   "EER_std_ci": [
+    0.5,
+    0.7
+   ],
+   "EER_matched": 0.55,
+   "AUROC_matched": 0.365,
+   "EER_matched_ci": [
+    0.55,
+    0.6
+   ]
+  }
+ },
+ "FAR_macro": 0.5833333333333334,
+ "FRR_macro": 0.3625,
+ "balanced_error": 0.47291666666666665
+}

@@ -1,0 +1,136 @@
+{
+ "split": "dev",
+ "ref": "human/c0",
+ "eer_percent": {
+  "human/bigvgan": {
+   "lead_sil": 50.0,
+   "trail_sil": 47.5,
+   "rms": 50.0,
+   "peak": 45.0,
+   "crest": 45.0,
+   "hf_ratio": 45.0,
+   "dc": 35.0,
+   "zero_frac": 45.0
+  },
+  "human/m_knnvc": {
+   "lead_sil": 50.0,
+   "trail_sil": 47.5,
+   "rms": 50.0,
+   "peak": 40.0,
+   "crest": 40.0,
+   "hf_ratio": 45.0,
+   "dc": 0.0,
+   "zero_frac": 25.0
+  },
+  "human/m_openvoice_v2": {
+   "lead_sil": 50.0,
+   "trail_sil": 47.5,
+   "rms": 50.0,
+   "peak": 30.0,
+   "crest": 30.0,
+   "hf_ratio": 45.0,
+   "dc": 0.0,
+   "zero_frac": 30.0
+  },
+  "human/mulaw": {
+   "lead_sil": 50.0,
+   "trail_sil": 50.0,
+   "rms": 50.0,
+   "peak": 50.0,
+   "crest": 50.0,
+   "hf_ratio": 0.0,
+   "dc": 0.0,
+   "zero_frac": 25.0
+  },
+  "human/vocos": {
+   "lead_sil": 50.0,
+   "trail_sil": 50.0,
+   "rms": 50.0,
+   "peak": 45.0,
+   "crest": 45.0,
+   "hf_ratio": 45.0,
+   "dc": 45.0,
+   "zero_frac": 40.0
+  },
+  "knnvc/bigvgan": {
+   "lead_sil": 47.5,
+   "trail_sil": 47.5,
+   "rms": 50.0,
+   "peak": 45.0,
+   "crest": 45.0,
+   "hf_ratio": 45.0,
+   "dc": 30.0,
+   "zero_frac": 25.0
+  },
+  "knnvc/c0": {
+   "lead_sil": 47.5,
+   "trail_sil": 47.5,
+   "rms": 50.0,
+   "peak": 50.0,
+   "crest": 50.0,
+   "hf_ratio": 45.0,
+   "dc": 0.0,
+   "zero_frac": 25.0
+  },
+  "knnvc/mulaw": {
+   "lead_sil": 47.5,
+   "trail_sil": 47.5,
+   "rms": 50.0,
+   "peak": 50.0,
+   "crest": 50.0,
+   "hf_ratio": 0.0,
+   "dc": 0.0,
+   "zero_frac": 25.0
+  },
+  "knnvc/vocos": {
+   "lead_sil": 47.5,
+   "trail_sil": 47.5,
+   "rms": 50.0,
+   "peak": 40.0,
+   "crest": 40.0,
+   "hf_ratio": 45.0,
+   "dc": 40.0,
+   "zero_frac": 30.0
+  },
+  "openvoice_v2/bigvgan": {
+   "lead_sil": 47.5,
+   "trail_sil": 45.0,
+   "rms": 50.0,
+   "peak": 35.0,
+   "crest": 35.0,
+   "hf_ratio": 40.0,
+   "dc": 40.0,
+   "zero_frac": 25.0
+  },
+  "openvoice_v2/c0": {
+   "lead_sil": 47.5,
+   "trail_sil": 45.0,
+   "rms": 50.0,
+   "peak": 45.0,
+   "crest": 45.0,
+   "hf_ratio": 45.0,
+   "dc": 0.0,
+   "zero_frac": 25.0
+  },
+  "openvoice_v2/mulaw": {
+   "lead_sil": 47.5,
+   "trail_sil": 45.0,
+   "rms": 50.0,
+   "peak": 30.0,
+   "crest": 30.0,
+   "hf_ratio": 0.0,
+   "dc": 0.0,
+   "zero_frac": 25.0
+  },
+  "openvoice_v2/vocos": {
+   "lead_sil": 47.5,
+   "trail_sil": 45.0,
+   "rms": 50.0,
+   "peak": 25.0,
+   "crest": 25.0,
+   "hf_ratio": 45.0,
+   "dc": 0.0,
+   "zero_frac": 25.0
+  }
+ }
+}

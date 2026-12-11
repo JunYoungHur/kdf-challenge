@@ -1,0 +1,28 @@
+{
+ "lr": 3e-05,
+ "epochs": 3,
+ "batch": 16,
+ "history": [
+  {
+   "epoch": 1,
+   "train_loss": 0.09462711074309789,
+   "dev_seen_eer": 0.0,
+   "dev_real_score_std": 0.15421386063098907,
+   "dev_gap": 13.34375
+  },
+  {
+   "epoch": 2,
+   "train_loss": 0.011844264510926553,
+   "dev_seen_eer": 0.0,
+   "dev_real_score_std": 0.15522855520248413,
+   "dev_gap": 16.05859375
+  },
+  {
+   "epoch": 3,
+   "train_loss": 0.00080351696321371,
+   "dev_seen_eer": 0.0,
+   "dev_real_score_std": 0.16678661108016968,
+   "dev_gap": 16.9453125
+  }
+ ]
+}

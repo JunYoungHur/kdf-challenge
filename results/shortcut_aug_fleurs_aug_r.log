@@ -1,0 +1,8 @@
+split=dev reference=human_fleurs/aug_r (n=224)  stand-alone EER %, 50 = no information
+cell                    lead_sil trail_sil       rms      peak     crest  hf_ratio        dc zero_frac
+knnvc_fleurs/aug_r         48.39     45.18     49.33     45.15     45.15     25.96     49.66     46.95
+mms_tts_kor_fleurs/aug_r     43.51     45.38     49.33     24.54     24.54     14.35     48.61     45.36
+openvoice_v2_fleurs/aug_r     43.38     41.98     49.52     49.55     49.55     44.12     49.09     36.65
+qwen3_tts_fleurs/aug_r     44.99     43.24     49.33     45.58     45.58     34.42     49.07     43.46
+xtts_v2_fleurs/aug_r       50.00     47.32     49.33     49.11     49.11     19.20     47.32     37.95
+-> results/shortcut_aug_fleurs_aug_r.json

@@ -1,0 +1,134 @@
+reverb:   0%|          | 0/4071 [00:00<?, ?it/s]reverb:   4%|3         | 153/4071 [00:10<04:17, 15.22it/s]reverb:   8%|7         | 320/4071 [00:20<03:53, 16.09it/s]reverb:  12%|#1        | 487/4071 [00:30<03:45, 15.88it/s]reverb:  16%|#5        | 644/4071 [00:40<03:37, 15.73it/s]reverb:  20%|#9        | 802/4071 [00:50<03:27, 15.75it/s]reverb:  24%|##3       | 960/4071 [01:01<03:18, 15.68it/s]reverb:  27%|##7       | 1119/4071 [01:11<03:07, 15.74it/s]reverb:  32%|###1      | 1290/4071 [01:21<02:52, 16.16it/s]reverb:  36%|###5      | 1461/4071 [01:31<02:39, 16.40it/s]reverb:  40%|####      | 1632/4071 [01:41<02:26, 16.61it/s]reverb:  44%|####4     | 1803/4071 [01:51<02:17, 16.54it/s]reverb:  48%|####8     | 1967/4071 [02:01<02:08, 16.35it/s]reverb:  52%|#####2    | 2127/4071 [02:13<02:04, 15.67it/s]reverb:  56%|#####5    | 2270/4071 [02:24<02:02, 14.75it/s]reverb:  59%|#####9    | 2406/4071 [02:34<01:55, 14.40it/s]reverb:  63%|######2   | 2556/4071 [02:44<01:44, 14.55it/s]reverb:  66%|######6   | 2706/4071 [02:55<01:37, 14.07it/s]reverb:  71%|#######   | 2876/4071 [03:05<01:20, 14.90it/s]reverb:  75%|#######5  | 3055/4071 [03:16<01:04, 15.76it/s]reverb:  79%|#######9  | 3234/4071 [03:26<00:51, 16.19it/s]reverb:  84%|########4 | 3420/4071 [03:36<00:38, 16.89it/s]reverb:  89%|########8 | 3606/4071 [03:48<00:28, 16.57it/s]reverb:  93%|#########2| 3774/4071 [03:58<00:17, 16.63it/s]reverb:  97%|#########7| 3957/4071 [04:08<00:06, 17.09it/s]reverb: 100%|##########| 4071/4071 [04:14<00:00, 16.00it/s]
+
+=== sources (eval c0 cells): 4071 files -> 16284 rendered files
+   human 344, knnvc 344, mms_tts_kor 344, openvoice_v2 344, qwen3_tts 344, xtts_v2 344, human_fleurs 382, human_minds14 351, human_slr97 1274
+=== c0 rebuilt from the source vs the stored c0 file: max |difference| 3.05e-05 (limit 6.10e-05)
+=== impulse responses, measured again (one per source utterance)
+   rvb_s    RT60 nominal 0.30 s, measured median 0.300 (min 0.289, max 0.312); DRR nominal +6.0 dB, measured +6.000 to +6.000
+   rvb_l    RT60 nominal 0.80 s, measured median 0.800 (min 0.783, max 0.819); DRR nominal +0.0 dB, measured -0.000 to +0.000
+=== noise level, measured again inside the crop
+   noise30  SNR nominal 30 dB, measured 30.000 to 30.000
+   noise20  SNR nominal 20 dB, measured 20.000 to 20.000
+=== difference to the un-rendered crop (before the final processing)
+   renderinggroup                              n  corr median        (p10, p90)  LSD dB median      (p10, p90)   lag 0  level dB
+   noise20  human                            344        0.995    (0.995, 0.995)          17.51  (14.34, 20.69)    100%      0.04
+   noise20  human_fleurs                     382        0.995    (0.995, 0.995)          14.04  (11.71, 17.38)     99%      0.04
+   noise20  human_minds14                    351        0.995    (0.995, 0.995)          41.25  (38.43, 44.38)    100%      0.04
+   noise20  human_slr97/AirbnbStudio         430        0.995    (0.995, 0.995)          12.33  (11.17, 13.95)    100%      0.04
+   noise20  human_slr97/AnechoicChamber      418        0.995    (0.995, 0.995)          12.87  (10.98, 15.04)    100%      0.04
+   noise20  human_slr97/DanceStudio          426        0.995    (0.995, 0.995)          12.28  (11.05, 13.91)    100%      0.04
+   noise20  knnvc                            344        0.995    (0.995, 0.995)          13.43  (11.32, 16.28)    100%      0.04
+   noise20  mms_tts_kor                      344        0.995    (0.995, 0.995)          16.62  (14.03, 20.46)    100%      0.04
+   noise20  openvoice_v2                     344        0.995    (0.995, 0.995)          15.65  (11.99, 19.28)    100%      0.04
+   noise20  qwen3_tts                        344        0.995    (0.995, 0.995)          15.57  (12.75, 17.92)    100%      0.04
+   noise20  xtts_v2                          344        0.995    (0.995, 0.995)          15.70  (13.10, 18.51)    100%      0.04
+   noise30  human                            344        1.000    (1.000, 1.000)          11.75   (9.28, 14.43)    100%      0.00
+   noise30  human_fleurs                     382        1.000    (1.000, 1.000)           8.77   (7.66, 11.29)    100%      0.00
+   noise30  human_minds14                    351        1.000    (1.000, 1.000)          33.87  (31.09, 36.80)    100%      0.00
+   noise30  human_slr97/AirbnbStudio         430        1.000    (1.000, 1.000)           7.64    (6.82, 8.72)    100%      0.00
+   noise30  human_slr97/AnechoicChamber      418        1.000    (1.000, 1.000)           7.75    (6.47, 9.32)    100%      0.00
+   noise30  human_slr97/DanceStudio          426        1.000    (1.000, 1.000)           7.68    (6.83, 8.81)    100%      0.00
+   noise30  knnvc                            344        1.000    (1.000, 1.000)           8.05   (6.50, 10.26)    100%      0.00
+   noise30  mms_tts_kor                      344        1.000    (1.000, 1.000)          10.86   (8.69, 14.01)    100%      0.00
+   noise30  openvoice_v2                     344        1.000    (1.000, 1.000)          10.49   (7.54, 13.11)    100%      0.00
+   noise30  qwen3_tts                        344        1.000    (1.000, 1.000)           9.68   (7.62, 11.50)    100%      0.00
+   noise30  xtts_v2                          344        1.000    (1.000, 1.000)           9.89   (7.91, 12.15)    100%      0.00
+   rvb_l    human                            344        0.712    (0.650, 0.760)          12.08  (10.87, 13.36)     96%      2.92
+   rvb_l    human_fleurs                     382        0.710    (0.670, 0.746)          11.97   (9.61, 13.55)     97%      3.01
+   rvb_l    human_minds14                    351        0.707    (0.654, 0.763)          10.96   (8.76, 13.21)     89%      2.98
+   rvb_l    human_slr97/AirbnbStudio         430        0.711    (0.661, 0.750)           9.67   (8.75, 10.70)     98%      2.98
+   rvb_l    human_slr97/AnechoicChamber      418        0.708    (0.675, 0.740)          12.09  (10.16, 14.29)    100%      3.02
+   rvb_l    human_slr97/DanceStudio          426        0.715    (0.655, 0.759)           8.73    (8.23, 9.25)     98%      2.99
+   rvb_l    knnvc                            344        0.709    (0.667, 0.749)          11.35  (10.37, 12.70)     99%      2.98
+   rvb_l    mms_tts_kor                      344        0.710    (0.669, 0.749)          15.23  (13.77, 16.74)    100%      3.00
+   rvb_l    openvoice_v2                     344        0.711    (0.661, 0.757)          10.59   (9.52, 11.92)     98%      2.97
+   rvb_l    qwen3_tts                        344        0.717    (0.657, 0.756)          11.92  (10.89, 13.43)     97%      2.97
+   rvb_l    xtts_v2                          344        0.710    (0.663, 0.750)          12.29  (11.36, 13.70)    100%      2.97
+   rvb_s    human                            344        0.898    (0.865, 0.925)           6.17    (5.63, 6.89)     97%      0.92
+   rvb_s    human_fleurs                     382        0.897    (0.869, 0.919)           6.33    (5.37, 6.94)     98%      0.94
+   rvb_s    human_minds14                    351        0.899    (0.858, 0.925)           5.50    (4.60, 6.62)     93%      0.91
+   rvb_s    human_slr97/AirbnbStudio         430        0.897    (0.867, 0.919)           5.19    (4.95, 5.46)     99%      0.96
+   rvb_s    human_slr97/AnechoicChamber      418        0.896    (0.870, 0.916)           6.60    (5.71, 7.69)    100%      0.95
+   rvb_s    human_slr97/DanceStudio          426        0.899    (0.860, 0.923)           4.92    (4.80, 5.05)    100%      0.91
+   rvb_s    knnvc                            344        0.897    (0.862, 0.923)           5.90    (5.60, 6.41)     98%      0.96
+   rvb_s    mms_tts_kor                      344        0.897    (0.866, 0.920)           7.71    (7.01, 8.53)    100%      0.91
+   rvb_s    openvoice_v2                     344        0.898    (0.868, 0.920)           5.55    (5.20, 6.01)     98%      0.93
+   rvb_s    qwen3_tts                        344        0.901    (0.863, 0.925)           6.15    (5.74, 6.86)     99%      0.93
+   rvb_s    xtts_v2                          344        0.898    (0.865, 0.922)           6.36    (5.98, 6.78)    100%      0.96
+=== file statistics after processing (medians; the eight numbers B0 sees)
+   cell                                 lead_sil  trail_sil        rms       peak      crest   hf_ratio         dc  zero_frac
+   human/c0                                    0          0    0.07079     0.4832      6.826  2.803e-05 -5.646e-08    0.00214
+   human/noise20                               0          0    0.07079     0.4838      6.833  0.0002493  6.823e-07    0.00048
+   human/noise30                               0          0    0.07079     0.4837      6.832  5.022e-05 -2.696e-07    0.00071
+   human/rvb_l                                 0          0    0.07079     0.4389        6.2  2.881e-05 -1.446e-07    0.00036
+   human/rvb_s                                 0          0    0.07079     0.4745      6.703  2.748e-05 -4.299e-08    0.00079
+   human_fleurs/c0                             0          0    0.07079     0.4952      6.995   0.002959      3e-11   0.001865
+   human_fleurs/noise20                        0          0    0.07079     0.4925      6.957   0.003162 -8.685e-07    0.00065
+   human_fleurs/noise30                        0          0    0.07079     0.4949       6.99   0.002982 -5.876e-07    0.00118
+   human_fleurs/rvb_l                          0          0    0.07079     0.4609      6.511   0.002971 -6.992e-07    0.00068
+   human_fleurs/rvb_s                          0          0    0.07079     0.4956          7   0.002938 -2.348e-07    0.00143
+   human_minds14/c0                            0          0    0.07079     0.4989      7.047  1.029e-07 -9.826e-08    0.00797
+   human_minds14/noise20                       0          0    0.07079     0.5004      7.068  0.0002206 -5.909e-08    0.00076
+   human_minds14/noise30                       0          0    0.07079     0.5021      7.093  2.236e-05 -3.023e-07    0.00153
+   human_minds14/rvb_l                         0          0    0.07079     0.4722       6.67  9.877e-08 -1.252e-07    0.00142
+   human_minds14/rvb_s                         0          0    0.07079     0.5053      7.137  1.004e-07 -2.314e-08    0.00319
+   human_slr97/c0                              0          0    0.07079     0.4743        6.7  0.0003898  1.814e-07    0.00022
+   human_slr97/noise20                         0          0    0.07079     0.4754      6.715  0.0006048  7.918e-07    0.00045
+   human_slr97/noise30                         0          0    0.07079     0.4748      6.706  0.0004119  3.017e-07    0.00059
+   human_slr97/rvb_l                           0          0    0.07079     0.4616       6.52   0.000394 -9.896e-08    0.00045
+   human_slr97/rvb_s                           0          0    0.07079     0.4805      6.787  0.0003982  4.603e-07     0.0006
+   knnvc/c0                                    0          0    0.07079     0.4699      6.638  4.819e-05 -3.513e-07   0.001725
+   knnvc/noise20                               0          0    0.07079     0.4684      6.616  0.0002681 -4.745e-07    0.00051
+   knnvc/noise30                               0          0    0.07079     0.4689      6.623  6.982e-05 -2.664e-07    0.00082
+   knnvc/rvb_l                                 0          0    0.07079     0.4342      6.133  4.855e-05  7.609e-08    0.00034
+   knnvc/rvb_s                                 0          0    0.07079     0.4668      6.593  4.768e-05  7.654e-08    0.00096
+   mms_tts_kor/c0                              0          0    0.07079     0.3533       4.99  0.0003256 -1.294e-06    0.00419
+   mms_tts_kor/noise20                         0          0    0.07079     0.3555      5.021   0.000549 -1.836e-06    0.00062
+   mms_tts_kor/noise30                         0          0    0.07079     0.3532      4.989  0.0003489 -1.286e-06   0.001215
+   mms_tts_kor/rvb_l                           0          0    0.07079     0.3855      5.445  0.0003285 -1.034e-06    0.00053
+   mms_tts_kor/rvb_s                           0          0    0.07079     0.3923      5.541  0.0003377 -8.471e-07    0.00204
+   openvoice_v2/c0                             0          0    0.07079      0.487      6.879  3.802e-05 -7.986e-07   0.000845
+   openvoice_v2/noise20                        0          0    0.07079     0.4868      6.876  0.0002608   5.62e-08    0.00045
+   openvoice_v2/noise30                        0          0    0.07079     0.4874      6.884  6.017e-05 -3.697e-07    0.00067
+   openvoice_v2/rvb_l                          0          0    0.07079     0.4478      6.325  3.876e-05  5.166e-07    0.00036
+   openvoice_v2/rvb_s                          0          0    0.07079     0.4926      6.957  3.779e-05 -7.209e-07    0.00068
+   qwen3_tts/c0                                0          0    0.07079     0.4578      6.466  4.355e-05 -1.197e-06    0.00172
+   qwen3_tts/noise20                           0          0    0.07079     0.4571      6.457  0.0002633 -8.577e-07    0.00048
+   qwen3_tts/noise30                           0          0    0.07079     0.4565      6.449  6.551e-05 -1.951e-06     0.0007
+   qwen3_tts/rvb_l                             0          0    0.07079     0.4311      6.089  4.603e-05 -9.115e-07    0.00033
+   qwen3_tts/rvb_s                             0          0    0.07079     0.4619      6.524  4.643e-05 -1.217e-06    0.00079
+   xtts_v2/c0                                  0          0    0.07079     0.4612      6.515  3.774e-05  9.541e-08   0.001545
+   xtts_v2/noise20                             0          0    0.07079     0.4614      6.517  0.0002592  4.071e-07     0.0005
+   xtts_v2/noise30                             0          0    0.07079      0.461      6.512  6.016e-05  5.775e-07    0.00069
+   xtts_v2/rvb_l                               0          0    0.07079     0.4416      6.238  3.985e-05  2.552e-07    0.00034
+   xtts_v2/rvb_s                               0          0    0.07079     0.4841      6.838  3.882e-05  1.816e-07    0.00091
+=== listen (c0 and the four renderings of five utterances)
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\1_X1-anechoic-real__c0.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\1_X1-anechoic-real__rvb_s.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\1_X1-anechoic-real__rvb_l.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\1_X1-anechoic-real__noise30.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\1_X1-anechoic-real__noise20.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\2_X1-dance-studio-real__c0.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\2_X1-dance-studio-real__rvb_s.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\2_X1-dance-studio-real__rvb_l.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\2_X1-dance-studio-real__noise30.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\2_X1-dance-studio-real__noise20.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\3_Zeroth-real__c0.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\3_Zeroth-real__rvb_s.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\3_Zeroth-real__rvb_l.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\3_Zeroth-real__noise30.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\3_Zeroth-real__noise20.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\4_Qwen3TTS-fake-same-sentence__c0.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\4_Qwen3TTS-fake-same-sentence__rvb_s.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\4_Qwen3TTS-fake-same-sentence__rvb_l.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\4_Qwen3TTS-fake-same-sentence__noise30.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\4_Qwen3TTS-fake-same-sentence__noise20.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\5_FLEURS-real__c0.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\5_FLEURS-real__rvb_s.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\5_FLEURS-real__rvb_l.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\5_FLEURS-real__noise30.wav
+   C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\listen_reverb\5_FLEURS-real__noise20.wav
+
+16284 rows -> C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\protocol_reverb.csv
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results\reverb_data.json
+exit 0

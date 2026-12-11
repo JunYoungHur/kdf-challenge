@@ -1,0 +1,286 @@
+{
+ "plan": "docs/EVAL_PLAN_NEWGEN.md section 7",
+ "seeds": [
+  2026,
+  2027,
+  2028
+ ],
+ "n": {
+  "human": 344,
+  "human_fleurs": 382,
+  "human_rt": 344,
+  "human_wm": 344,
+  "human_fleurs_rt": 382,
+  "human_fleurs_wm": 382
+ },
+ "systems": {
+  "b0": {
+   "label": "B0 file statistics only + LR",
+   "fa": {
+    "human": 46.99612403100775,
+    "human_rt": 50.67829457364341,
+    "human_wm": 44.57364341085272,
+    "human_fleurs": 92.05933682373472,
+    "human_fleurs_rt": 88.04537521815008,
+    "human_fleurs_wm": 85.77661431064573
+   },
+   "wm_minus_rt": {
+    "human": {
+     "mean": -6.104651162790697,
+     "ci": [
+      -9.248554913294798,
+      -3.2943349061903167
+     ]
+    },
+    "human_fleurs": {
+     "mean": -2.2687609075043627,
+     "ci": [
+      -4.078060357565011,
+      -0.6871533911637274
+     ]
+    }
+   },
+   "score_shift_sd": {
+    "human": -0.09363848384538086,
+    "human_fleurs": -0.017632144559178105
+   }
+  },
+  "aasist_asis": {
+   "label": "Z1a AASIST, as shipped",
+   "fa": {
+    "human": 94.47674418604652,
+    "human_rt": 94.47674418604652,
+    "human_wm": 95.63953488372093,
+    "human_fleurs": 68.84816753926701,
+    "human_fleurs_rt": 68.32460732984293,
+    "human_fleurs_wm": 70.68062827225131
+   },
+   "wm_minus_rt": {
+    "human": {
+     "mean": 1.1627906976744187,
+     "ci": [
+      -0.006849315068492761,
+      2.5353903079493905
+     ]
+    },
+    "human_fleurs": {
+     "mean": 2.356020942408377,
+     "ci": [
+      0.0,
+      4.737154561866405
+     ]
+    }
+   },
+   "score_shift_sd": {
+    "human": 0.12125371519630798,
+    "human_fleurs": 0.023226954730700758
+   }
+  },
+  "aasist_cal": {
+   "label": "Z1b AASIST, dev threshold",
+   "fa": {
+    "human": 58.139534883720934,
+    "human_rt": 58.139534883720934,
+    "human_wm": 64.82558139534885,
+    "human_fleurs": 19.3717277486911,
+    "human_fleurs_rt": 18.848167539267017,
+    "human_fleurs_wm": 19.10994764397906
+   },
+   "wm_minus_rt": {
+    "human": {
+     "mean": 6.686046511627906,
+     "ci": [
+      3.4482758620689653,
+      9.97222222222222
+     ]
+    },
+    "human_fleurs": {
+     "mean": 0.2617801047120419,
+     "ci": [
+      -2.319737473028051,
+      2.941571790006323
+     ]
+    }
+   },
+   "score_shift_sd": {
+    "human": 0.12960098044939722,
+    "human_fleurs": 0.02614699256287987
+   }
+  },
+  "b1": {
+   "label": "B1 frozen XLS-R + LR",
+   "fa": {
+    "human": 0.29069767441860467,
+    "human_rt": 0.3875968992248062,
+    "human_wm": 0.5813953488372093,
+    "human_fleurs": 78.79581151832461,
+    "human_fleurs_rt": 78.97033158813264,
+    "human_fleurs_wm": 78.70855148342059
+   },
+   "wm_minus_rt": {
+    "human": {
+     "mean": 0.1937984496124031,
+     "ci": [
+      0.0,
+      0.4931332268127518
+     ]
+    },
+    "human_fleurs": {
+     "mean": -0.26178010471204194,
+     "ci": [
+      -1.5445120912806538,
+      0.9356152254716307
+     ]
+    }
+   },
+   "score_shift_sd": {
+    "human": 0.02881783198803496,
+    "human_fleurs": 0.01719207781997396
+   }
+  },
+  "b1_C": {
+   "label": "B1-C two-corpus training",
+   "fa": {
+    "human": 0.0,
+    "human_rt": 0.0,
+    "human_wm": 0.0,
+    "human_fleurs": 0.34904013961605584,
+    "human_fleurs_rt": 0.2617801047120419,
+    "human_fleurs_wm": 0.6108202443280977
+   },
+   "wm_minus_rt": {
+    "human": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "human_fleurs": {
+     "mean": 0.3490401396160558,
+     "ci": [
+      0.08438818565400842,
+      0.7554833032878355
+     ]
+    }
+   },
+   "score_shift_sd": {
+    "human": 0.06766350129497717,
+    "human_fleurs": 0.11601278224883567
+   }
+  },
+  "nii_asis": {
+   "label": "Z2a NII MMS-300M, as shipped",
+   "fa": {
+    "human": 0.0,
+    "human_rt": 0.0,
+    "human_wm": 0.0,
+    "human_fleurs": 0.0,
+    "human_fleurs_rt": 0.0,
+    "human_fleurs_wm": 2.8795811518324608
+   },
+   "wm_minus_rt": {
+    "human": {
+     "mean": 0.0,
+     "ci": [
+      0.0,
+      0.0
+     ]
+    },
+    "human_fleurs": {
+     "mean": 2.8795811518324608,
+     "ci": [
+      1.3157894736842106,
+      4.6394749460561
+     ]
+    }
+   },
+   "score_shift_sd": {
+    "human": -0.0006739937021057533,
+    "human_fleurs": 0.6633813568981801
+   }
+  },
+  "nii_cal": {
+   "label": "Z2b NII MMS-300M, dev threshold",
+   "fa": {
+    "human": 6.686046511627906,
+    "human_rt": 6.686046511627906,
+    "human_wm": 7.267441860465117,
+    "human_fleurs": 36.38743455497382,
+    "human_fleurs_rt": 35.07853403141361,
+    "human_fleurs_wm": 54.712041884816756
+   },
+   "wm_minus_rt": {
+    "human": {
+     "mean": 0.5813953488372093,
+     "ci": [
+      -0.9063444108761329,
+      2.2598870056497176
+     ]
+    },
+    "human_fleurs": {
+     "mean": 19.63350785340314,
+     "ci": [
+      15.817329730931116,
+      23.706070932820197
+     ]
+    }
+   },
+   "score_shift_sd": {
+    "human": -0.0006739937021057533,
+    "human_fleurs": 0.6633813568981801
+   }
+  },
+  "b3": {
+   "label": "B3 frozen NII MMS-300M feats + LR",
+   "fa": {
+    "human": 0.6782945736434108,
+    "human_rt": 0.7751937984496124,
+    "human_wm": 2.0348837209302326,
+    "human_fleurs": 53.22862129144852,
+    "human_fleurs_rt": 54.275741710296685,
+    "human_fleurs_wm": 60.645724258289704
+   },
+   "wm_minus_rt": {
+    "human": {
+     "mean": 1.2596899224806202,
+     "ci": [
+      0.1846594532274274,
+      2.5565458232770175
+     ]
+    },
+    "human_fleurs": {
+     "mean": 6.369982547993019,
+     "ci": [
+      4.232769964635249,
+      8.583732269503543
+     ]
+    }
+   },
+   "score_shift_sd": {
+    "human": 0.041910454507858984,
+    "human_fleurs": 0.4064985870835159
+   }
+  }
+ },
+ "predictions": {
+  "WM1": {
+   "b1_zeroth": 0.1937984496124031,
+   "holds": true
+  },
+  "WM2": {
+   "nii_asis": [
+    0.0,
+    2.8795811518324608
+   ],
+   "holds": true
+  },
+  "WM3": {
+   "b1_C": [
+    0.0,
+    0.3490401396160558
+   ],
+   "holds": true
+  }
+ }
+}

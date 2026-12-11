@@ -1,0 +1,88 @@
+  b0 done
+  aasist_asis done
+  aasist_cal done
+  b1 done
+  b1_C done
+  nii_asis done
+  nii_cal done
+  b3 done
+eval; models trained on all five generators; values in %, mean over seeds
+
+=== chatterbox (n = 342), real speech of the same corpus as the negative class ===
+system                                 miss    95% interval  FA real  balanced    EER  minDCF
+B0 file statistics only + LR           49.2   [ 39.7,  58.8]     47.0      48.1   48.3    0.99
+Z1a AASIST, as shipped                  2.3   [  0.6,   4.3]     94.5      48.4   45.3    0.95
+Z1b AASIST, dev threshold              32.7   [ 25.4,  40.1]     58.1      45.4   44.2    0.95
+B1 frozen XLS-R + LR                    1.2   [  0.0,   2.7]      0.3       0.7    0.6    0.01
+B1-C two-corpus training                1.8   [  0.7,   3.0]      0.0       0.9    0.1    0.00
+Z2a NII MMS-300M, as shipped            5.3   [  2.4,   8.5]      0.0       2.6    0.3    0.01
+Z2b NII MMS-300M, dev threshold         0.0   [  0.0,   0.0]      6.7       3.3    0.3    0.01
+B3 frozen NII MMS-300M feats + LR       0.5   [  0.0,   1.3]      0.7       0.6    0.6    0.01
+
+=== chatterbox_fleurs (n = 368), real speech of the same corpus as the negative class ===
+system                                 miss    95% interval  FA real  balanced    EER  minDCF
+B0 file statistics only + LR           14.1   [ 10.8,  17.7]     92.1      53.1   63.2    1.00
+Z1a AASIST, as shipped                  6.0   [  3.8,   8.5]     68.8      37.4   35.9    0.94
+Z1b AASIST, dev threshold              60.6   [ 55.3,  66.1]     19.4      40.0   35.9    0.93
+B1 frozen XLS-R + LR                    0.0   [  0.0,   0.0]     78.8      39.4    7.3    0.18
+B1-C two-corpus training                3.5   [  2.0,   5.3]      0.3       1.9    1.4    0.03
+Z2a NII MMS-300M, as shipped            1.6   [  0.5,   3.0]      0.0       0.8    0.5    0.01
+Z2b NII MMS-300M, dev threshold         0.0   [  0.0,   0.0]     36.4      18.2    0.5    0.01
+B3 frozen NII MMS-300M feats + LR       0.0   [  0.0,   0.0]     53.2      26.6    1.3    0.03
+
+=== supertonic3 (n = 333), real speech of the same corpus as the negative class ===
+system                                 miss    95% interval  FA real  balanced    EER  minDCF
+B0 file statistics only + LR           12.7   [  9.7,  15.8]     47.0      29.9   25.2    0.59
+Z1a AASIST, as shipped                  5.1   [  2.7,   7.8]     94.5      49.8   62.5    1.00
+Z1b AASIST, dev threshold              63.1   [ 57.1,  69.0]     58.1      60.6   61.3    1.00
+B1 frozen XLS-R + LR                    0.0   [  0.0,   0.0]      0.3       0.1    0.0    0.00
+B1-C two-corpus training                0.0   [  0.0,   0.0]      0.0       0.0    0.0    0.00
+Z2a NII MMS-300M, as shipped            0.0   [  0.0,   0.0]      0.0       0.0    0.0    0.00
+Z2b NII MMS-300M, dev threshold         0.0   [  0.0,   0.0]      6.7       3.3    0.0    0.00
+B3 frozen NII MMS-300M feats + LR       0.0   [  0.0,   0.0]      0.7       0.3    0.0    0.00
+
+=== supertonic3_fleurs (n = 357), real speech of the same corpus as the negative class ===
+system                                 miss    95% interval  FA real  balanced    EER  minDCF
+B0 file statistics only + LR           17.3   [ 13.4,  21.5]     92.1      54.7   67.4    1.00
+Z1a AASIST, as shipped                  8.7   [  5.9,  11.6]     68.8      38.8   39.5    0.97
+Z1b AASIST, dev threshold              60.8   [ 55.7,  65.9]     19.4      40.1   39.2    0.96
+B1 frozen XLS-R + LR                    0.0   [  0.0,   0.0]     78.8      39.4    1.3    0.03
+B1-C two-corpus training                0.0   [  0.0,   0.0]      0.3       0.2    0.0    0.00
+Z2a NII MMS-300M, as shipped            0.0   [  0.0,   0.0]      0.0       0.0    0.0    0.00
+Z2b NII MMS-300M, dev threshold         0.0   [  0.0,   0.0]     36.4      18.2    0.0    0.00
+B3 frozen NII MMS-300M feats + LR       0.0   [  0.0,   0.0]     53.2      26.6    0.6    0.01
+
+=== reject scores, B1 features, shrink 0.1, k 10, quantile 0.95: share rejected (%) ===
+group                       maha     knn    conf
+known                        4.3     6.0     4.5
+fleurs_real                 97.8    36.6    61.3
+x1_real                     98.1    28.1    30.3
+x2_real                    100.0    49.7    61.1
+chatterbox                  16.2    20.0    17.7
+chatterbox_fleurs           72.2    22.0     0.4
+supertonic3                 67.8     7.9     0.0
+supertonic3_fleurs          77.5     6.7     0.0
+
+AUROC real of a new corpus (negative) vs new fake (positive); below 50 = the real speech is farther from the training data
+fleurs_real vs chatterbox                    3.1    29.0    21.1
+x1_real vs chatterbox                        2.3    32.8    58.8
+x2_real vs chatterbox                        1.1    22.2    23.9
+fleurs_real vs chatterbox_fleurs            15.0    35.1     1.6
+x1_real vs chatterbox_fleurs                10.7    40.5    27.9
+x2_real vs chatterbox_fleurs                 4.5    26.4     5.1
+fleurs_real vs supertonic3                  15.8    26.4     0.0
+x1_real vs supertonic3                      10.4    32.1     7.9
+x2_real vs supertonic3                       4.5    17.9     1.9
+fleurs_real vs supertonic3_fleurs           18.6    29.9     0.1
+x1_real vs supertonic3_fleurs               12.6    36.8    11.0
+x2_real vs supertonic3_fleurs                5.8    20.0     2.3
+
+=== predictions (docs/EVAL_PLAN_NEWGEN.md) ===
+   NG1: FAILS  {"b1_miss_zeroth": {"supertonic3": 0.0, "chatterbox": 1.1695906432748537}}
+   NG2: FAILS  {"b1_miss": {"supertonic3": [0.0, 0.0], "chatterbox": [1.1695906432748537, 0.0]}}
+   NG3: FAILS  {"b1_C_miss_fleurs": {"supertonic3": 0.0, "chatterbox": 3.532608695652174}}
+   NG4: FAILS  {"miss_zeroth": {"supertonic3": {"nii_asis": 0.0, "b1": 0.0}, "chatterbox": {"nii_asis": 5.263157894736842, "b1": 1.1695906432748537}}}
+   NG5: FAILS  {"balanced": {"aasist_asis": {"chatterbox": 48.40796273629811, "chatterbox_fleurs": 37.413214204416114, "supertonic3": 49.790924645575814, "supertonic3_fleurs": 38.765820464311375}, "aasist_cal": {"chatterbox": 45.44403644770842, "chatterbox_fleurs": 39.98477691782381, "supertonic3": 60.601298973392, "supertonic3_fleurs": 40.07802073709065}}}
+   NG6: HOLDS  {"maha_reject": {"supertonic3": 67.76776776776777, "chatterbox": 16.179337231968812, "x1_real": 98.09000523286238, "x2_real": 100.0}}
+   NG7: HOLDS  {"maha_auroc": {"supertonic3": [10.372460372460372, 4.504219319034134], "chatterbox": [2.3427769668371172, 1.065182741595997]}}
+-> results/newgen_eval.json, results/newgen_eval.txt

@@ -1,0 +1,28 @@
+
+--- threshold rule: eer_on_seen ---
+held-out generator    miss when held out   miss when in training        EER held out        FA Zeroth c0     FA Zeroth vocos        FA FLEURS c0     FA FLEURS vocos
+knnvc                0.0 [  0.0,  0.0]       0.0 [  0.0,  0.0]   0.0 [  0.0,  0.0]   0.0 [  0.0,  0.0]   1.2 [  0.9,  1.7]   2.1 [  1.8,  2.6]  25.8 [ 20.4, 34.6]
+mms_tts_kor         77.0 [ 73.2, 83.2]       0.0 [  0.0,  0.0]   0.0 [  0.0,  0.0]   0.0 [  0.0,  0.0]   0.5 [  0.3,  0.6]   0.2 [  0.0,  0.5]   2.6 [  2.1,  3.7]
+openvoice_v2         7.3 [  6.0,  9.4]       0.0 [  0.0,  0.0]   0.0 [  0.0,  0.0]   0.0 [  0.0,  0.0]   0.0 [  0.0,  0.0]   1.2 [  0.5,  2.1]  14.9 [  8.9, 20.7]
+xtts_v2             73.8 [ 71.5, 76.6]       0.7 [  0.6,  0.9]   0.0 [  0.0,  0.0]   0.0 [  0.0,  0.0]   0.0 [  0.0,  0.0]   0.4 [  0.3,  0.5]   8.6 [  7.1, 10.2]
+mean over held-out generators 39.5   worst 77.0
+95% bootstrap interval of the held-out miss rate (speakers resampled, seeds averaged): knnvc [0.0, 0.0]  mms_tts_kor [72.9, 81.0]  openvoice_v2 [3.0, 12.6]  xtts_v2 [66.9, 80.2]
+
+--- threshold rule: anchored_real+rendered ---
+held-out generator    miss when held out   miss when in training        EER held out        FA Zeroth c0     FA Zeroth vocos        FA FLEURS c0     FA FLEURS vocos
+knnvc                0.0 [  0.0,  0.0]       0.0 [  0.0,  0.0]   0.0 [  0.0,  0.0]   0.0 [  0.0,  0.0]   2.1 [  1.7,  2.6]   3.1 [  2.6,  3.4]  37.7 [ 34.0, 41.4]
+mms_tts_kor         59.3 [ 55.0, 67.5]       0.0 [  0.0,  0.0]   0.0 [  0.0,  0.0]   0.0 [  0.0,  0.0]   1.5 [  1.1,  2.0]   0.4 [  0.3,  0.5]   7.0 [  4.5,  9.7]
+openvoice_v2         4.3 [  3.7,  4.8]       0.0 [  0.0,  0.0]   0.0 [  0.0,  0.0]   0.0 [  0.0,  0.0]   0.7 [  0.6,  0.9]   1.9 [  1.6,  2.4]  24.6 [ 22.5, 26.2]
+xtts_v2             35.3 [ 32.5, 40.2]       0.2 [  0.0,  0.3]   0.0 [  0.0,  0.0]   0.0 [  0.0,  0.0]   1.0 [  0.6,  1.7]   1.7 [  1.3,  2.1]  33.9 [ 29.1, 36.9]
+mean over held-out generators 24.7   worst 59.3
+95% bootstrap interval of the held-out miss rate (speakers resampled, seeds averaged): knnvc [0.0, 0.0]  mms_tts_kor [54.2, 64.2]  openvoice_v2 [1.4, 8.1]  xtts_v2 [27.2, 43.7]
+
+--- threshold rule: anchored_on_real ---
+held-out generator    miss when held out   miss when in training        EER held out        FA Zeroth c0     FA Zeroth vocos        FA FLEURS c0     FA FLEURS vocos
+knnvc                0.0 [  0.0,  0.0]       0.0 [  0.0,  0.0]   0.0 [  0.0,  0.0]   0.1 [  0.0,  0.3]  30.5 [ 25.6, 34.8]  70.9 [ 67.8, 73.3]  98.7 [ 98.7, 98.7]
+mms_tts_kor          0.0 [  0.0,  0.0]       0.0 [  0.0,  0.0]   0.0 [  0.0,  0.0]   0.2 [  0.0,  0.3]  35.0 [ 29.3, 39.9]  15.9 [ 14.7, 16.5]  87.3 [ 87.2, 87.4]
+openvoice_v2         0.0 [  0.0,  0.0]       0.0 [  0.0,  0.0]   0.0 [  0.0,  0.0]   0.0 [  0.0,  0.0]  16.6 [ 14.2, 18.8]  48.7 [ 46.3, 51.6]  91.6 [ 90.3, 92.7]
+xtts_v2              0.0 [  0.0,  0.0]       0.0 [  0.0,  0.0]   0.0 [  0.0,  0.0]   0.4 [  0.3,  0.6]  41.4 [ 36.2, 45.0]  73.0 [ 58.4, 83.8]  99.8 [ 99.5,100.0]
+mean over held-out generators 0.0   worst 0.0
+95% bootstrap interval of the held-out miss rate (speakers resampled, seeds averaged): knnvc [0.0, 0.0]  mms_tts_kor [0.0, 0.0]  openvoice_v2 [0.0, 0.0]  xtts_v2 [0.0, 0.0]
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results\logo_eval.json

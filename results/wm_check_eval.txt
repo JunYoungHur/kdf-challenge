@@ -1,0 +1,14 @@
+real speech called fake (%), models trained on all five generators; rt = resampling round trip only, wm = round trip + watermark
+system                                          human         human_rt         human_wm     human_fleurs  human_fleurs_rt  human_fleurs_wm   wm-rt Zeroth [95%]      wm-rt FLEURS [95%]     shift (sd) Z / F
+B0 file statistics only + LR                     47.0             50.7             44.6             92.1             88.0             85.8     -6.1 [ -9.2, -3.3]     -2.3 [ -4.1, -0.7]   -0.09 / -0.02
+Z1a AASIST, as shipped                           94.5             94.5             95.6             68.8             68.3             70.7      1.2 [ -0.0,  2.5]      2.4 [  0.0,  4.7]   +0.12 / +0.02
+Z1b AASIST, dev threshold                        58.1             58.1             64.8             19.4             18.8             19.1      6.7 [  3.4, 10.0]      0.3 [ -2.3,  2.9]   +0.13 / +0.03
+B1 frozen XLS-R + LR                              0.3              0.4              0.6             78.8             79.0             78.7      0.2 [  0.0,  0.5]     -0.3 [ -1.5,  0.9]   +0.03 / +0.02
+B1-C two-corpus training                          0.0              0.0              0.0              0.3              0.3              0.6      0.0 [  0.0,  0.0]      0.3 [  0.1,  0.8]   +0.07 / +0.12
+Z2a NII MMS-300M, as shipped                      0.0              0.0              0.0              0.0              0.0              2.9      0.0 [  0.0,  0.0]      2.9 [  1.3,  4.6]   -0.00 / +0.66
+Z2b NII MMS-300M, dev threshold                   6.7              6.7              7.3             36.4             35.1             54.7      0.6 [ -0.9,  2.3]     19.6 [ 15.8, 23.7]   -0.00 / +0.66
+B3 frozen NII MMS-300M feats + LR                 0.7              0.8              2.0             53.2             54.3             60.6      1.3 [  0.2,  2.6]      6.4 [  4.2,  8.6]   +0.04 / +0.41
+
+   WM1: HOLDS  {"b1_zeroth": 0.1937984496124031}
+   WM2: HOLDS  {"nii_asis": [0.0, 2.8795811518324608]}
+   WM3: HOLDS  {"b1_C": [0.0, 0.3490401396160558]}

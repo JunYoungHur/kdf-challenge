@@ -1,0 +1,17 @@
+W1210 23:39:15.837000 15040 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+Loading weights:   0%|          | 0/422 [00:00<?, ?it/s]Loading weights: 100%|██████████| 422/422 [00:00<00:00, 31009.04it/s]
+[transformers] [1mWav2Vec2Model LOAD REPORT[0m from: facebook/wav2vec2-xls-r-300m
+Key                          | Status     |  | 
+-----------------------------+------------+--+-
+project_hid.bias             | UNEXPECTED |  | 
+quantizer.weight_proj.weight | UNEXPECTED |  | 
+quantizer.codevectors        | UNEXPECTED |  | 
+quantizer.weight_proj.bias   | UNEXPECTED |  | 
+project_q.bias               | UNEXPECTED |  | 
+project_q.weight             | UNEXPECTED |  | 
+project_hid.weight           | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+feats/eval:   0%|          | 0/44 [00:00<?, ?it/s]feats/eval:  89%|████████▊ | 39/44 [00:15<00:01,  2.58it/s]feats/eval: 100%|██████████| 44/44 [00:17<00:00,  2.58it/s]
+eval: 1400 vectors (1400 new) -> kdf_data\feats\xlsr300m_newgen_eval.npz

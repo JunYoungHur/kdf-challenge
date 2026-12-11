@@ -1,0 +1,349 @@
+  b0           all                    done
+  b0           without_knnvc          done
+  b0           without_mms_tts_kor    done
+  b0           without_openvoice_v2   done
+  b0           without_qwen3_tts      done
+  b0           without_xtts_v2        done
+  aasist_asis  all                    done
+  aasist_asis  without_knnvc          done
+  aasist_asis  without_mms_tts_kor    done
+  aasist_asis  without_openvoice_v2   done
+  aasist_asis  without_qwen3_tts      done
+  aasist_asis  without_xtts_v2        done
+  aasist_cal   all                    done
+  aasist_cal   without_knnvc          done
+  aasist_cal   without_mms_tts_kor    done
+  aasist_cal   without_openvoice_v2   done
+  aasist_cal   without_qwen3_tts      done
+  aasist_cal   without_xtts_v2        done
+  b1           all                    done
+  b1           without_knnvc          done
+  b1           without_mms_tts_kor    done
+  b1           without_openvoice_v2   done
+  b1           without_qwen3_tts      done
+  b1           without_xtts_v2        done
+  b2           all                    done
+  b2           without_knnvc          done
+  b2           without_mms_tts_kor    done
+  b2           without_openvoice_v2   done
+  b2           without_qwen3_tts      done
+  b2           without_xtts_v2        done
+  b1_C         all                    done
+  b1_C         without_knnvc          done
+  b1_C         without_mms_tts_kor    done
+  b1_C         without_openvoice_v2   done
+  b1_C         without_qwen3_tts      done
+  b1_C         without_xtts_v2        done
+  b2_C         all                    done
+  b2_C         without_knnvc          done
+  b2_C         without_mms_tts_kor    done
+  b2_C         without_openvoice_v2   done
+  b2_C         without_qwen3_tts      done
+  b2_C         without_xtts_v2        done
+  nii_asis     all                    done
+  nii_asis     without_knnvc          done
+  nii_asis     without_mms_tts_kor    done
+  nii_asis     without_openvoice_v2   done
+  nii_asis     without_qwen3_tts      done
+  nii_asis     without_xtts_v2        done
+  nii_cal      all                    done
+  nii_cal      without_knnvc          done
+  nii_cal      without_mms_tts_kor    done
+  nii_cal      without_openvoice_v2   done
+  nii_cal      without_qwen3_tts      done
+  nii_cal      without_xtts_v2        done
+  b3           all                    done
+  b3           without_knnvc          done
+  b3           without_mms_tts_kor    done
+  b3           without_openvoice_v2   done
+  b3           without_qwen3_tts      done
+  b3           without_xtts_v2        done
+eval; values in %, mean over seeds; threshold rule R1; 95% interval from 2000 bootstrap draws (Zeroth speakers, FLEURS sentences)
+
+=== LEADERBOARD (within-corpus): rank value = mean over held-out generators of (Bal_ZZ + Bal_FF) / 2 ===
+    Bal_ZZ = (held-out miss + false alarm) / 2 inside Zeroth (corpus seen),  Bal_FF = the same inside FLEURS (corpus new)
+system                                     rank value    95% interval         seeds  worst                 corpus seen corpus new corpus AUROC
+constant output / corpus-only / random *         50.0                                                             50.0       50.0
+B1 frozen XLS-R + LR                             26.9    [26.2, 27.7]     26.2-28.1   49.5 qwen3_tts              10.3       43.6         99.3
+B2 fine-tuned XLS-R                              29.6    [29.3, 29.9]     29.4-29.7   46.8 qwen3_tts               9.2       49.9        100.0
+Z1b AASIST zero-shot, dev threshold              49.4    [47.6, 51.0]     49.4-49.4   57.1 openvoice_v2           51.7       47.1         22.0
+B0 file statistics only + LR                     49.9    [48.1, 51.5]     49.4-50.2   51.9 mms_tts_kor            44.9       54.9         83.7
+Z1a AASIST zero-shot, as shipped                 50.2    [48.7, 51.7]     50.2-50.2   54.6 xtts_v2                50.1       50.3         21.3
+B2-C two-corpus training (corpus seen) **        11.3    [10.8, 11.7]     10.4-13.0   43.3 qwen3_tts              10.7       11.8         99.5
+B1-C two-corpus training (corpus seen) **        12.4    [12.1, 12.6]     12.1-12.7   49.9 qwen3_tts              10.3       14.5         80.0
+Z2a NII MMS-300M, as shipped ++                  15.5    [15.1, 15.9]     15.5-15.5   49.1 qwen3_tts              14.9       16.1         72.3
+Z2b NII MMS-300M, dev threshold ++               16.1    [14.7, 17.4]     16.1-16.1   34.8 qwen3_tts               8.2       23.9         72.3
+B3 frozen NII MMS-300M feats + LR ++             21.4    [20.5, 22.5]     21.2-21.7   48.2 qwen3_tts               9.9       33.0         94.0
+*  by definition: same answer for every file, a system that only tells the corpora apart, or random scores
+** reference rows, not ranked: FLEURS dev was used for training and for the threshold
+++ reference rows, not ranked: public model NII AntiDeepfake MMS-300M (unofficial port). Its training data contains FLEURS
+   real speech and Korean data, so for these rows the column 'corpus new' is not a new corpus (docs/EVAL_PLAN_EXT.md)
+corpus AUROC: Zeroth real vs FLEURS real by the detection score; 50 = no offset, 100 = FLEURS real scores higher (more 'generated')
+
+=== 95% interval of the difference in the within-corpus rank value (same bootstrap draws) ===
+   b0 - aasist_asis            [  -2.5,    1.8]
+   b0 - aasist_cal             [  -1.9,    2.9]
+   b0 - b1                     [  21.0,   24.8]
+   b0 - b2                     [  18.6,   21.9]
+   b0 - b1_C                   [  35.7,   39.2]
+   b0 - b2_C                   [  36.8,   40.3]
+   b0 - nii_asis               [  32.5,   36.1]
+   b0 - nii_cal                [  31.7,   35.9]
+   b0 - b3                     [  26.5,   30.3]
+   aasist_asis - aasist_cal    [  -1.0,    2.7]
+   aasist_asis - b1            [  21.6,   24.9]
+   aasist_asis - b2            [  19.1,   22.1]
+   aasist_asis - b1_C          [  36.3,   39.4]
+   aasist_asis - b2_C          [  37.3,   40.5]
+   aasist_asis - nii_asis      [  33.2,   36.2]
+   aasist_asis - nii_cal       [  32.1,   36.3]
+   aasist_asis - b3            [  27.1,   30.5]
+   aasist_cal - b1             [  20.6,   24.3]
+   aasist_cal - b2             [  18.0,   21.5]
+   aasist_cal - b1_C           [  35.3,   38.7]
+   aasist_cal - b2_C           [  36.3,   39.9]
+   aasist_cal - nii_asis       [  32.1,   35.6]
+   aasist_cal - nii_cal        [  31.0,   35.5]
+   aasist_cal - b3             [  26.0,   29.9]
+   b1 - b2                     [  -3.4,   -1.9]
+   b1 - b1_C                   [  13.8,   15.3]
+   b1 - b2_C                   [  14.8,   16.5]
+   b1 - nii_asis               [  10.6,   12.2]
+   b1 - nii_cal                [   9.5,   12.3]
+   b1 - b3                     [   4.4,    6.6]
+   b2 - b1_C                   [  16.9,   17.6]
+   b2 - b2_C                   [  17.8,   18.8]
+   b2 - nii_asis               [  13.6,   14.5]
+   b2 - nii_cal                [  12.1,   14.9]
+   b2 - b3                     [   7.1,    9.1]
+   b1_C - b2_C                 [   0.6,    1.5]
+   b1_C - nii_asis             [  -3.6,   -2.7]
+   b1_C - nii_cal              [  -5.1,   -2.3]
+   b1_C - b3                   [ -10.1,   -8.0]
+   b2_C - nii_asis             [  -4.8,   -3.6]
+   b2_C - nii_cal              [  -6.1,   -3.4]
+   b2_C - b3                   [ -11.3,   -9.1]
+   nii_asis - nii_cal          [  -1.9,    0.9]
+   nii_asis - b3               [  -7.0,   -4.9]
+   nii_cal - b3                [  -6.9,   -4.0]
+
+=== value planned first (kept for the record; flawed, see the change log of docs/EVAL_PLAN_BOARD.md) ===
+    Bal(g) = (held-out miss in the Zeroth condition + false alarm on FLEURS real) / 2, mean over the held-out generators
+    a system that only tells the corpora apart (Zeroth -> fake, FLEURS -> real) would score 0 here
+system                                     rank value    95% interval         seeds  worst                 mean miss FA FLEURS FA Zeroth
+constant output (reference, by definition)       50.0
+Z1b AASIST zero-shot, dev threshold              31.7    [28.6, 34.8]     31.7-31.7   48.0 openvoice_v2         43.0      20.4      60.3
+Z1a AASIST zero-shot, as shipped                 37.3    [34.8, 39.7]     37.3-37.3   41.5 openvoice_v2          5.7      68.8      94.5
+B1 frozen XLS-R + LR                             40.5    [39.1, 42.0]     38.7-43.0   50.7 qwen3_tts            20.3      60.7       0.3
+B2 fine-tuned XLS-R                              57.9    [57.3, 58.5]     57.1-58.5   92.2 qwen3_tts            17.4      98.4       1.0
+B0 file statistics only + LR                     64.1    [61.4, 66.9]     63.3-65.1   69.3 openvoice_v2         44.8      83.5      44.9
+B1-C two-corpus training (corpus seen) **        10.4    [10.2, 10.6]     10.2-10.6   49.8 qwen3_tts            20.5       0.3       0.0
+B2-C two-corpus training (corpus seen) **        12.8    [12.2, 13.5]     11.9-14.0   54.1 qwen3_tts            21.5       4.1       0.0
+Z2a NII MMS-300M, as shipped ++                  14.9    [14.5, 15.4]     14.9-14.9   48.5 qwen3_tts            29.8       0.0       0.0
+Z2b NII MMS-300M, dev threshold ++               22.0    [19.6, 24.3]     22.0-22.0   34.1 qwen3_tts            10.5      33.4       5.9
+B3 frozen NII MMS-300M feats + LR ++             31.6    [29.7, 33.5]     31.3-31.9   48.1 qwen3_tts            18.9      44.2       0.8
+** and ++: reference rows, not ranked
+
+=== 2 x 2 grid: balanced error (miss + false alarm) / 2 by what is new at test time ===
+system                                       gen seen, corpus seen    gen NEW, corpus seen    gen seen, corpus NEW     gen NEW, corpus NEW
+B0 file statistics only + LR                                  39.1                    44.9                    54.6                    54.9
+Z1a AASIST zero-shot, as shipped                              50.1                    50.1                    50.3                    50.3
+Z1b AASIST zero-shot, dev threshold                           50.7                    51.7                    46.6                    47.1
+B1 frozen XLS-R + LR                                           0.2                    10.3                    41.3                    43.6
+B2 fine-tuned XLS-R                                            0.5                     9.2                    48.9                    49.9
+B1-C two-corpus training (corpus seen)                         0.0                    10.3                     0.5                    14.5
+B2-C two-corpus training (corpus seen)                         0.9                    10.7                     3.2                    11.8
+Z2a NII MMS-300M, as shipped                                  14.9                    14.9                    16.1                    16.1
+Z2b NII MMS-300M, dev threshold                                6.8                     8.2                    23.4                    23.9
+B3 frozen NII MMS-300M feats + LR                              0.5                     9.9                    27.5                    33.0
+
+=== per held-out generator: within-corpus Bal [95% interval] | Zeroth: miss / FA | FLEURS: miss / FA | EER Zeroth / FLEURS | value planned first ===
+B0 file statistics only + LR
+   knnvc           50.7   [48.0, 53.1] |   44.5 /  44.4 |   21.7 /  92.1 |   44.5 /  69.8 |  68.3
+   mms_tts_kor     51.9   [49.2, 54.6] |   48.5 /  45.4 |   61.0 /  52.4 |   47.3 /  57.6 |  50.5
+   openvoice_v2    49.8   [47.1, 52.5] |   53.7 /  45.0 |   15.6 /  85.0 |   48.6 /  55.7 |  69.3
+   qwen3_tts       47.6   [45.6, 49.8] |   39.9 /  43.9 |   14.9 /  91.9 |   41.7 /  62.9 |  65.9
+   xtts_v2         49.3   [46.6, 52.0] |   37.2 /  46.0 |   18.3 /  95.8 |   41.5 /  75.6 |  66.5
+Z1a AASIST zero-shot, as shipped
+   knnvc           51.4   [49.7, 53.3] |    4.7 /  94.5 |   37.7 /  68.8 |   49.1 /  52.6 |  36.7
+   mms_tts_kor     44.4   [42.7, 46.2] |    5.2 /  94.5 |    9.2 /  68.8 |   38.4 /  27.0 |  37.0
+   openvoice_v2    50.5   [48.5, 52.7] |   14.2 /  94.5 |   24.6 /  68.8 |   66.3 /  47.6 |  41.5
+   qwen3_tts       50.1   [48.3, 52.1] |    3.2 /  94.5 |   33.9 /  68.8 |   53.8 /  56.0 |  36.0
+   xtts_v2         54.6   [52.7, 56.4] |    1.2 /  94.5 |   53.8 /  68.8 |   42.4 /  62.5 |  35.0
+Z1b AASIST zero-shot, dev threshold
+   knnvc           49.8   [47.3, 52.4] |   39.2 /  60.5 |   78.6 /  20.9 |   47.7 /  52.6 |  30.1
+   mms_tts_kor     34.9   [32.0, 37.8] |   23.0 /  64.8 |   29.2 /  22.8 |   36.0 /  25.4 |  22.9
+   openvoice_v2    57.1   [54.7, 59.5] |   78.8 /  55.5 |   76.7 /  17.3 |   67.4 /  48.2 |  48.0
+   qwen3_tts       54.2   [52.3, 56.0] |   50.9 /  56.1 |   91.4 /  18.3 |   52.9 /  55.4 |  34.6
+   xtts_v2         50.8   [48.4, 53.2] |   23.0 /  64.8 |   92.7 /  22.8 |   42.7 /  62.8 |  22.9
+B1 frozen XLS-R + LR
+   knnvc           21.0   [20.2, 21.9] |    0.0 /   0.6 |    1.0 /  82.5 |    0.0 /  10.8 |  41.3
+   mms_tts_kor     16.7   [15.6, 17.8] |    0.0 /   0.2 |    0.0 /  66.8 |    0.0 /  16.0 |  33.4
+   openvoice_v2    27.0   [25.6, 28.5] |    1.9 /   0.3 |   33.8 /  72.1 |    0.9 /  42.0 |  37.0
+   qwen3_tts       49.5   [49.0, 50.0] |   99.7 /   0.0 |   96.7 /   1.7 |   13.4 /  39.6 |  50.7
+   xtts_v2         20.4   [19.5, 21.2] |    0.0 /   0.4 |    0.8 /  80.3 |    0.0 /  15.2 |  40.1
+B2 fine-tuned XLS-R
+   knnvc           25.4   [25.1, 25.8] |    0.4 /   0.9 |    0.3 / 100.0 |    0.5 /   9.9 |  50.2
+   mms_tts_kor     24.7   [24.5, 25.0] |    0.0 /   0.4 |    0.0 /  98.5 |    0.0 /   6.7 |  49.3
+   openvoice_v2    25.7   [25.1, 26.3] |    0.7 /   0.5 |    6.4 /  95.0 |    0.6 /  21.1 |  47.9
+   qwen3_tts       46.8   [45.6, 48.1] |   85.4 /   2.8 |    0.1 /  99.1 |   30.4 /  36.1 |  92.2
+   xtts_v2         25.2   [24.9, 25.7] |    0.8 /   0.6 |    0.1 /  99.5 |    0.8 /   9.3 |  50.1
+B1-C two-corpus training (corpus seen)
+   knnvc            0.6     [0.3, 0.9] |    0.0 /   0.0 |    1.8 /   0.5 |    0.0 /   1.0 |   0.3
+   mms_tts_kor      1.3     [0.9, 1.8] |    2.7 /   0.0 |    2.1 /   0.4 |    0.5 /   0.7 |   1.6
+   openvoice_v2     9.4    [8.3, 10.5] |    0.3 /   0.0 |   36.9 /   0.3 |    0.3 /  19.8 |   0.3
+   qwen3_tts       49.9   [49.7, 50.0] |   99.5 /   0.0 |   99.9 /   0.0 |   16.6 /  36.7 |  49.8
+   xtts_v2          0.7     [0.4, 1.1] |    0.0 /   0.0 |    2.3 /   0.4 |    0.0 /   1.0 |   0.2
+B2-C two-corpus training (corpus seen)
+   knnvc            1.6     [1.1, 2.1] |    2.0 /   0.0 |    2.8 /   1.4 |    0.9 /   2.4 |   1.7
+   mms_tts_kor      1.3     [0.9, 1.8] |    0.0 /   0.0 |    0.0 /   5.3 |    0.0 /   0.0 |   2.7
+   openvoice_v2     7.3     [6.4, 8.3] |    1.2 /   0.0 |   27.7 /   0.5 |    0.4 /  17.8 |   0.8
+   qwen3_tts       43.3   [42.0, 44.6] |   99.5 /   0.0 |   65.1 /   8.6 |   33.3 /  34.0 |  54.1
+   xtts_v2          2.8     [1.9, 4.1] |    4.7 /   0.0 |    1.8 /   4.8 |    1.1 /   2.1 |   4.7
+Z2a NII MMS-300M, as shipped
+   knnvc            0.1     [0.0, 0.2] |    0.0 /   0.0 |    0.3 /   0.0 |    0.0 /   0.3 |   0.0
+   mms_tts_kor     28.2   [26.5, 30.1] |   52.0 /   0.0 |   60.8 /   0.0 |    5.2 /  11.8 |  26.0
+   openvoice_v2     0.1     [0.0, 0.3] |    0.0 /   0.0 |    0.5 /   0.0 |    0.0 /   0.5 |   0.0
+   qwen3_tts       49.1   [48.4, 49.6] |   97.1 /   0.0 |   99.2 /   0.0 |   16.6 /  43.0 |  48.5
+   xtts_v2          0.1     [0.0, 0.2] |    0.0 /   0.0 |    0.3 /   0.0 |    0.0 /   0.3 |   0.0
+Z2b NII MMS-300M, dev threshold
+   knnvc           11.0    [9.5, 12.4] |    0.0 /   7.0 |    0.0 /  36.9 |    0.0 /   0.3 |  18.5
+   mms_tts_kor     12.5   [10.9, 14.1] |    3.8 /   7.0 |    2.4 /  36.9 |    5.2 /  11.8 |  20.3
+   openvoice_v2    11.0    [9.5, 12.4] |    0.0 /   7.0 |    0.0 /  36.9 |    0.0 /   0.5 |  18.5
+   qwen3_tts       34.8   [32.3, 37.4] |   48.8 /   1.7 |   69.4 /  19.4 |   16.6 /  43.0 |  34.1
+   xtts_v2         11.0    [9.5, 12.4] |    0.0 /   7.0 |    0.0 /  36.9 |    0.0 /   0.3 |  18.5
+B3 frozen NII MMS-300M feats + LR
+   knnvc           14.1   [12.9, 15.3] |    0.0 /   1.1 |    0.4 /  54.7 |    0.0 /   2.4 |  27.4
+   mms_tts_kor     14.0   [12.8, 15.2] |    0.0 /   1.2 |    0.0 /  54.7 |    0.0 /   4.0 |  27.4
+   openvoice_v2    17.0   [15.6, 18.3] |    0.0 /   1.0 |   11.4 /  55.5 |    0.0 /  18.5 |  27.7
+   qwen3_tts       48.2   [47.4, 49.1] |   94.7 /   0.0 |   96.8 /   1.5 |   11.7 /  34.5 |  48.1
+   xtts_v2         14.0   [12.8, 15.3] |    0.0 /   1.0 |    0.3 /  54.6 |    0.0 /   1.6 |  27.3
+
+=== real speech by processing: false alarm, mean over the five leave-one-out models | model trained on all five ===
+B0 file statistics only + LR
+   human/bigvgan                     57.7 (56.8-58.1) |        59.2 (57.6-60.2)
+   human/c0                          44.9 (44.4-45.2) |        47.0 (45.9-47.7)
+   human/m_knnvc                     58.1 (57.5-58.5) |        59.7 (59.0-60.2)
+   human/m_openvoice_v2              66.2 (64.4-67.7) |        68.2 (65.1-70.6)
+   human/mulaw                       61.5 (59.5-62.7) |        61.8 (59.3-63.1)
+   human/vocos                       61.1 (60.3-61.6) |        63.4 (62.8-64.0)
+   human_fleurs/bigvgan              76.4 (74.8-78.2) |        82.6 (81.7-83.8)
+   human_fleurs/c0                   83.5 (81.6-86.0) |        92.1 (90.6-93.5)
+   human_fleurs/mulaw                61.4 (59.1-63.3) |        61.5 (58.9-63.6)
+   human_fleurs/vocos                82.9 (80.7-85.1) |        88.9 (88.0-89.8)
+   held-out generator, miss by processing: c0  44.8  mulaw  47.7  vocos  42.6  bigvgan  48.2
+Z1a AASIST zero-shot, as shipped
+   human/bigvgan                     95.3 (95.3-95.3) |        95.3 (95.3-95.3)
+   human/c0                          94.5 (94.5-94.5) |        94.5 (94.5-94.5)
+   human/m_knnvc                     96.5 (96.5-96.5) |        96.5 (96.5-96.5)
+   human/m_openvoice_v2              88.7 (88.7-88.7) |        88.7 (88.7-88.7)
+   human/mulaw                       98.5 (98.5-98.5) |        98.5 (98.5-98.5)
+   human/vocos                       97.7 (97.7-97.7) |        97.7 (97.7-97.7)
+   human_fleurs/bigvgan              72.0 (72.0-72.0) |        72.0 (72.0-72.0)
+   human_fleurs/c0                   68.8 (68.8-68.8) |        68.8 (68.8-68.8)
+   human_fleurs/mulaw                78.3 (78.3-78.3) |        78.3 (78.3-78.3)
+   human_fleurs/vocos                86.6 (86.6-86.6) |        86.6 (86.6-86.6)
+   held-out generator, miss by processing: c0   5.7  mulaw   1.9  vocos   4.3  bigvgan   5.9
+Z1b AASIST zero-shot, dev threshold
+   human/bigvgan                     58.0 (58.0-58.0) |        57.0 (57.0-57.0)
+   human/c0                          60.3 (60.3-60.3) |        58.1 (58.1-58.1)
+   human/m_knnvc                     63.7 (63.7-63.7) |        62.8 (62.8-62.8)
+   human/m_openvoice_v2              24.8 (24.8-24.8) |        23.3 (23.3-23.3)
+   human/mulaw                       85.0 (85.0-85.0) |        84.6 (84.6-84.6)
+   human/vocos                       59.9 (59.9-59.9) |        57.6 (57.6-57.6)
+   human_fleurs/bigvgan              21.5 (21.5-21.5) |        20.4 (20.4-20.4)
+   human_fleurs/c0                   20.4 (20.4-20.4) |        19.4 (19.4-19.4)
+   human_fleurs/mulaw                36.1 (36.1-36.1) |        34.3 (34.3-34.3)
+   human_fleurs/vocos                41.3 (41.3-41.3) |        40.3 (40.3-40.3)
+   held-out generator, miss by processing: c0  43.0  mulaw  22.6  vocos  37.1  bigvgan  43.0
+B1 frozen XLS-R + LR
+   human/bigvgan                        1.8 (1.3-2.4) |           2.6 (1.7-3.2)
+   human/c0                             0.3 (0.2-0.3) |           0.3 (0.3-0.3)
+   human/m_knnvc                     99.9 (99.9-99.9) |     100.0 (100.0-100.0)
+   human/m_openvoice_v2              99.1 (98.9-99.2) |       99.8 (99.7-100.0)
+   human/mulaw                          0.5 (0.2-0.6) |           0.6 (0.3-0.9)
+   human/vocos                          2.7 (1.5-4.4) |           3.9 (2.0-6.4)
+   human_fleurs/bigvgan              70.2 (67.2-73.7) |        85.6 (82.5-88.7)
+   human_fleurs/c0                   60.7 (57.3-65.4) |        78.8 (74.3-86.4)
+   human_fleurs/mulaw                27.2 (25.2-30.1) |        34.7 (32.7-38.7)
+   human_fleurs/vocos                36.0 (32.7-39.1) |        41.3 (38.0-43.5)
+   held-out generator, miss by processing: c0  20.3  mulaw  21.4  vocos  21.0  bigvgan  20.0
+B2 fine-tuned XLS-R
+   human/bigvgan                        2.8 (2.3-3.6) |           1.8 (0.9-2.3)
+   human/c0                             1.0 (0.5-1.6) |           0.0 (0.0-0.0)
+   human/m_knnvc                     99.7 (99.4-99.9) |     100.0 (100.0-100.0)
+   human/m_openvoice_v2              99.4 (99.4-99.5) |     100.0 (100.0-100.0)
+   human/mulaw                          1.6 (0.8-2.8) |           0.1 (0.0-0.3)
+   human/vocos                          1.1 (0.7-1.7) |           0.5 (0.3-0.6)
+   human_fleurs/bigvgan              99.4 (99.0-99.9) |       99.9 (99.7-100.0)
+   human_fleurs/c0                   98.4 (97.7-99.4) |       97.6 (93.2-100.0)
+   human_fleurs/mulaw                88.2 (85.9-90.3) |        87.2 (72.5-96.3)
+   human_fleurs/vocos                88.3 (86.5-90.1) |        89.4 (77.2-96.6)
+   held-out generator, miss by processing: c0  17.4  mulaw  19.2  vocos  23.9  bigvgan  17.0
+B1-C two-corpus training (corpus seen)
+   human/bigvgan                        0.8 (0.2-1.2) |           0.9 (0.3-1.2)
+   human/c0                             0.0 (0.0-0.0) |           0.0 (0.0-0.0)
+   human/m_knnvc                   100.0 (99.9-100.0) |     100.0 (100.0-100.0)
+   human/m_openvoice_v2              99.8 (99.8-99.9) |     100.0 (100.0-100.0)
+   human/mulaw                          0.1 (0.0-0.2) |           0.1 (0.0-0.3)
+   human/vocos                          3.1 (1.7-4.4) |           1.5 (1.2-1.7)
+   human_fleurs/bigvgan                 7.3 (5.1-8.8) |           7.1 (6.0-7.9)
+   human_fleurs/c0                      0.3 (0.3-0.4) |           0.3 (0.3-0.5)
+   human_fleurs/mulaw                   0.6 (0.3-0.9) |           0.2 (0.0-0.3)
+   human_fleurs/vocos                   2.4 (1.3-4.3) |           0.3 (0.0-0.8)
+   held-out generator, miss by processing: c0  20.5  mulaw  24.4  vocos  18.7  bigvgan  19.2
+B2-C two-corpus training (corpus seen)
+   human/bigvgan                        0.1 (0.1-0.2) |           0.2 (0.0-0.3)
+   human/c0                             0.0 (0.0-0.0) |           0.0 (0.0-0.0)
+   human/m_knnvc                     99.1 (98.1-99.7) |     100.0 (100.0-100.0)
+   human/m_openvoice_v2              99.0 (98.1-99.8) |     100.0 (100.0-100.0)
+   human/mulaw                          0.0 (0.0-0.0) |           0.0 (0.0-0.0)
+   human/vocos                          0.0 (0.0-0.0) |           0.0 (0.0-0.0)
+   human_fleurs/bigvgan              16.1 (14.3-19.4) |        18.6 (11.0-28.3)
+   human_fleurs/c0                      4.1 (2.9-5.5) |           2.9 (2.6-3.1)
+   human_fleurs/mulaw                   2.0 (1.0-3.2) |           1.7 (0.5-2.9)
+   human_fleurs/vocos                   1.2 (0.7-1.8) |           1.0 (0.5-1.8)
+   held-out generator, miss by processing: c0  21.5  mulaw  28.9  vocos  30.9  bigvgan  20.7
+Z2a NII MMS-300M, as shipped
+   human/bigvgan                     10.5 (10.5-10.5) |        10.5 (10.5-10.5)
+   human/c0                             0.0 (0.0-0.0) |           0.0 (0.0-0.0)
+   human/m_knnvc                  100.0 (100.0-100.0) |     100.0 (100.0-100.0)
+   human/m_openvoice_v2           100.0 (100.0-100.0) |     100.0 (100.0-100.0)
+   human/mulaw                          0.0 (0.0-0.0) |           0.0 (0.0-0.0)
+   human/vocos                       79.4 (79.4-79.4) |        79.4 (79.4-79.4)
+   human_fleurs/bigvgan              46.6 (46.6-46.6) |        46.6 (46.6-46.6)
+   human_fleurs/c0                      0.0 (0.0-0.0) |           0.0 (0.0-0.0)
+   human_fleurs/mulaw                   0.0 (0.0-0.0) |           0.0 (0.0-0.0)
+   human_fleurs/vocos                99.7 (99.7-99.7) |        99.7 (99.7-99.7)
+   held-out generator, miss by processing: c0  29.8  mulaw  29.3  vocos   1.0  bigvgan  14.2
+Z2b NII MMS-300M, dev threshold
+   human/bigvgan                     85.1 (85.1-85.1) |        88.1 (88.1-88.1)
+   human/c0                             5.9 (5.9-5.9) |           6.7 (6.7-6.7)
+   human/m_knnvc                  100.0 (100.0-100.0) |     100.0 (100.0-100.0)
+   human/m_openvoice_v2           100.0 (100.0-100.0) |     100.0 (100.0-100.0)
+   human/mulaw                          9.5 (9.5-9.5) |        10.5 (10.5-10.5)
+   human/vocos                    100.0 (100.0-100.0) |     100.0 (100.0-100.0)
+   human_fleurs/bigvgan              96.2 (96.2-96.2) |        97.1 (97.1-97.1)
+   human_fleurs/c0                   33.4 (33.4-33.4) |        36.4 (36.4-36.4)
+   human_fleurs/mulaw                44.1 (44.1-44.1) |        46.3 (46.3-46.3)
+   human_fleurs/vocos             100.0 (100.0-100.0) |     100.0 (100.0-100.0)
+   held-out generator, miss by processing: c0  10.5  mulaw  12.4  vocos   0.0  bigvgan   1.0
+B3 frozen NII MMS-300M feats + LR
+   human/bigvgan                     39.3 (37.3-41.6) |        44.7 (41.9-48.8)
+   human/c0                             0.8 (0.5-1.3) |           0.7 (0.3-1.2)
+   human/m_knnvc                  100.0 (100.0-100.0) |     100.0 (100.0-100.0)
+   human/m_openvoice_v2           100.0 (100.0-100.0) |     100.0 (100.0-100.0)
+   human/mulaw                          0.5 (0.5-0.5) |           0.2 (0.0-0.3)
+   human/vocos                       90.1 (89.4-91.3) |        93.0 (91.6-94.5)
+   human_fleurs/bigvgan              87.9 (87.2-89.1) |        95.3 (94.2-97.1)
+   human_fleurs/c0                   44.2 (43.7-44.8) |        53.2 (50.8-54.7)
+   human_fleurs/mulaw                19.1 (17.3-21.3) |        21.2 (19.6-24.3)
+   human_fleurs/vocos                99.7 (99.2-99.9) |       99.8 (99.7-100.0)
+   held-out generator, miss by processing: c0  18.9  mulaw  19.7  vocos   0.5  bigvgan   8.6
+
+=== check against existing result files: largest |difference| of seed means, in %p ===
+   b1     vs logo_eval.json            0.000
+   b2     vs logo_ft_eval.json         0.000
+   b1_C   vs two_corpus_eval.json      0.000
+   b2_C   vs two_corpus_ft_eval.json   0.000
+-> results/board_eval.json, results/board_eval.txt

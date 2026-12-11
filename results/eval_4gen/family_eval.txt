@@ -1,0 +1,18 @@
+=== train_VC: trained on ['knnvc', 'openvoice_v2'] ===
+generator         family in training               miss R1               miss R2                   EER
+knnvc                 VC         yes     1.1 [  0.9,  1.4]     0.0 [  0.0,  0.0]     0.0 [  0.0,  0.0]
+mms_tts_kor          TTS          no   100.0 [100.0,100.0]    97.3 [ 96.9, 98.3]     0.9 [  0.9,  1.1]
+openvoice_v2          VC         yes     0.9 [  0.9,  1.1]     0.0 [  0.0,  0.0]     0.0 [  0.0,  0.0]
+xtts_v2              TTS          no    90.0 [ 89.5, 90.3]    52.9 [ 48.7, 60.4]     0.1 [  0.0,  0.3]
+false alarm R1: human/c0 0.0  human/vocos 0.0  human_fleurs/c0 0.0  human_fleurs/vocos 0.6
+false alarm R2: human/c0 0.0  human/vocos 0.7  human_fleurs/c0 0.0  human_fleurs/vocos 2.6
+
+=== train_TTS: trained on ['mms_tts_kor', 'xtts_v2'] ===
+generator         family in training               miss R1               miss R2                   EER
+knnvc                 VC          no     0.0 [  0.0,  0.0]     0.0 [  0.0,  0.0]     0.0 [  0.0,  0.0]
+mms_tts_kor          TTS         yes     0.0 [  0.0,  0.0]     0.0 [  0.0,  0.0]     0.0 [  0.0,  0.0]
+openvoice_v2          VC          no    14.5 [ 12.3, 18.2]     6.9 [  6.8,  7.1]     0.0 [  0.0,  0.0]
+xtts_v2              TTS         yes     0.9 [  0.9,  1.1]     0.0 [  0.0,  0.0]     0.0 [  0.0,  0.0]
+false alarm R1: human/c0 0.0  human/vocos 0.0  human_fleurs/c0 1.4  human_fleurs/vocos 11.7
+false alarm R2: human/c0 0.0  human/vocos 0.4  human_fleurs/c0 6.0  human_fleurs/vocos 35.6
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results\family_eval.json

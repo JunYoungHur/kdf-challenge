@@ -1,0 +1,124 @@
+{
+ "note": "file statistics of the paired real X1 recordings and the X1 fakes (kdf_data/protocol_x1fake.csv) and durations of the generated files; no detector score",
+ "systems": {
+  "human_slr97": {
+   "hf_ratio_median_by_room": {
+    "AnechoicChamber": 0.0004868,
+    "AirbnbStudio": 0.00044105,
+    "DanceStudio": 0.00033725
+   },
+   "zero_frac_median_by_room": {
+    "AnechoicChamber": 0.0001,
+    "AirbnbStudio": 0.00022,
+    "DanceStudio": 0.0004
+   },
+   "seconds": {
+    "mean": 7.145601388888888,
+    "median": 6.5839375,
+    "p95": 11.473409375000001,
+    "max": 14.1573125,
+    "n": 360
+   }
+  },
+  "knnvc_x1": {
+   "hf_ratio_median_by_room": {
+    "AnechoicChamber": 4.8830000000000005e-05,
+    "AirbnbStudio": 5.5685e-05,
+    "DanceStudio": 5.5045e-05
+   },
+   "zero_frac_median_by_room": {
+    "AnechoicChamber": 0.004925,
+    "AirbnbStudio": 0.00261,
+    "DanceStudio": 0.00188
+   },
+   "seconds": {
+    "mean": 7.130944444444445,
+    "median": 6.57,
+    "p95": 11.465000000000002,
+    "max": 14.14,
+    "over_20s": 0,
+    "n": 360
+   }
+  },
+  "openvoice_v2_x1": {
+   "hf_ratio_median_by_room": {
+    "AnechoicChamber": 3.3940000000000004e-05,
+    "AirbnbStudio": 5.021e-05,
+    "DanceStudio": 4.5524999999999995e-05
+   },
+   "zero_frac_median_by_room": {
+    "AnechoicChamber": 0.00154,
+    "AirbnbStudio": 0.00107,
+    "DanceStudio": 0.00079
+   },
+   "seconds": {
+    "mean": 7.139908506944445,
+    "median": 6.5770625,
+    "p95": 11.46486875,
+    "max": 14.1525625,
+    "over_20s": 0,
+    "n": 360
+   }
+  },
+  "xtts_v2_x1": {
+   "hf_ratio_median_by_room": {
+    "AnechoicChamber": 0.00010575,
+    "AirbnbStudio": 9.125e-05,
+    "DanceStudio": 5.53e-05
+   },
+   "zero_frac_median_by_room": {
+    "AnechoicChamber": 0.0026550000000000002,
+    "AirbnbStudio": 0.00084,
+    "DanceStudio": 0.00119
+   },
+   "seconds": {
+    "mean": 12.676938541666667,
+    "median": 11.3186875,
+    "p95": 23.433068750000004,
+    "max": 44.878,
+    "over_20s": 36,
+    "n": 360
+   }
+  },
+  "mms_tts_kor_x1": {
+   "hf_ratio_median_by_room": {
+    "AnechoicChamber": 0.00032114999999999997,
+    "AirbnbStudio": 0.0003231,
+    "DanceStudio": 0.00033365
+   },
+   "zero_frac_median_by_room": {
+    "AnechoicChamber": 0.005945000000000001,
+    "AirbnbStudio": 0.00642,
+    "DanceStudio": 0.0063
+   },
+   "seconds": {
+    "mean": 8.329644444444444,
+    "median": 8.104,
+    "p95": 12.938400000000003,
+    "max": 15.28,
+    "over_20s": 0,
+    "n": 360
+   }
+  },
+  "qwen3_tts_x1": {
+   "hf_ratio_median_by_room": {
+    "AnechoicChamber": 0.0005262,
+    "AirbnbStudio": 0.00045890000000000004,
+    "DanceStudio": 0.0003672
+   },
+   "zero_frac_median_by_room": {
+    "AnechoicChamber": 0.00146,
+    "AirbnbStudio": 0.00046,
+    "DanceStudio": 0.0005
+   },
+   "seconds": {
+    "mean": 7.138893576388889,
+    "median": 6.68003125,
+    "p95": 11.208000000000002,
+    "max": 14.48,
+    "over_20s": 0,
+    "n": 360
+   }
+  }
+ }
+}

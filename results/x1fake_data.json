@@ -1,0 +1,61 @@
+{
+ "planned_per_generator": 360,
+ "paired_real": 360,
+ "generators": {
+  "knnvc_x1": {
+   "generated": 360,
+   "not_generated": 0,
+   "shorter_than_crop": 0,
+   "kept": 360,
+   "kept_by_room": {
+    "AirbnbStudio": 120,
+    "DanceStudio": 120,
+    "AnechoicChamber": 120
+   }
+  },
+  "openvoice_v2_x1": {
+   "generated": 360,
+   "not_generated": 0,
+   "shorter_than_crop": 0,
+   "kept": 360,
+   "kept_by_room": {
+    "AirbnbStudio": 120,
+    "DanceStudio": 120,
+    "AnechoicChamber": 120
+   }
+  },
+  "xtts_v2_x1": {
+   "generated": 360,
+   "not_generated": 0,
+   "shorter_than_crop": 0,
+   "kept": 360,
+   "kept_by_room": {
+    "AirbnbStudio": 120,
+    "DanceStudio": 120,
+    "AnechoicChamber": 120
+   }
+  },
+  "mms_tts_kor_x1": {
+   "generated": 360,
+   "not_generated": 0,
+   "shorter_than_crop": 3,
+   "kept": 357,
+   "kept_by_room": {
+    "AirbnbStudio": 119,
+    "DanceStudio": 118,
+    "AnechoicChamber": 120
+   }
+  },
+  "qwen3_tts_x1": {
+   "generated": 360,
+   "not_generated": 0,
+   "shorter_than_crop": 6,
+   "kept": 354,
+   "kept_by_room": {
+    "AirbnbStudio": 118,
+    "DanceStudio": 117,
+    "AnechoicChamber": 119
+   }
+  }
+ }
+}

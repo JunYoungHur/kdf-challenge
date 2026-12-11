@@ -1,0 +1,6 @@
+W1210 23:51:44.504000 28628 Lib\site-packages\torch\distributed\elastic\multiprocessing\redirects.py:29] NOTE: Redirects are currently not supported in Windows or MacOs.
+port check 1: 422 encoder parameters filled, 7 checkpoint tensors left (all in ('quantizer.', 'project_q.', 'final_proj.')), head (2, 1024)
+port check 2: 8 dev files, max |logit difference| to the second implementation 5.65e-05 (limit 0.01); batch of 1 vs batch of 8: 8.39e-05
+wm_eval:   0%|          | 0/91 [00:00<?, ?it/s]wm_eval:  52%|█████▏    | 47/91 [00:15<00:14,  3.07it/s]wm_eval: 100%|██████████| 91/91 [00:29<00:00,  3.06it/s]
+wm_eval: 1452 files (1452 new) -> C:\Users\User\Desktop\kdf-challenge\kdf-v2\kdf_data\feats\niimms300m_wm_eval.npz
+1452 scores -> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results/scores_nii_wm.csv

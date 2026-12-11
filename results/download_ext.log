@@ -1,0 +1,17 @@
+minds14 http=200 bytes=34163604 sec=2.845393
+slr97(main) http=200 bytes=281297310 sec=293.894958
+nii http=200 bytes=1269622944 sec=51.692570
+c2c1521e82803365dc31a7e27b8c9c337cf781d81f5e64712b12c1746af9fe4d *kdf_data/ext_raw/minds14/ko-KR_train-00000-of-00001.parquet
+b4f1811c404f8cf5cbe83c96aa8af8470cccb8e66c6cbd6129df5f0548d7b028 *kdf_data/ext_raw/slr97/KoreanReadSpeechCorpus.tar.gz
+9bd5d9785bf72f91dfca8508651354946c4b307921cb358505e1b94035102224 *third_party/nii_mms300m_anti_deepfake/model.safetensors
+kdf_data/ext_raw/minds14:
+total 33364
+-rw-r--r-- 1 User 197121 34163604 Dec  9 00:00 ko-KR_train-00000-of-00001.parquet
+
+kdf_data/ext_raw/slr97:
+total 274708
+-rw-r--r-- 1 User 197121 281297310 Dec  9 00:05 KoreanReadSpeechCorpus.tar.gz
+
+third_party/nii_mms300m_anti_deepfake:
+total 1239868
+-rw-r--r-- 1 User 197121 1269622944 Dec  9 00:06 model.safetensors

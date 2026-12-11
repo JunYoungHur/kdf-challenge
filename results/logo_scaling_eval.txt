@@ -1,0 +1,33 @@
+
+miss rate of the held-out generator, threshold = EER point on training generators
+held-out               k=1       k=2       k=3       k=4
+knnvc                 40.2       4.9       0.0       0.0
+mms_tts_kor           66.6      39.9      18.1       0.0
+openvoice_v2          41.9      16.8       4.2       1.8
+qwen3_tts             99.9      99.7      99.7      99.6
+xtts_v2               75.5      45.8      18.7       0.0
+mean                  64.8      41.4      28.1      20.3
+worst                 99.9      99.7      99.7      99.6
+
+miss rate of the held-out generator, threshold anchored on real + re-rendered real (1 %)
+held-out               k=1       k=2       k=3       k=4
+knnvc                 20.9       2.5       0.0       0.0
+mms_tts_kor           50.7      29.8      14.7       0.0
+openvoice_v2          26.0       7.0       3.1       1.8
+qwen3_tts             98.0      99.5      99.6      99.6
+xtts_v2               44.9      22.1       8.9       0.0
+mean                  48.1      32.2      25.3      20.3
+worst                 98.0      99.5      99.6      99.6
+
+EER of the held-out generator (threshold-free)
+held-out               k=1       k=2       k=3       k=4
+knnvc                  3.1       0.6       0.1       0.0
+mms_tts_kor            1.2       0.2       0.1       0.0
+openvoice_v2           7.2       1.6       0.9       0.8
+qwen3_tts             22.6      17.9      15.1      13.1
+xtts_v2                2.5       0.5       0.1       0.1
+mean                   7.3       4.2       3.3       2.8
+worst                 22.6      17.9      15.1      13.1
+fake training files per k: {1: 1089, 2: 1088, 3: 1089, 4: 1088}
+false alarm on Zeroth real through Vocos (anchored rule): {1: 0.8, 2: 1.1, 3: 1.6, 4: 1.7}
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results\logo_scaling_eval.json

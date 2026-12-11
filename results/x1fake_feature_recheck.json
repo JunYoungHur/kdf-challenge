@@ -1,0 +1,8 @@
+{
+ "what": "XLS-R features of the paired real X1 rows: re-extracted with protocol_x1fake.csv against the stored ones (protocol_ext.csv); scoring used the stored ones",
+ "rows": 360,
+ "identical_rows": 344,
+ "max_abs_diff": 0.09986686706542969,
+ "max_relative_l2_diff": 0.003574411620105135,
+ "note": "the rows that differ were extracted in the 16-file trial run (different batch)"
+}

@@ -1,0 +1,312 @@
+{
+ "plan": "docs/EVAL_PLAN_EXT.md",
+ "seed": 2026,
+ "limit": 0,
+ "protocol": "protocol_ext.csv",
+ "corpora": {
+  "human_slr97": {
+   "files": 1697,
+   "kept": 1274,
+   "dropped_speech_shorter_than_crop": 423,
+   "sample_rate": {
+    "16000": 1697
+   },
+   "subtype": {
+    "PCM_16": 1697
+   },
+   "channels": {
+    "1": 1697
+   },
+   "duration_s": {
+    "min": 1.001,
+    "p10": 2.323,
+    "median": 5.894,
+    "p90": 10.494,
+    "max": 14.428
+   },
+   "duration_total_min": 175.6,
+   "speech_span_s": {
+    "min": 0.92,
+    "p10": 2.3,
+    "median": 5.82,
+    "p90": 10.428,
+    "max": 14.42
+   },
+   "raw_rms_db": {
+    "min": -44.153,
+    "p10": -36.91,
+    "median": -31.527,
+    "p90": -27.113,
+    "max": -20.165
+   },
+   "by_cond": {
+    "AirbnbStudio": {
+     "files": 572,
+     "kept": 430,
+     "duration_s_median": 5.79,
+     "raw_rms_db_median": -31.7
+    },
+    "AnechoicChamber": {
+     "files": 567,
+     "kept": 418,
+     "duration_s_median": 5.91,
+     "raw_rms_db_median": -35.0
+    },
+    "DanceStudio": {
+     "files": 558,
+     "kept": 426,
+     "duration_s_median": 5.96,
+     "raw_rms_db_median": -28.6
+    }
+   },
+   "by_sub": {
+    "sub100100": {
+     "files": 196,
+     "kept": 144,
+     "duration_s_median": 5.78,
+     "raw_rms_db_median": -30.4
+    },
+    "sub100101": {
+     "files": 182,
+     "kept": 142,
+     "duration_s_median": 5.86,
+     "raw_rms_db_median": -33.1
+    },
+    "sub100102": {
+     "files": 194,
+     "kept": 144,
+     "duration_s_median": 5.73,
+     "raw_rms_db_median": -32.0
+    },
+    "sub100110": {
+     "files": 195,
+     "kept": 143,
+     "duration_s_median": 5.88,
+     "raw_rms_db_median": -27.3
+    },
+    "sub100111": {
+     "files": 173,
+     "kept": 143,
+     "duration_s_median": 6.24,
+     "raw_rms_db_median": -30.8
+    },
+    "sub100112": {
+     "files": 190,
+     "kept": 140,
+     "duration_s_median": 5.8,
+     "raw_rms_db_median": -29.0
+    },
+    "sub100120": {
+     "files": 197,
+     "kept": 140,
+     "duration_s_median": 5.59,
+     "raw_rms_db_median": -34.0
+    },
+    "sub100121": {
+     "files": 186,
+     "kept": 138,
+     "duration_s_median": 6.06,
+     "raw_rms_db_median": -34.6
+    },
+    "sub100122": {
+     "files": 184,
+     "kept": 140,
+     "duration_s_median": 6.02,
+     "raw_rms_db_median": -35.6
+    }
+   },
+   "stat_median": {
+    "lead_sil": 0.0,
+    "trail_sil": 0.0,
+    "rms": 0.07079,
+    "peak": 0.47435,
+    "crest": 6.70035,
+    "hf_ratio": 0.0003898,
+    "dc": 1.814e-07,
+    "zero_frac": 0.00022
+   },
+   "listen": [
+    "proc/human_slr97/c0/eval/human_slr97__c0__slsub100100a00001.wav",
+    "proc/human_slr97/c0/eval/human_slr97__c0__slsub100101a00203.wav",
+    "proc/human_slr97/c0/eval/human_slr97__c0__slsub100110a00172.wav",
+    "proc/human_slr97/c0/eval/human_slr97__c0__slsub100112a00134.wav",
+    "proc/human_slr97/c0/eval/human_slr97__c0__slsub100121a00040.wav"
+   ]
+  },
+  "human_minds14": {
+   "files": 592,
+   "kept": 351,
+   "dropped_speech_shorter_than_crop": 241,
+   "sample_rate": {
+    "8000": 592
+   },
+   "subtype": {
+    "ULAW": 592
+   },
+   "channels": {
+    "1": 592
+   },
+   "duration_s": {
+    "min": 1.365,
+    "p10": 3.669,
+    "median": 6.272,
+    "p90": 14.822,
+    "max": 62.88
+   },
+   "duration_total_min": 82.4,
+   "speech_span_s": {
+    "min": 0.62,
+    "p10": 2.3,
+    "median": 4.85,
+    "p90": 13.316,
+    "max": 61.14
+   },
+   "raw_rms_db": {
+    "min": -52.098,
+    "p10": -34.335,
+    "median": -24.283,
+    "p90": -18.803,
+    "max": -13.721
+   },
+   "by_cond": {
+    "ABROAD": {
+     "files": 44,
+     "kept": 36,
+     "duration_s_median": 8.53,
+     "raw_rms_db_median": -23.0
+    },
+    "ADDRESS": {
+     "files": 44,
+     "kept": 20,
+     "duration_s_median": 5.12,
+     "raw_rms_db_median": -25.7
+    },
+    "APP_ERROR": {
+     "files": 39,
+     "kept": 30,
+     "duration_s_median": 8.53,
+     "raw_rms_db_median": -22.3
+    },
+    "ATM_LIMIT": {
+     "files": 41,
+     "kept": 28,
+     "duration_s_median": 7.42,
+     "raw_rms_db_median": -23.2
+    },
+    "BALANCE": {
+     "files": 40,
+     "kept": 21,
+     "duration_s_median": 5.5,
+     "raw_rms_db_median": -24.8
+    },
+    "BUSINESS_LOAN": {
+     "files": 43,
+     "kept": 29,
+     "duration_s_median": 7.0,
+     "raw_rms_db_median": -24.8
+    },
+    "CARD_ISSUES": {
+     "files": 45,
+     "kept": 26,
+     "duration_s_median": 6.23,
+     "raw_rms_db_median": -23.8
+    },
+    "CASH_DEPOSIT": {
+     "files": 46,
+     "kept": 19,
+     "duration_s_median": 5.38,
+     "raw_rms_db_median": -25.6
+    },
+    "DIRECT_DEBIT": {
+     "files": 44,
+     "kept": 19,
+     "duration_s_median": 5.33,
+     "raw_rms_db_median": -25.6
+    },
+    "FREEZE": {
+     "files": 35,
+     "kept": 14,
+     "duration_s_median": 4.92,
+     "raw_rms_db_median": -24.1
+    },
+    "HIGH_VALUE_PAYMENT": {
+     "files": 44,
+     "kept": 41,
+     "duration_s_median": 9.56,
+     "raw_rms_db_median": -23.3
+    },
+    "JOINT_ACCOUNT": {
+     "files": 44,
+     "kept": 25,
+     "duration_s_median": 5.63,
+     "raw_rms_db_median": -25.0
+    },
+    "LATEST_TRANSACTIONS": {
+     "files": 41,
+     "kept": 22,
+     "duration_s_median": 5.55,
+     "raw_rms_db_median": -24.8
+    },
+    "PAY_BILL": {
+     "files": 42,
+     "kept": 21,
+     "duration_s_median": 5.29,
+     "raw_rms_db_median": -23.6
+    }
+   },
+   "by_sub": {
+    "": {
+     "files": 592,
+     "kept": 351,
+     "duration_s_median": 6.27,
+     "raw_rms_db_median": -24.3
+    }
+   },
+   "stat_median": {
+    "lead_sil": 0.0,
+    "trail_sil": 0.0,
+    "rms": 0.07079,
+    "peak": 0.49889,
+    "crest": 7.047,
+    "hf_ratio": 1.029e-07,
+    "dc": -9.826e-08,
+    "zero_frac": 0.00797
+   },
+   "listen": [
+    "proc/human_minds14/c0/eval/human_minds14__c0__md602b9355bb1e6d0fbce91eec.wav",
+    "proc/human_minds14/c0/eval/human_minds14__c0__md602bd51bbb1e6d0fbce923bb.wav",
+    "proc/human_minds14/c0/eval/human_minds14__c0__md602c3e98bb1e6d0fbce92662.wav",
+    "proc/human_minds14/c0/eval/human_minds14__c0__md602cad56bb1e6d0fbce9292f.wav",
+    "proc/human_minds14/c0/eval/human_minds14__c0__md60308f3d6b30c74e5584ab40.wav"
+   ]
+  }
+ },
+ "reference": {
+  "zeroth_eval_human_c0": {
+   "files": 344,
+   "stat_median": {
+    "lead_sil": 0.0,
+    "trail_sil": 0.0,
+    "rms": 0.07079,
+    "peak": 0.48321499999999995,
+    "crest": 6.8256,
+    "hf_ratio": 2.803e-05,
+    "dc": -5.6464999999999996e-08,
+    "zero_frac": 0.00214
+   }
+  },
+  "fleurs_eval_human_c0": {
+   "files": 382,
+   "stat_median": {
+    "lead_sil": 0.0,
+    "trail_sil": 0.0,
+    "rms": 0.07079,
+    "peak": 0.495225,
+    "crest": 6.99525,
+    "hf_ratio": 0.0029585,
+    "dc": 2.9999999999999276e-11,
+    "zero_frac": 0.001865
+   }
+  }
+ }
+}

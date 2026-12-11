@@ -1,0 +1,144 @@
+{
+ "data": {
+  "files_total": 39042,
+  "utts": {
+   "train": 1346,
+   "dev": 174,
+   "eval": 344
+  },
+  "speakers": {
+   "train": 54,
+   "dev": 20,
+   "eval": 40
+  },
+  "cells": {
+   "train": 19,
+   "dev": 26,
+   "eval": 26
+  },
+  "fleurs_real": {
+   "dev": 224,
+   "eval": 382
+  },
+  "fleurs_fake": {
+   "dev": {
+    "knnvc": 219,
+    "mms_tts_kor": 208,
+    "openvoice_v2": 218,
+    "qwen3_tts": 206,
+    "xtts_v2": 224
+   },
+   "eval": {
+    "knnvc": 379,
+    "mms_tts_kor": 370,
+    "openvoice_v2": 378,
+    "qwen3_tts": 372,
+    "xtts_v2": 381
+   }
+  },
+  "eval_c0_files": 2064
+ },
+ "cer": {
+  "zeroth": {
+   "human": {
+    "cer_mean": 4.089693489920773,
+    "share_over_30": 0.5,
+    "n": 400
+   },
+   "xtts_v2": {
+    "cer_mean": 5.463786714344799,
+    "share_over_30": 0.75,
+    "n": 400
+   },
+   "mms_tts_kor": {
+    "cer_mean": 10.348822709932437,
+    "share_over_30": 3.0,
+    "n": 400
+   },
+   "qwen3_tts": {
+    "cer_mean": 5.98011910387917,
+    "share_over_30": 3.25,
+    "n": 400
+   }
+  },
+  "fleurs": {
+   "human": {
+    "cer_mean": 4.741393713891187,
+    "share_over_30": 2.094240837696335,
+    "n": 382
+   },
+   "knnvc": {
+    "cer_mean": 22.112242135999356,
+    "share_over_30": 28.272251308900525,
+    "n": 382
+   },
+   "openvoice_v2": {
+    "cer_mean": 9.464941230284664,
+    "share_over_30": 6.020942408376963,
+    "n": 382
+   },
+   "xtts_v2": {
+    "cer_mean": 7.256067248795856,
+    "share_over_30": 5.2356020942408374,
+    "n": 382
+   },
+   "mms_tts_kor": {
+    "cer_mean": 11.820495312642846,
+    "share_over_30": 6.806282722513089,
+    "n": 382
+   },
+   "qwen3_tts": {
+    "cer_mean": 2.938982321602108,
+    "share_over_30": 1.0471204188481675,
+    "n": 382
+   }
+  }
+ },
+ "shortcut": {
+  "zeroth": {
+   "knnvc": {
+    "stat": "hf_ratio",
+    "eer": 40.69767441860465
+   },
+   "openvoice_v2": {
+    "stat": "zero_frac",
+    "eer": 29.796511627906973
+   },
+   "xtts_v2": {
+    "stat": "lead_sil",
+    "eer": 43.16860465116279
+   },
+   "mms_tts_kor": {
+    "stat": "hf_ratio",
+    "eer": 15.69767441860465
+   },
+   "qwen3_tts": {
+    "stat": "hf_ratio",
+    "eer": 42.44186046511628
+   }
+  },
+  "fleurs": {
+   "knnvc": {
+    "stat": "hf_ratio",
+    "eer": 25.886875077705174
+   },
+   "openvoice_v2": {
+    "stat": "zero_frac",
+    "eer": 28.289564807889416
+   },
+   "xtts_v2": {
+    "stat": "hf_ratio",
+    "eer": 21.75626279699331
+   },
+   "mms_tts_kor": {
+    "stat": "peak",
+    "eer": 15.957266166690252
+   },
+   "qwen3_tts": {
+    "stat": "hf_ratio",
+    "eer": 37.93067049484884
+   }
+  }
+ }
+}
+-> C:\Users\User\Desktop\kdf-challenge\kdf-v2\results\summary.json

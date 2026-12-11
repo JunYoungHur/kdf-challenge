@@ -1,0 +1,28 @@
+First check of the 8-file trial, 2026-12-11 04:53 (python data/verify_x1_fakes.py --data_dir kdf_data --smoke), printed lines kept verbatim.
+The sample set of this trial assumed that one file index carries one sentence in every room.  The real recordings (human_x1)
+show that it does not: see docs/EVAL_PLAN_X1FAKE.md, change log.  The trial files were deleted and the sample set rebuilt.
+
+human_x1       files    8/360  shorter than the crop   0  mean  7.67 s  CER mean  52.5%  median   4.2%  above 50%: 37.5%  by room {'AirbnbStudio': 1.3, 'AnechoicChamber': 59.8, 'DanceStudio': 98.7}
+knnvc          files    8/360  shorter than the crop   0  mean  7.66 s  CER mean  63.9%  median  19.2%  above 50%: 37.5%  by room {'AirbnbStudio': 14.6, 'AnechoicChamber': 73.2, 'DanceStudio': 107.0}
+openvoice_v2   files    8/360  shorter than the crop   0  mean  7.67 s  CER mean  58.4%  median  20.6%  above 50%: 37.5%  by room {'AirbnbStudio': 11.5, 'AnechoicChamber': 59.8, 'DanceStudio': 104.2}
+xtts_v2        files    8/360  shorter than the crop   0  mean 11.61 s  CER mean   6.2%  median   5.3%  above 50%:  0.0%  by room {'AirbnbStudio': 8.2, 'AnechoicChamber': 6.2, 'DanceStudio': 4.1}
+mms_tts_kor    files    8/360  shorter than the crop   0  mean  8.19 s  CER mean   5.5%  median   5.1%  above 50%:  0.0%  by room {'AirbnbStudio': 5.1, 'AnechoicChamber': 1.8, 'DanceStudio': 8.4}
+qwen3_tts      files    8/360  shorter than the crop   0  mean  7.03 s  CER mean   0.8%  median   0.0%  above 50%:  0.0%  by room {'AirbnbStudio': 0.0, 'AnechoicChamber': 0.9, 'DanceStudio': 1.7}
+
+Transcript matching of all recordings afterwards (python data/x1_text.py --data_dir kdf_data, 05:02):
+1697 recordings transcribed, 1668 accepted (best CER <= 0.2, margin >= 0.2); best CER median 0.000, mean 0.035, above 0.2: 29
+  AnechoicChamber  distance 0:  197 recordings,  195 accepted,  195 distinct script lines, index == script line in   96
+  AnechoicChamber  distance 1:  186 recordings,  186 accepted,  186 distinct script lines, index == script line in   90
+  AnechoicChamber  distance 2:  184 recordings,  181 accepted,  181 distinct script lines, index == script line in   88
+  AirbnbStudio     distance 0:  196 recordings,  195 accepted,  195 distinct script lines, index == script line in   94
+  AirbnbStudio     distance 1:  182 recordings,  182 accepted,  182 distinct script lines, index == script line in   86
+  AirbnbStudio     distance 2:  194 recordings,  189 accepted,  189 distinct script lines, index == script line in   92
+  DanceStudio      distance 0:  195 recordings,  188 accepted,  188 distinct script lines, index == script line in   88
+  DanceStudio      distance 1:  173 recordings,  171 accepted,  171 distinct script lines, index == script line in   79
+  DanceStudio      distance 2:  190 recordings,  181 accepted,  181 distinct script lines, index == script line in   87
+
+Sample set afterwards (python data/x1_select.py --data_dir kdf_data):
+sentences available in all nine conditions: 115; samples 360 = 40 sentences x 9 conditions; reference sentence: script line 282
+text length of the sample sentences (characters): min 32, median 44, max 84
+reference length per condition (s): {'AirbnbStudio_d0': 10.5, 'AirbnbStudio_d1': 12.4, 'AirbnbStudio_d2': 10.6, 'DanceStudio_d0': 10.6, 'DanceStudio_d1': 13.0, 'DanceStudio_d2': 10.7, 'AnechoicChamber_d0': 10.8, 'AnechoicChamber_d1': 12.4, 'AnechoicChamber_d2': 11.2}
+voice-conversion targets: 40 Zeroth eval speakers
