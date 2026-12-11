@@ -38,7 +38,7 @@ scripts/run_reverb.py, run_aug.py                  울림과 잡음 조건, 학�
 scripts/run_newgen.py, run_newgen_folds.py, run_b2_extra.py, run_wm_check.py   새 생성기 2종 (5종 학습 모델, 학습 조합별), B2 의 추가 채점, 워터마크 점검
 scripts/run_x1fake.py, score_ckpt.py              X1 의 가짜를 X1 안에서 채점, 저장한 B2 모델로 새 파일 채점
 scripts/collect_summary.py     results/summary.json (보고서에 쓰는 모든 수치)
-scripts/build_page.py, build_slides.py             Challenge 페이지와 발표 자료 생성
+scripts/build_page.py        Challenge 페이지 생성
 evaluation/score_submission.py   공개 평가셋과 제출 점수만으로 순위 값 계산
 scripts/export_baseline_scores.py   B1, B1-C 의 점수와 임계값을 제출 형식으로 내보내기 (results/b1, results/b1_C)
 evaluation/metrics.py          EER, 화자 단위 부트스트랩
